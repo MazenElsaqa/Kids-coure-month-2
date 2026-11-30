@@ -57,3 +57,5 @@
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .phases { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+.planned li a { display: inline-block; padding-block: .3rem; text-decoration: underline; text-underline-offset: .18em; color: #3a268e; }
+.planned li a:hover { color: #190a5b; }

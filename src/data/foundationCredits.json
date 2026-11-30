@@ -145,5 +145,19 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Logitech-usb-speakers.jpg",
     "licenseUrl": ""
+  },
+  "transistor": {
+    "title": "2N3904 NPN Transistor.jpg",
+    "artist": "WaxPhilosophic",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2N3904_NPN_Transistor.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "router": {
+    "title": "Linksys WRT54G v8.0 Router.jpg",
+    "artist": "SweetCanadianMullet",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Linksys_WRT54G_v8.0_Router.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
 }

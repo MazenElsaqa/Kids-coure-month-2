@@ -1,3 +1,5 @@
+import type { ModelStep } from "./course/spec";
+
 export const foundationsPath = "/units/first-computer";
 export const foundationsTitle = "Computer Foundations";
 
@@ -22,7 +24,15 @@ export type FoundationLesson = {
   practice: string[];
   exit: string;
   quiz: Question[];
-  lab: "hardware" | "controls" | "software" | "io" | "desktop" | "save" | "manage" | "memory" | "browser" | "mission";
+  lab: "hardware" | "controls" | "software" | "io" | "desktop" | "save" | "manage" | "memory" | "browser" | "mission" | "course";
+  course?: {
+    model: ModelStep[];
+    widget?: "bits" | "binary" | "ascii" | "pixels" | "packets" | "flowchart" | "sequence";
+    diagram: string;
+    screenshot?: string;
+    code?: string;
+    tool?: "Scratch" | "Python";
+  };
 };
 
 const topic = (title: string, slide: string, notes: string, example: string, visual: string | string[]): Topic => ({

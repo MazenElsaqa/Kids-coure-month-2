@@ -120,3 +120,25 @@
   .cf-wrap { width: calc(100% - 1.15rem); }
   .cf-player button { padding-inline: .45rem; }
 }
+.cf-course-image { min-width: 0; margin: 0; }
+.cf-course-image img { display: block; width: 100%; height: auto; border-radius: .8rem; border: 1px solid #626992; }
+.cf-course-image figcaption { margin-top: .4rem; font-size: .8rem; color: var(--cf-muted); }
+.cf-code { max-width: 100%; overflow: auto; background: #10162d; border: 1px solid #6872a0; border-radius: .7rem; padding: .85rem; font: .9rem/1.6 var(--font-fira-code), monospace; color: #a4f9e0; }
+.cf-study .cf-code { margin-block: .6rem; }
+.cf-bit-grid { display: flex; flex-wrap: wrap; gap: .55rem; }
+.cf-bit-grid div { display: grid; justify-items: center; gap: .3rem; }
+.cf-bit-grid button { min-width: 2.75rem; text-align: center; }
+.cf-field select { width: min(15rem, 100%); height: 2.75rem; padding-inline: .65rem; background: #f5f3ff; color: #1c2143; border-radius: .45rem; }
+.cf-ascii-table { max-height: 20rem; overflow: auto; width: 100%; }
+.cf-ascii-table td, .cf-ascii-table th { padding: .35rem .6rem; text-align: left; }
+.cf-ascii-table tr[data-current="true"] { color: var(--cf-mint); font-weight: 800; }
+.cf-pixels { display: grid; width: min(100%, 20rem); grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px; }
+.cf-player .cf-pixels button { min-height: 0; aspect-ratio: 1; padding: 0; border-radius: .15rem; }
+.cf-pixels [data-pixel="0"] { background: #171b31; }
+.cf-pixels [data-pixel="1"] { background: #99f2ce; }
+.cf-pixels [data-pixel="2"] { background: #ffd080; }
+.cf-pixels [data-pixel="3"] { background: #a78bfa; }
+.cf-actions + .cf-pixels { margin-top: .45rem; }
+.cf-pair > * { min-width: 0; }
+.cf-slide, .cf-study { grid-template-columns: minmax(0, 1fr); }
+.cf-study > * { min-width: 0; }

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { foundationLessons, foundationsPath } from "@/data/foundations";
 import credits from "@/data/foundationCredits.json";
+import { courseHref } from "@/data/course";
 import { roadmapUnits } from "@/data/learningPath";
 import styles from "./LearningPath.module.css";
 
@@ -58,9 +59,9 @@ export function LearningPath({ home = false }: { home?: boolean }) {
 
         {!home && (
           <section aria-labelledby="roadmap" className={styles.roadmap}>
-            <p className={styles.eyebrow}>After Unit 1</p>
-            <h2 id="roadmap">Keep building</h2>
-            <p>The units below are planned. Open any unit to see the lessons in order.</p>
+            <p className={styles.eyebrow}>Units 02–14</p>
+            <h2 id="roadmap">Digital skills, Scratch & Python</h2>
+            <p>Open a unit to choose a lesson. Scratch begins in lesson 27, and Python in lesson 51.</p>
             <div className={styles.phases}>
               {["Foundations", "Scratch", "Python"].map(phase => (
                 <section key={phase} className={styles.phase}>
@@ -68,7 +69,7 @@ export function LearningPath({ home = false }: { home?: boolean }) {
                   {roadmapUnits.filter(unit => unit.phase === phase && unit.number !== 1).map(unit => (
                     <details className={styles.planned} key={unit.name}>
                       <summary><span>Unit {String(unit.number).padStart(2, "0")}</span> {unit.name}</summary>
-                      <ol start={unit.firstLesson}>{unit.lessons.map(name => <li key={name}>{name}</li>)}</ol>
+                      <ol start={unit.firstLesson}>{unit.lessons.map((name, i) => <li key={name}><Link href={courseHref(unit.firstLesson + i)}>{name}</Link></li>)}</ol>
                     </details>
                   ))}
                 </section>

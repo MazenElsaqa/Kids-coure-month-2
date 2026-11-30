@@ -11,3 +11,9 @@ Both lessons include English student-facing content, separate teacher prompts fo
 The homepage, learning-path header, and Sessions 1–2 introduce the dark Algorithm Adventure theme. The lesson player adds a slide picker, fullscreen, and inline teacher notes. The first two lessons retain their session IDs and 15 individually addressable slide URLs. Progress continues to use existing storage and badge handling.
 
 Verified with a Next.js production build and browser checks for both lesson flows, both clips, the media failure fallback, keyboard interaction, teacher notes, and navigation at a 320 px viewport. All 30 existing slide URLs returned HTTP 200.
+
+## 2026-11-30 · First unit of the Scratch-first curriculum
+
+The homepage and learning path now lead to Unit 1, **My Computer, My First Scratch Project**. Four independent lesson routes introduce a starter Scratch project, desktop and keyboard controls, file saving and reopening, and browser downloads. Each has a one-hour teaching guide, English study notes, a worked example, five quiz questions with explanations, an interactive practice model, and a real Scratch task. The same downloadable starter project carries the practical work across the unit. The prior numeric lesson routes and their progress stay available.
+
+The student-facing homepage and curriculum show the Scratch-first roadmap with 54 planned lesson positions. Unit 1 is available from both entry points. Units 2–13 show their lesson sequence as planned curriculum. Unit 1 uses original practice scenes and an interactive diagram of computer parts.

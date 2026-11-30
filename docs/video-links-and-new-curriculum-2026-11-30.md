@@ -6,3 +6,7 @@
 | Session 2, slide 12 | [Find the First Wrong Step](../public/lessons/algorithms/repair.mp4) | Which command causes the first failure? What happens when the robot retests its route? |
 
 The clips are silent, with actions and results shown on screen. Both use the website's own media files, play on demand, and have a text alternative and a skip link. The activities supply the examples and feedback for both lesson objectives.
+
+## First unit of the Scratch-first curriculum
+
+Lesson 1 has an intentionally empty optional video slot in the teacher guide. The unit uses an illustrated practice stage and a downloadable Scratch project.

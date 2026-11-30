@@ -1,0 +1,15 @@
+export const learningPath = [
+  { name: "My Computer, My First Scratch Project", lessons: ["Meet Your Computer", "Mouse, Keyboard & Desktop", "Files, Folders, Save & Reopen", "Browser, Downloads & Projects"] },
+  { name: "Make a Sprite Follow Your Instructions", lessons: ["Inside Scratch", "Algorithms & Sequence", "Break It Down, Test & Debug", "Motion, Coordinates & Direction"] },
+  { name: "Bring Your Project to Life", lessons: ["Looks, Costumes & Animation", "Events", "Loops", "Sound, Timing & Dance Party"] },
+  { name: "How the Computer Runs and Saves Your Work", lessons: ["Input, Processing & Output", "CPU, Programs & the Operating System", "RAM, Storage & Unsaved Work"] },
+  { name: "Build Games with Rules and Data", lessons: ["Decisions", "Sensing & the Maze Game", "Variables, Score & Reset", "Ask, Answer & Show", "Operators & Randomness", "Catch the Apples"] },
+  { name: "Make Sprites Work Together", lessons: ["Broadcast", "Interactive Movie", "Clones", "Weather Factory", "Lists"] },
+  { name: "Reuse Code and Finish a Scratch Project", lessons: ["My Blocks", "Position, Speed, Gravity & Jumping", "Scratch Capstone: Build", "Scratch Capstone: Test & Present"] },
+  { name: "Bits, Pixels & Networks", lessons: ["Bits, Bytes & Binary Calculation", "Text and ASCII", "Images, Pixels, Color & File Size", "Wi-Fi, Packets, Routers & the Web"] },
+  { name: "From Blocks to Python", lessons: ["Your First Python Program", "Input and Output", "Variables, Values & Assignment", "Data Types", "Conversion, Expressions & Calculations"] },
+  { name: "Make Decisions and Repeat", lessons: ["Comparisons, If, Elif & Else", "Boolean Logic", "For Loops & Range", "While Loops & Input Validation"] },
+  { name: "Work with Text and Collections", lessons: ["Strings", "Lists", "Dictionaries", "Build a Quiz Program"] },
+  { name: "Organize, Save & Test Programs", lessons: ["Functions and Inputs", "Return Values", "Files in Python", "Testing and Debugging"] },
+  { name: "Python Capstone", lessons: ["Plan Your Program", "Build & Debug", "Playtest, Improve & Present"] },
+] as const;

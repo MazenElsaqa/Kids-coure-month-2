@@ -11,6 +11,8 @@ import { FlipCardsContainer } from "./FlipCards";
 import { UiTour } from "./UiTour";
 import { DebugSlide } from "./DebugSlide";
 import { BadgeUnlock } from "./BadgeUnlock";
+import { AlgorithmLab } from "./AlgorithmLab";
+import { AlgorithmVideo } from "./AlgorithmVideo";
 import { getBadgeForSession } from "@/data/badges";
 
 function CodePanel({ lines }: { lines: string[] }) {
@@ -40,10 +42,12 @@ export function SlideLayout({
   slide,
   sessionId,
   showBadge,
+  labTheme = false,
 }: {
   slide: SlideData;
   sessionId?: number;
   showBadge?: boolean;
+  labTheme?: boolean;
 }) {
   // Background variants
   const bgClasses = {
@@ -58,16 +62,17 @@ export function SlideLayout({
 
   // Screenshot tours need the vertical room, so the heading gets compact.
   const compact = slide.type === "ui-tour";
+  const Heading = labTheme ? "h1" : "h2";
 
   return (
-    <div className={`min-h-screen pt-24 pb-32 px-8 flex flex-col items-center justify-center transition-colors duration-500 ${bgClass}`}>
+    <div className={`flex flex-col items-center ${labTheme ? "px-4 py-8 sm:px-8 sm:py-12" : `min-h-screen pt-24 pb-32 px-8 justify-center transition-colors duration-500 ${bgClass}`}`}>
       <motion.div
         key={`slide-content-${slide.id}`}
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -30 }}
         transition={{ duration: 0.5 }}
-        className="w-full max-w-6xl mx-auto flex flex-col items-center"
+        className="lesson-slide-content w-full max-w-6xl mx-auto flex flex-col items-center"
       >
         {/* Title */}
         <div className={compact ? "flex items-center gap-4 self-start mb-6" : "text-center mb-8"}>
@@ -75,22 +80,33 @@ export function SlideLayout({
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ type: "spring", bounce: 0.5, delay: 0.2 }}
-            className={compact ? "text-4xl" : "text-6xl mb-4"}
+            className={compact ? "text-4xl" : labTheme ? "text-4xl mb-3" : "text-6xl mb-4"}
           >
             {slide.emoji}
           </motion.div>
-          <h2
-            className={`font-outfit font-extrabold text-slate-800 tracking-tight ${
-              compact ? "text-3xl md:text-4xl" : "text-5xl md:text-6xl"
+          <Heading
+            className={`font-outfit font-extrabold tracking-tight ${labTheme ? "text-white" : "text-slate-800"} ${
+              compact ? "text-3xl md:text-4xl" : labTheme ? "text-3xl sm:text-5xl text-balance" : "text-5xl md:text-6xl"
             }`}
           >
             {slide.title}
-          </h2>
+          </Heading>
         </div>
 
         {/* Real-screenshot tour of the Scratch editor */}
         {slide.type === "ui-tour" && slide.uiTour && (
           <UiTour tour={slide.uiTour} />
+        )}
+
+        {slide.algorithmDemo && (
+          <>
+            <p className="mb-5 max-w-xl text-center text-lg leading-relaxed text-slate-200">{slide.content.join(" ")}</p>
+            <AlgorithmLab demo={slide.algorithmDemo} />
+          </>
+        )}
+
+        {slide.type === "video" && slide.localVideo && (
+          <AlgorithmVideo video={slide.localVideo} prompt={slide.videoPrompt} />
         )}
 
         {/* Content Type specific rendering */}
@@ -137,7 +153,7 @@ export function SlideLayout({
         )}
 
         {/* Standard Image + Content */}
-        {(slide.type === "content" || slide.type === "homework" || slide.type === "activity") && (
+        {!slide.algorithmDemo && (slide.type === "content" || slide.type === "homework" || slide.type === "activity") && (
           <div className="flex flex-col md:flex-row gap-12 items-center w-full max-w-5xl">
             {/* Image section */}
             {slide.image && (
@@ -174,7 +190,7 @@ export function SlideLayout({
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.4 + idx * 0.1 }}
-                    className="font-inter text-2xl md:text-3xl text-slate-700 leading-relaxed font-medium"
+                    className={labTheme ? "font-inter text-lg md:text-2xl text-slate-100 leading-relaxed font-medium" : "font-inter text-2xl md:text-3xl text-slate-700 leading-relaxed font-medium"}
                   >
                     {text}
                   </motion.p>

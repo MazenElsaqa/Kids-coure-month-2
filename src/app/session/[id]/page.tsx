@@ -23,6 +23,8 @@ import type { SessionData } from "@/data/types";
 import { Navigation } from "@/components/Navigation";
 import { SlideLayout } from "@/components/SlideLayout";
 import { TeacherNotes } from "@/components/TeacherNotes";
+import Link from "next/link";
+import { PointsHUD } from "@/components/PointsHUD";
 import { Mascot } from "@/components/Mascot";
 
 export function generateStaticParams() {
@@ -103,6 +105,37 @@ export default async function SessionPage(props: {
   const totalSlides = session.slides.length;
   const prevSlideId = currentSlideId > 1 ? currentSlideId - 1 : null;
   const nextSlideId = currentSlideId < totalSlides ? currentSlideId + 1 : null;
+
+  if (sessionId === "1" || sessionId === "2") {
+    return (
+      <div className="lesson-theme">
+        <Navigation
+          sessionId={sessionId}
+          currentSlide={currentSlideId}
+          totalSlides={totalSlides}
+          prevSlideId={prevSlideId}
+          nextSlideId={nextSlideId}
+          lesson={{ title: session.title, slides: session.slides.map(({ id, title }) => ({ id, title })) }}
+        />
+        <main className="min-h-[65vh]">
+          <SlideLayout slide={currentSlide} sessionId={session.id} showBadge={showBadge} labTheme />
+        </main>
+        <div className="mx-auto mb-6 flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4">
+          <PointsHUD />
+          {nextSlideId ? (
+            <Link className="lesson-button lesson-button-primary" href={`/session/${sessionId}?slide=${nextSlideId}`}>
+              {currentSlide.localVideo ? "Skip or continue →" : "Next slide →"}
+            </Link>
+          ) : (
+            <Link className="lesson-button lesson-button-primary" href={sessionId === "1" ? "/session/2?slide=1" : "/curriculum"}>
+              {sessionId === "1" ? "Start Session 2 →" : "Back to the learning path →"}
+            </Link>
+          )}
+        </div>
+        <TeacherNotes key={currentSlideId} notes={currentSlide.teacherNotes} inline />
+      </div>
+    );
+  }
 
   return (
     <>

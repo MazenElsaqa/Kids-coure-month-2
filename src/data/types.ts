@@ -10,6 +10,8 @@ export interface BlockNode {
   falseChildren?: BlockNode[];
 }
 
+export type AlgorithmDemo = "route-builder" | "route-repair" | "mission-plan";
+
 export interface SlideData {
   id: number;
   title: string;
@@ -51,11 +53,13 @@ export interface SlideData {
     correctIndex: number;
     explanation?: string;
   };
+  algorithmDemo?: AlgorithmDemo;
   // Game-specific fields
   gameUrl?: string;
   // Video-specific fields
   videoUrl?: string;
   videoPrompt?: string;
+  localVideo?: { src: string; fallback: string };
   // Review-specific fields
   reviewPoints?: string[];
   // Activity-specific fields

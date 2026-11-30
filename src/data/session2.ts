@@ -5,85 +5,66 @@ export const session2: SessionData = {
   title: "Think Like a Programmer",
   subtitle: "Writing Good Algorithms",
   emoji: "🧠",
-  description: "Learn how to write your own algorithms and find mistakes!",
+  description: "Plan a robot delivery, write clearer instructions, and debug a route one step at a time.",
   color: "#8B5CF6",
   slides: [
     {
       id: 1,
-      title: "Quick Review!",
-      emoji: "🔄",
+      title: "The Robot Has a Delivery",
+      emoji: "📦",
       type: "content",
       content: [
-        "Welcome back, programmers! 👋",
-        "Last time we learned about Algorithms.",
-        "An Algorithm is a list of ordered steps.",
-        "We also played the Rabbit game! 🐰",
-        "Did the rabbit think by itself? NO!",
+        "The robot has a parcel to deliver. Its only instruction is ‘Take it there!’",
+        "Help it make a clear plan, test one part, and fix the first step that goes wrong."
       ],
-      image: "/images/s2-review.webp",
-      imagePrompt:
-        "A cute confident child sitting at a desk raising their hand eagerly, bright modern classroom, thinking bubbles with gears, realistic photography, warm lighting, educational atmosphere",
-      newWord: {
-        word: "Remember",
-        pronunciation: "re-MEM-ber",
-        meaning: "To keep something in your mind",
-        example: "I remember what an algorithm is!",
-      },
-      mascotMessage: "Do you remember me? I'm Cody! 🐰",
+      mascotMessage: "",
       teacherNotes: {
         questions: [
-          "Who remembers what an algorithm is?",
-          "Can computers think?",
+          "What does ‘there’ leave out?"
         ],
         expectedAnswers: [
-          "A list of steps",
-          "No, they only follow instructions",
+          "It does not say which door or how to get there."
         ],
         tips: [
-          "Praise students who remember",
-          "Remind them of the rabbit game",
+          "Put two labeled doors on a floor map. Let children point to different doors while hearing the same vague instruction."
         ],
-        transition: "Today we are going to write our own algorithms!",
-      },
-      bgVariant: "default",
+        transition: "Look for the details the robot needs.",
+        age6: [
+          "Ask which door, then point to it."
+        ],
+        age9: [
+          "Name two different actions a robot could take if the instruction is unclear."
+        ]
+      }
     },
     {
       id: 2,
-      title: "Good vs Bad Algorithm",
-      emoji: "✅",
+      title: "Give the Robot a Clear Step",
+      emoji: "🎯",
       type: "content",
       content: [
-        "What makes a GOOD algorithm?",
-        "✅ It has clear steps.",
-        "✅ It is in the RIGHT order.",
-        "What makes a BAD algorithm?",
-        "❌ Steps are missing or confusing.",
-        "❌ Steps are in the WRONG order.",
+        "‘Go there’ leaves the destination and direction unclear.",
+        "‘From START, move one square right’ gives a starting point, a direction, and a distance."
       ],
-      image: "/images/s2-good-bad.webp",
-      imagePrompt:
-        "Two whiteboards side by side, one with a neat green checkmark and organized colorful steps, the other with a red X and messy crossed-out steps, realistic photography, bright classroom setting",
-      newWord: {
-        word: "Compare",
-        pronunciation: "com-PAIR",
-        meaning: "To look at how things are the same or different",
-        example: "Let's compare the good and bad algorithms.",
-      },
-      mascotMessage: "Which one is better? The clear one! ✨",
+      mascotMessage: "",
       teacherNotes: {
         questions: [
-          "What happens if an algorithm is bad?",
+          "Can your partner follow the instruction without asking where to go?"
         ],
         expectedAnswers: [
-          "The computer makes a mistake or crashes!",
+          "They can start at the marked square and move one square right."
         ],
         tips: [
-          "Emphasize clarity and order",
-          "Remind them: the computer won't fix it for you!",
+          "Use the robot’s map to give the words physical meaning."
         ],
-        transition: "Let's look at an algorithm and see if it's good or bad...",
-      },
-      bgVariant: "purple",
+        transition: "Test someone else’s instructions next.",
+        age6: [
+          "Compare ‘move’ with ‘move one square right’ while pointing to the map."
+        ],
+        age9: [
+          "Write an instruction that still works when the robot starts facing another way."
+        ]
+      }
     },
     {
       id: 3,
@@ -156,39 +137,32 @@ export const session2: SessionData = {
     },
     {
       id: 5,
-      title: "Break It Down! 🧩",
-      emoji: "🧩",
-      type: "content",
+      title: "Break the Delivery Into Jobs",
+      emoji: "🤖",
+      type: "activity",
       content: [
-        "Big problems are hard.",
-        "Programmers break big problems into small steps!",
-        "This is called Decomposition.",
-        "Big: Clean your room 🧹",
-        "Small: 1. Make bed 2. Pick up toys 3. Put books away",
+        "Pick three smaller jobs the robot needs to finish the delivery."
       ],
-      image: "/images/s2-break-down.webp",
-      imagePrompt:
-        "A child happily putting together a colorful jigsaw puzzle on a table, the puzzle pieces are large and chunky, bright sunny room, realistic photography, top-down view",
-      newWord: {
-        word: "Break",
-        pronunciation: "BRAYK",
-        meaning: "To separate into smaller pieces",
-        example: "We break the big problem into small steps.",
-      },
-      mascotMessage: "Big problems, small steps! 🧩",
+      mascotMessage: "",
       teacherNotes: {
         questions: [
-          "If I say 'build a house', is that one step?",
+          "What must be true before the robot hands over the parcel?"
         ],
         expectedAnswers: [
-          "No! It's a big problem. We need small steps.",
+          "It has picked up the parcel and arrived at the right door."
         ],
         tips: [
-          "Don't worry if they forget 'Decomposition', just focus on 'break it down'",
+          "Read jobs aloud. After checking the plan, split one job into smaller steps on a floor map."
         ],
-        transition: "Let's practice breaking down a problem!",
+        transition: "Test what happens when one of those directions is wrong.",
+        age6: [
+          "Use the picture on each job and ask which one comes first."
+        ],
+        age9: [
+          "Name each job's goal and say how you would check it separately."
+        ]
       },
-      bgVariant: "default",
+      algorithmDemo: "mission-plan"
     },
     {
       id: 6,
@@ -299,38 +273,32 @@ export const session2: SessionData = {
     },
     {
       id: 9,
-      title: "Let's Write Together ✍️",
-      emoji: "✍️",
+      title: "Test and Repair the Route",
+      emoji: "🤖",
       type: "activity",
       content: [
-        "Let's write an algorithm for: Making Tea 🫖",
-        "What is step 1?",
-        "What is step 2?",
-        "Does any step repeat? (like stirring?)",
-        "Let's write it down!",
+        "Run the robot’s route. Find the first wrong step, replace it, and run the whole route again."
       ],
-      image: "/images/s2-tea.webp",
-      imagePrompt:
-        "A cozy setting with a teapot, a teacup, a tea bag, and a spoon neatly arranged on a table, warm sunlight streaming through a window, realistic photography, inviting atmosphere",
-      newWord: {
-        word: "Write",
-        pronunciation: "RITE",
-        meaning: "To put words on paper or a screen",
-        example: "We write instructions for the computer.",
-      },
-      mascotMessage: "Let's do it together! You tell me the steps! 🫖",
+      mascotMessage: "",
       teacherNotes: {
-        questions: ["What do we need first?", "What next?"],
+        questions: [
+          "What happened first that was different from the plan?"
+        ],
         expectedAnswers: [
-          "Get a cup, get a tea bag, pour hot water, wait, take out bag, drink",
+          "Step 2 turned Down into the wall. Change it to Right and retest."
         ],
         tips: [
-          "Use a whiteboard or chat to write the steps as they say them",
-          "Ask: 'Should we add sugar? If we add sugar, we need to REPEAT stirring!'",
+          "Stop the run at the first failure. Ask for one change and a prediction before trying it."
         ],
-        transition: "Amazing algorithm! Now for the ultimate test...",
+        transition: "Try a human robot with a partner.",
+        age6: [
+          "Point to the wall and pick one replacement arrow together."
+        ],
+        age9: [
+          "Show why fixing step 2 works and check the rest of the route from START."
+        ]
       },
-      bgVariant: "default",
+      algorithmDemo: "route-repair"
     },
     {
       id: 10,
@@ -402,36 +370,34 @@ export const session2: SessionData = {
     },
     {
       id: 12,
-      title: "Why This Matters 🎯",
-      emoji: "🎯",
-      type: "content",
-      content: [
-        "Every game you play...",
-        "Every app on your tablet...",
-        "Even the robots on Mars! 🚀",
-        "They all run on ALGORITHMS written by people like YOU.",
-        "You are learning to think like a programmer!",
-      ],
-      image: "/images/s2-why.webp",
-      imagePrompt:
-        "A split screen image showing a child holding a tablet with a game on the left, and a cool Mars rover on the right, connected by glowing lines of code, realistic photography mixed with cool graphics",
-      newWord: {
-        word: "Programmer",
-        pronunciation: "PRO-gram-er",
-        meaning: "A person who writes instructions for computers",
-        example: "I am learning to be a programmer!",
-      },
-      mascotMessage: "You are a programmer now! Be proud! 💻",
+      title: "Watch: Find the First Wrong Step",
+      emoji: "🎬",
+      type: "video",
+      content: [],
+      mascotMessage: "",
       teacherNotes: {
-        questions: ["What do you want to program one day?"],
-        expectedAnswers: ["A game, a robot, a website..."],
-        tips: [
-          "Inspire them with real-world examples",
-          "Show them that coding is a superpower",
+        questions: [
+          "Why do we run the whole route again after fixing it?"
         ],
-        transition: "Let's review everything we learned today!",
+        expectedAnswers: [
+          "To check both the changed step and all the steps after it."
+        ],
+        tips: [
+          "Pause on the wall. Let students suggest exactly one change before the reveal."
+        ],
+        transition: "Build a short route for someone else to test.",
+        age6: [
+          "Point to the wall and name the arrow that hit it."
+        ],
+        age9: [
+          "Describe the steps as test, locate, change, and retest."
+        ]
       },
-      bgVariant: "blue",
+      videoPrompt: "Watch the wall. What one change lets the robot finish?",
+      localVideo: {
+        src: "/lessons/algorithms/repair.mp4",
+        fallback: "The program says Right → Right. The first move hits the wall. It changes its first instruction to Down. Starting again, it goes Down and then Right to the gold square."
+      }
     },
     {
       id: 13,
@@ -475,46 +441,34 @@ export const session2: SessionData = {
     },
     {
       id: 14,
-      title: "Today's Review 🏆",
+      title: "Show What You Know",
       emoji: "🏆",
       type: "review",
-      content: [
-        "We learned so many programmer secrets today!",
-      ],
-      reviewPoints: [
-        "✅ Good algorithms are clear and in order.",
-        "✅ Debugging means finding mistakes 🔍",
-        "✅ Break big problems into small steps 🧩",
-        "✅ We can use REPEAT for loops 🔁",
-        "✅ We can use IF for choices ❓",
-        "✅ You are ready for Scratch! 🐱",
-      ],
-      image: "/images/s2-trophy.webp",
-      imagePrompt:
-        "A shiny golden trophy sitting on a desk next to a computer keyboard, glowing with magical light, realistic photography, celebratory atmosphere",
-      newWord: {
-        word: "Practice",
-        pronunciation: "PRAC-tis",
-        meaning: "To do something again and again to get better",
-        example: "I will practice writing algorithms.",
-      },
-      mascotMessage: "See you in Scratch! You're going to be awesome! 🐱🐰",
+      content: [],
+      mascotMessage: "",
       teacherNotes: {
         questions: [
-          "What does 'Break it down' mean?",
-          "What is it called when we do something again and again?",
+          "How could you make ‘go to the door’ easier to test?"
         ],
         expectedAnswers: [
-          "Make big problems small",
-          "A loop / Repeat",
+          "Break it into clear moves, run them in order, and check where the robot stops."
         ],
         tips: [
-          "Congratulate them on finishing the 'Unplugged' section",
-          "Next session will be on the computer with Scratch!",
+          "Ask the learner to show a fix, then explain why they reran the whole plan."
         ],
-        transition: "Here is your final homework challenge!",
+        transition: "Write and test a short set of directions at home.",
+        age6: [
+          "Give one clear direction and show the result."
+        ],
+        age9: [
+          "Predict the failing step in a new plan and verify a single fix."
+        ]
       },
-      bgVariant: "purple",
+      reviewPoints: [
+        "Break a big goal into smaller jobs.",
+        "Give each job instructions someone can test.",
+        "Find the first wrong step, make a fix, and run the plan again."
+      ]
     },
     {
       id: 15,

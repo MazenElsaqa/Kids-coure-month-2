@@ -5,129 +5,77 @@ export const session1: SessionData = {
   title: "What is an Algorithm?",
   subtitle: "How Computers Think",
   emoji: "🧠",
-  description: "Discover how computers work and learn what algorithms are!",
+  description: "Build a route for a treasure robot and see why precise, ordered instructions matter.",
   color: "#3B82F6",
   slides: [
     {
       id: 1,
-      title: "Welcome Back!",
-      emoji: "🎉",
+      title: "Can You Guide the Treasure Robot?",
+      emoji: "🤖",
       type: "content",
       content: [
-        "Hello everyone! 👋",
-        "Today we're going to discover something amazing.",
-        "We'll learn how games and apps are made!",
-        "Are you ready for an adventure? 🚀",
+        "Our robot needs instructions to reach the treasure.",
+        "Today you’ll put steps in order, predict what happens, and test your plan."
       ],
-      image: "/images/s1-welcome.webp",
-      imagePrompt:
-        "A happy diverse group of children aged 7-8 sitting in a bright modern classroom, looking excited at a large screen, realistic photography, natural lighting, warm and inviting atmosphere, ultra detailed",
-      newWord: {
-        word: "Computer",
-        pronunciation: "com-PEW-ter",
-        meaning: "An electronic machine that follows instructions",
-        example: "I use a computer to play games and learn new things.",
-      },
-      mascotMessage: "Hi friends! I'm Cody! Let's learn together! 🐰",
+      mascotMessage: "",
       teacherNotes: {
         questions: [
-          "Who has used a computer before?",
-          "What do you use computers for?",
-          "Do you think computers are smart?",
+          "What would you tell a robot to do first?"
         ],
         expectedAnswers: [
-          "Most students will raise hands",
-          "Games, videos, homework",
-          "Most will say yes — we'll challenge this!",
+          "Give one action it can follow, such as ‘move one square right.’"
         ],
         tips: [
-          "Start with energy and excitement",
-          "Let kids share their experiences",
-          "Build curiosity for what's coming",
+          "Lay out a small floor grid. Let one child play the robot and follow only the words given."
         ],
-        transition:
-          "Great! Now let me ask you something interesting about computers...",
-      },
-      bgVariant: "default",
+        transition: "Let’s see why the robot needs a plan.",
+        age6: [
+          "Point to a direction and move one square together."
+        ],
+        age9: [
+          "Ask for an instruction with a clear direction and distance."
+        ]
+      }
     },
     {
       id: 2,
-      title: "Can Computers Think?",
+      title: "How Does the Robot Know What to Do?",
       emoji: "🤔",
       type: "content",
       content: [
-        "Here's a big question: Can computers think? 🧠",
-        "Can a computer decide what to eat for lunch?",
-        "Can it make a sandwich by itself?",
-        "The answer is... NO! Computers cannot think!",
-        "They can only follow instructions that WE give them.",
+        "Our classroom robot follows the instructions in its program.",
+        "Tell it only ‘find the treasure’ and it still needs a set of moves to follow.",
       ],
       image: "/images/s1-computer-think.webp",
-      imagePrompt:
-        "A friendly modern robot with question marks floating around its head, standing in a bright kitchen looking confused at sandwich ingredients, realistic 3D render, bright lighting, playful atmosphere",
-      newWord: {
-        word: "Think",
-        pronunciation: "THINK",
-        meaning: "To use your brain to understand something",
-        example: "I think about what game to play after school.",
-      },
-      mascotMessage: "Hmm, can I think? Let me try... 🤔 Nope! I can't!",
+      mascotMessage: "",
       teacherNotes: {
-        questions: [
-          "Can a computer make a sandwich?",
-          "Can a computer decide what to eat?",
-          "Can a computer feel happy or sad?",
-        ],
-        expectedAnswers: [
-          "No! It doesn't have hands or a brain",
-          "No! It doesn't know what food is",
-          "No! It doesn't have feelings",
-        ],
-        tips: [
-          "Make it fun — act confused like a robot",
-          "Let students debate before revealing the answer",
-          "Use funny examples they can relate to",
-        ],
-        transition: "So if computers can't think... how do we talk to them?",
+        questions: ["What’s missing from ‘find the treasure’?"],
+        expectedAnswers: ["It gives a goal, but it does not say what moves to make."],
+        tips: ["Keep the discussion on this robot model. More complex programs can use information to choose among actions."],
+        transition: "Let’s check what a clear instruction sounds like.",
+        age6: ["Give the learner a simple move to act out."],
+        age9: ["Ask what information a program would need to choose a safe move on its own."],
       },
-      bgVariant: "default",
     },
     {
       id: 3,
-      title: "Quick Quiz!",
+      title: "Goal or Instruction?",
       emoji: "📝",
       type: "quiz",
-      content: ["Let's test what we just learned!"],
+      content: [],
       quiz: {
-        question: "Which of these can a computer do by itself?",
-        options: [
-          "🍕 Decide what to eat",
-          "😊 Feel happy",
-          "🖥️ Show pictures on screen",
-          "🤔 Think of a new idea",
-        ],
+        question: "Which instruction tells our robot exactly how to move?",
+        options: ["Find the treasure", "Go somewhere", "Move one square to the right"],
         correctIndex: 2,
+        explanation: "This instruction gives the robot a direction and a distance.",
       },
-      newWord: {
-        word: "Quiz",
-        pronunciation: "KWIZ",
-        meaning: "A short test with questions",
-        example: "Let's take a quiz to see what we learned!",
-      },
-      mascotMessage: "Pick the right answer! You got this! 💪",
+      mascotMessage: "",
       teacherNotes: {
-        questions: ["Why can't computers feel happy?", "Why can they show pictures?"],
-        expectedAnswers: [
-          "Because they don't have feelings",
-          "Because someone programmed them to do it",
-        ],
-        tips: [
-          "Let students discuss before clicking",
-          "Celebrate the correct answer with excitement",
-        ],
-        transition: "Amazing! Now let's talk about languages...",
+        questions: ["What does ‘find the treasure’ tell us?"],
+        expectedAnswers: ["It tells us the goal. The robot still needs instructions for how to get there."],
+        tips: ["Point to the start square and act out the chosen instruction."],
+        transition: "Computers need instructions in a form their programs can run.",
       },
-      bgVariant: "blue",
     },
     {
       id: 4,
@@ -214,43 +162,38 @@ export const session1: SessionData = {
     },
     {
       id: 6,
-      title: "What is an Algorithm?",
-      emoji: "📋",
+      title: "What Is an Algorithm?",
+      emoji: "🧭",
       type: "content",
       content: [
-        "Before programming, everything starts with a PLAN.",
-        "This plan is called an Algorithm!",
-        "An Algorithm is a list of steps to solve a problem.",
-        "Like a recipe for cooking! 👨‍🍳",
-        "Step 1, Step 2, Step 3... in the right order!",
+        "An algorithm is an ordered set of steps for doing a task or solving a problem.",
+        "A program puts instructions into a form a computer can run."
       ],
-      image: "/images/s1-algorithm.webp",
-      imagePrompt:
-        "A beautifully organized checklist on a whiteboard with numbered colorful steps, in a bright modern classroom, with a child pointing at it excitedly, realistic photography, clean and vibrant",
-      newWord: {
-        word: "Algorithm",
-        pronunciation: "AL-guh-rith-um",
-        meaning: "A list of ordered steps to solve a problem",
-        example: "Following a recipe is an algorithm for cooking!",
-      },
-      mascotMessage: "This is SUPER important! Remember this word! 🌟",
+      mascotMessage: "",
       teacherNotes: {
         questions: [
-          "What's an algorithm?",
-          "Can you think of steps you follow every day?",
+          "Can two different routes reach the same treasure?"
         ],
         expectedAnswers: [
-          "A list of steps",
-          "Brushing teeth, getting dressed, etc.",
+          "Yes. Different valid sets of steps can solve the same task."
         ],
         tips: [
-          "Repeat the word 'Algorithm' multiple times",
-          "Make students say it together",
-          "Connect it to everyday life immediately",
+          "Compare two routes on the floor. Ask which route has fewer steps after both routes work."
         ],
-        transition: "Let me show you an algorithm you already know...",
+        transition: "First, try an algorithm for a familiar task.",
+        age6: [
+          "Let the learner show two steps with picture cards."
+        ],
+        age9: [
+          "Ask for another valid route and compare the number of steps."
+        ]
       },
-      bgVariant: "purple",
+      newWord: {
+        word: "Algorithm",
+        pronunciation: "AL-guh-ri-thum",
+        meaning: "An ordered set of steps to solve a problem or do a task",
+        example: "Follow arrows to reach a treasure."
+      }
     },
     {
       id: 7,
@@ -332,83 +275,63 @@ export const session1: SessionData = {
     },
     {
       id: 9,
-      title: "Computers Follow Exactly!",
+      title: "Program the Treasure Robot",
       emoji: "🤖",
-      type: "content",
+      type: "activity",
       content: [
-        "Computers NEVER guess.",
-        "Computers NEVER think on their own.",
-        "They follow instructions EXACTLY as we write them.",
-        "If we write a wrong instruction...",
-        "The computer does the WRONG thing! 😱",
+        "Predict the first move. Then add arrows and run them one at a time."
       ],
-      image: "/images/s1-robot.webp",
-      imagePrompt:
-        "A friendly cute robot with big expressive eyes following arrows on the floor in a bright modern room, the robot looks determined and focused, realistic 3D render, warm lighting, playful atmosphere",
-      newWord: {
-        word: "Instruction",
-        pronunciation: "in-STRUC-tion",
-        meaning: "A command that tells someone what to do",
-        example: "The robot follows my instruction to move forward.",
-      },
-      mascotMessage: "I follow every step — even the wrong ones! 😅",
+      mascotMessage: "",
       teacherNotes: {
         questions: [
-          "What happens if we give a wrong instruction?",
-          "Does the computer say 'that's wrong, let me fix it'?",
+          "If you put Down before the second Right, what might happen?"
         ],
         expectedAnswers: [
-          "The computer does the wrong thing!",
-          "No! It just does what we told it to do!",
+          "From the top of column 2, Down hits the wall."
         ],
         tips: [
-          "Emphasize: computers are OBEDIENT, not SMART",
-          "This is the key lesson: responsibility is on the programmer",
+          "Try Right, Right, Down, Down, Right. Then replay a route with the second Right switched to Down."
         ],
-        transition:
-          "Now let's try being programmers ourselves with a fun game!",
+        transition: "Watch how a tiny change can send the robot somewhere else.",
+        age6: [
+          "Start with just one arrow and ask the learner to point to the next square."
+        ],
+        age9: [
+          "Find two valid routes, then compare their lengths."
+        ]
       },
-      bgVariant: "default",
+      algorithmDemo: "route-builder"
     },
     {
       id: 10,
-      title: "Let's Play a Game!",
-      emoji: "🐰",
-      type: "content",
-      content: [
-        "Now it's YOUR turn to be a programmer! 🎮",
-        "We're going to control a rabbit.",
-        "The rabbit can NOT think by itself.",
-        "It only follows YOUR instructions!",
-        "Give it the right steps to reach the goal! 🥕",
-      ],
-      image: "/images/s1-rabbit-intro.webp",
-      imagePrompt:
-        "A cute cartoon white rabbit standing at the start of a simple maze, looking at the player expectantly, colorful blocks and arrows around it, bright playful style, game-like environment, 3D cartoon render",
-      newWord: {
-        word: "Control",
-        pronunciation: "con-TROL",
-        meaning: "To make something do what you want",
-        example: "I control the rabbit by giving it instructions.",
-      },
-      mascotMessage: "Time to play! Give me instructions! 🎮🐰",
+      title: "Watch: Same Arrows, Different Order",
+      emoji: "🎬",
+      type: "video",
+      content: [],
+      mascotMessage: "",
       teacherNotes: {
         questions: [
-          "What do you think the rabbit will do?",
-          "Will it find its way alone?",
+          "Which order reached the gold square?"
         ],
         expectedAnswers: [
-          "Follow our instructions!",
-          "No! We need to tell it every step!",
+          "Down followed by Right reached the gold square. Right first hit the wall."
         ],
         tips: [
-          "Build excitement before opening the game",
-          "Remind them: the rabbit is like a computer — it only follows instructions",
-          "Let students try one at a time or as a group",
+          "Pause just before the first arrow runs. Ask for a prediction before revealing the result."
         ],
-        transition: "Ready? Let's open the game!",
+        transition: "Use that idea when you try the next game.",
+        age6: [
+          "Say each arrow aloud and point to its square."
+        ],
+        age9: [
+          "Explain why using the same commands can still give a different result."
+        ]
       },
-      bgVariant: "orange",
+      videoPrompt: "Both plans use the same arrows. Which plan avoids the wall?",
+      localVideo: {
+        src: "/lessons/algorithms/order.mp4",
+        fallback: "The robot starts in the top-left square. A wall blocks the square to its right. Right → Down stops at the wall. Down → Right reaches the gold square."
+      }
     },
     {
       id: 11,
@@ -527,52 +450,34 @@ export const session1: SessionData = {
     },
     {
       id: 14,
-      title: "What Did We Learn?",
-      emoji: "💬",
+      title: "Show What You Know",
+      emoji: "🏆",
       type: "review",
-      content: [
-        "Let's think about what happened in the game!",
-      ],
-      reviewPoints: [
-        "✅ Computers do NOT think — they follow instructions",
-        "✅ Humans and computers use different languages",
-        "✅ An Algorithm is a list of ordered steps",
-        "✅ The ORDER of steps matters!",
-        "✅ Wrong instructions = Wrong result!",
-        "✅ We are learning to THINK like programmers!",
-      ],
-      image: "/images/s1-review.webp",
-      imagePrompt:
-        "A happy child giving a thumbs up in front of a computer screen showing a completed puzzle, bright modern classroom, celebration confetti, realistic photography, warm lighting",
-      newWord: {
-        word: "Review",
-        pronunciation: "re-VIEW",
-        meaning: "To look back at what you learned",
-        example: "Let's do a review of today's lesson!",
-      },
-      mascotMessage: "You're all AMAZING! I'm so proud! 🌟🐰",
+      content: [],
+      mascotMessage: "",
       teacherNotes: {
         questions: [
-          "Did the rabbit think by itself?",
-          "What happened when we forgot a step?",
-          "What happened when the order was wrong?",
-          "What is an algorithm?",
+          "How do you know your algorithm works?"
         ],
         expectedAnswers: [
-          "No! We had to tell it everything!",
-          "The rabbit went to the wrong place!",
-          "It didn't work correctly!",
-          "A list of steps in order!",
+          "I run the steps in order and check whether the robot reaches the goal."
         ],
         tips: [
-          "Go through each review point with energy",
-          "Ask students to repeat key concepts",
-          "End with encouragement: 'You're becoming programmers!'",
+          "Give a partner a new starting square. Let them describe a plan before testing it."
         ],
-        transition:
-          "Great work today! Before we go, here's a fun homework challenge...",
+        transition: "Make one short algorithm for home.",
+        age6: [
+          "Point to the correct first arrow and say what happens."
+        ],
+        age9: [
+          "Explain one mistake you found and how testing helped you fix it."
+        ]
       },
-      bgVariant: "purple",
+      reviewPoints: [
+        "An algorithm gives ordered steps for a goal.",
+        "Changing the order can change the result.",
+        "Predict, run, and check the result."
+      ]
     },
     {
       id: 15,

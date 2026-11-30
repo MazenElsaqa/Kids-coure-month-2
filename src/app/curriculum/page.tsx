@@ -13,7 +13,7 @@ export default function CurriculumPage() {
 
   return (
     <main className="min-h-screen bg-slate-50">
-      <header className="bg-slate-900 text-slate-50">
+      <header className="lesson-theme lesson-path-header">
         <div className="max-w-5xl mx-auto px-5 sm:px-6 py-12 md:py-14">
           <Link
             href="/"

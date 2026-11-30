@@ -144,3 +144,165 @@ body {
   background: var(--color-primary-light);
   color: white;
 }
+
+/* Algorithm Adventure theme */
+.lesson-theme {
+  --lesson-bg: #101322;
+  --lesson-panel: #1a2036;
+  --lesson-control: #252c47;
+  --lesson-border: #4b5378;
+  --lesson-text: #f5f3ff;
+  --lesson-accent: #c4b5fd;
+  --lesson-gold: #ffd37b;
+  min-height: 100vh;
+  color: var(--lesson-text);
+  background: radial-gradient(ellipse at 55% 0%, #282054 0%, transparent 44rem), var(--lesson-bg);
+}
+
+.lesson-theme.lesson-path-header { min-height: auto; }
+
+.lesson-teacher h4 { color: #514181; }
+
+.lesson-hero {
+  border: 1px solid var(--lesson-border);
+  border-radius: 2rem;
+  background: radial-gradient(ellipse at 65% 0%, #403374, transparent 80%), var(--lesson-panel);
+  padding: clamp(2rem, 6vw, 5rem) 1rem;
+}
+
+.lesson-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--lesson-bg);
+  border-bottom: 1px solid var(--lesson-border);
+}
+
+.lesson-progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: .3rem;
+  border: 0;
+  background: var(--lesson-control);
+}
+
+.lesson-progress::-webkit-progress-bar { background: var(--lesson-control); }
+.lesson-progress::-webkit-progress-value { background: linear-gradient(90deg, var(--lesson-accent), #70e7cb); }
+.lesson-progress::-moz-progress-bar { background: var(--lesson-accent); }
+
+.lesson-button, .route-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: .5rem .8rem;
+  border: 1px solid var(--lesson-border);
+  border-radius: .8rem;
+  background: var(--lesson-control);
+  color: var(--lesson-text);
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.lesson-button:not(:disabled):hover, .route-step:hover { border-color: var(--lesson-accent); }
+.lesson-button-primary { background: var(--lesson-accent); color: #211642; }
+.lesson-button:disabled { cursor: default; opacity: .55; }
+
+.lesson-theme :is(button, a, summary):focus-visible {
+  outline: 3px solid var(--lesson-gold);
+  outline-offset: 3px;
+}
+
+.lesson-menu {
+  position: absolute;
+  top: calc(100% + .5rem);
+  left: 0;
+  width: min(19rem, calc(100vw - 7rem));
+  max-height: 55vh;
+  overflow-y: auto;
+  background: var(--lesson-panel);
+  border: 1px solid var(--lesson-border);
+  border-radius: 1rem;
+  padding: .5rem;
+}
+
+.lesson-menu-link { display: block; padding: .55rem; border-radius: .5rem; }
+.lesson-menu-link:hover, .lesson-menu-link[aria-current] { background: var(--lesson-control); color: var(--lesson-accent); }
+
+.lesson-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 2rem);
+  align-items: center;
+  width: min(100%, 58rem);
+  padding: clamp(.85rem, 3vw, 1.6rem);
+  border: 1px solid var(--lesson-border);
+  border-radius: 1.4rem;
+  background: var(--lesson-panel);
+  box-shadow: 0 20px 50px #07081655;
+}
+
+@media (min-width: 48rem) {
+  .lesson-lab:not(.lesson-lab-single) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+.lesson-lab-single { text-align: center; }
+
+.robot-map {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 25rem);
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid var(--lesson-border);
+  border-radius: 1rem;
+}
+
+.robot-tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: #252b47;
+  border: 1px solid #3d4565;
+  font-size: clamp(1.4rem, 4vw, 2.25rem);
+}
+
+.robot-tile:nth-child(even) { background: #202640; }
+.robot-tile small { align-self: end; padding-bottom: .2rem; font-size: .6rem; color: #d8d5ef; }
+
+.robot-token {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: grid;
+  place-items: center;
+  width: 25%;
+  height: calc(100% / 3);
+  transition: transform 220ms ease-out;
+  font-size: clamp(1.7rem, 5vw, 3rem);
+  pointer-events: none;
+}
+
+.route-step[data-ran="true"], .route-step[aria-pressed="true"] {
+  color: #24183e;
+  background: var(--lesson-gold);
+}
+
+.mission-card {
+  border: 1px solid var(--lesson-border);
+  border-radius: .85rem;
+  padding: .75rem .5rem;
+  background: var(--lesson-control);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot-token { transition: none; }
+  .lesson-theme .lesson-slide-content, .lesson-theme .lesson-slide-content * {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

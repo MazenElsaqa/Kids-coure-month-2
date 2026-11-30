@@ -1,45 +1,29 @@
-import Image from "next/image";
 import Link from "next/link";
-import { firstLessons, firstUnitPath } from "@/data/firstUnit";
+import { Photo } from "@/components/foundations/Photo";
+import { foundationLessons, foundationsPath, foundationsTitle } from "@/data/foundations";
 
-export const metadata = { title: "My Computer, My First Scratch Project" };
-
-const visuals = ["scratch", "desktop", "files", "browser"];
+export const metadata = { title: foundationsTitle };
 
 export default function FirstComputerUnit() {
   return (
-    <main className="fu-wrap fu-overview">
-      <section className="fu-cover">
+    <main className="cf-wrap cf-overview">
+      <section className="cf-overview-hero">
         <div>
-          <p className="fu-kicker">Unit 1 · 4 lessons</p>
-          <h1>My Computer,<br />My First <em>Scratch Project</em></h1>
-          <p>Run a robot in Scratch, get comfortable with your computer, and learn to save and find your work.</p>
-          <Link className="fu-button" href={`${firstUnitPath}/${firstLessons[0].slug}`}>Start lesson 01 <span aria-hidden="true">→</span></Link>
+          <p className="cf-kicker">Unit 1 · {foundationLessons.length} one-hour lessons</p>
+          <h1>{foundationsTitle}</h1>
+          <p className="cf-lead">Get comfortable with a real computer. Identify its parts, follow a click, and learn to save and find your own work.</p>
+          <Link className="cf-link cf-callout" href={`${foundationsPath}/${foundationLessons[0].slug}`}>Start lesson 01 →</Link>
         </div>
-        <div className="fu-cover-art" aria-hidden="true">
-          <div className="fu-cover-screen">
-            <div className="fu-window-title"><i /><i /><i /></div>
-            <div className="fu-cover-scene">
-              <span className="fu-star">✦</span>
-              <Image src="/lesson-files/first-robot.png" alt="" width={158} height={145} priority />
-              <span className="fu-cover-flag">⚑</span>
-            </div>
-          </div>
-          <div className="fu-cover-code"><span>⚑ Green flag</span><span>→ Move</span><span>◇ Say hello</span></div>
-        </div>
+        <Photo name="desktop" label="A desktop computer with monitor and keyboard" priority />
       </section>
-      <section id="lessons" aria-labelledby="lesson-list">
-        <h2 id="lesson-list">Your first four lessons</h2>
-        <div className="fu-unit-list">
-          {firstLessons.map((lesson, i) => (
-            <Link className="fu-unit-card" data-scene={visuals[i]} href={`${firstUnitPath}/${lesson.slug}`} key={lesson.slug}>
-              <span className="fu-card-number">{String(i + 1).padStart(2, "0")}</span>
-              <span className="fu-card-name"><strong>{lesson.title}</strong><span>{lesson.summary}</span></span>
-              <span className="fu-card-arrow" aria-hidden="true">↗</span>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <h2>Lessons</h2>
+      <ol className="cf-lesson-list">
+        {foundationLessons.map((lesson, index) => (
+          <li key={lesson.slug}><Link href={`${foundationsPath}/${lesson.slug}`}>
+            <span>{String(index + 1).padStart(2, "0")}</span><div><strong>{lesson.title}</strong><p>{lesson.summary}</p></div><span aria-hidden="true">→</span>
+          </Link></li>
+        ))}
+      </ol>
     </main>
   );
 }

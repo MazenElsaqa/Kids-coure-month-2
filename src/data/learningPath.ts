@@ -1,15 +1,24 @@
+import { foundationLessons, foundationsTitle } from "./foundations";
+
 export const learningPath = [
-  { name: "My Computer, My First Scratch Project", lessons: ["Meet Your Computer", "Mouse, Keyboard & Desktop", "Files, Folders, Save & Reopen", "Browser, Downloads & Projects"] },
-  { name: "Make a Sprite Follow Your Instructions", lessons: ["Inside Scratch", "Algorithms & Sequence", "Break It Down, Test & Debug", "Motion, Coordinates & Direction"] },
-  { name: "Bring Your Project to Life", lessons: ["Looks, Costumes & Animation", "Events", "Loops", "Sound, Timing & Dance Party"] },
-  { name: "How the Computer Runs and Saves Your Work", lessons: ["Input, Processing & Output", "CPU, Programs & the Operating System", "RAM, Storage & Unsaved Work"] },
-  { name: "Build Games with Rules and Data", lessons: ["Decisions", "Sensing & the Maze Game", "Variables, Score & Reset", "Ask, Answer & Show", "Operators & Randomness", "Catch the Apples"] },
-  { name: "Make Sprites Work Together", lessons: ["Broadcast", "Interactive Movie", "Clones", "Weather Factory", "Lists"] },
-  { name: "Reuse Code and Finish a Scratch Project", lessons: ["My Blocks", "Position, Speed, Gravity & Jumping", "Scratch Capstone: Build", "Scratch Capstone: Test & Present"] },
-  { name: "Bits, Pixels & Networks", lessons: ["Bits, Bytes & Binary Calculation", "Text and ASCII", "Images, Pixels, Color & File Size", "Wi-Fi, Packets, Routers & the Web"] },
-  { name: "From Blocks to Python", lessons: ["Your First Python Program", "Input and Output", "Variables, Values & Assignment", "Data Types", "Conversion, Expressions & Calculations"] },
-  { name: "Make Decisions and Repeat", lessons: ["Comparisons, If, Elif & Else", "Boolean Logic", "For Loops & Range", "While Loops & Input Validation"] },
-  { name: "Work with Text and Collections", lessons: ["Strings", "Lists", "Dictionaries", "Build a Quiz Program"] },
-  { name: "Organize, Save & Test Programs", lessons: ["Functions and Inputs", "Return Values", "Files in Python", "Testing and Debugging"] },
-  { name: "Python Capstone", lessons: ["Plan Your Program", "Build & Debug", "Playtest, Improve & Present"] },
+  { phase: "Foundations", name: foundationsTitle, lessons: foundationLessons.map(lesson => lesson.title) },
+  { phase: "Foundations", name: "How Computers Represent Information", lessons: ["Signals, Bits & Bytes", "Binary Numbers", "Text Encoding & ASCII", "Images, Pixels, Colour & File Size", "Computer Languages & Machine Instructions"] },
+  { phase: "Foundations", name: "Networks & Everyday Technology", lessons: ["Local Networks · Ethernet & Wi-Fi", "Bluetooth & Pairing", "The Internet · Routers & Packets", "The Web · Browser, Website & Search", "What Happens When You Open a Website?", "Apps, Web Apps, Offline Use & Safe Sharing"] },
+  { phase: "Foundations", name: "Think Before You Program", lessons: ["Algorithms & Sequence", "Flowcharts", "Decisions · Yes/No and If/Else", "Repetition & Stopping Conditions", "Decompose, Test & Debug"] },
+  { phase: "Scratch", name: "Scratch Foundations", lessons: ["Meet the Editor", "Turn a Flowchart into Blocks", "Test and Debug a Script", "Motion, Coordinates & Direction"] },
+  { phase: "Scratch", name: "Animation, Events & Loops", lessons: ["Events & Handlers", "Costumes & Animation", "Repeat a Fixed Number", "Forever & Repeat Until", "Sound, Timing & Dance Party"] },
+  { phase: "Scratch", name: "Games, Rules & Data", lessons: ["If & Else", "Sensing & Maze Game", "Variables, Score & Reset", "Ask, Answer & Show", "Operators & Randomness", "Catch the Apples"] },
+  { phase: "Scratch", name: "Messages, Clones & Collections", lessons: ["Broadcast & Broadcast and Wait", "Interactive Movie", "Create, Run & Delete Clones", "Weather Factory", "Lists"] },
+  { phase: "Scratch", name: "Reuse Code & Finish a Project", lessons: ["My Blocks & Inputs", "Position, Speed, Gravity & Jumping", "Scratch Capstone: Build", "Scratch Capstone: Test & Present"] },
+  { phase: "Python", name: "Read and Write Python", lessons: ["Editor, Run & Print", "Input & Output", "Variables, Values & Assignment", "Data Types", "Conversion & Calculations"] },
+  { phase: "Python", name: "Logic & Loops", lessons: ["Comparisons & If", "Boolean Logic", "For Loops & Range", "While Loops & Stopping Conditions"] },
+  { phase: "Python", name: "Text & Collections", lessons: ["Strings & Cleaning Input", "Lists", "Dictionaries", "Build a Quiz Program"] },
+  { phase: "Python", name: "Organize, Save & Test Code", lessons: ["Functions & Parameters", "Return Values", "Read & Write Files", "Testing, Debugging & Invalid Input"] },
+  { phase: "Python", name: "Python Capstone", lessons: ["Plan Your Program & Tests", "Build & Debug", "Playtest, Improve & Present"] },
 ] as const;
+
+export const roadmapUnits = learningPath.map((unit, index) => ({
+  ...unit,
+  number: index + 1,
+  firstLesson: 1 + learningPath.slice(0, index).reduce((sum, previous) => sum + previous.lessons.length, 0),
+}));

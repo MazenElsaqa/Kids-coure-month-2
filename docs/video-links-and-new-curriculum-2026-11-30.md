@@ -10,3 +10,7 @@ The clips are silent, with actions and results shown on screen. Both use the web
 ## First unit of the Scratch-first curriculum
 
 Lesson 1 has an intentionally empty optional video slot in the teacher guide. The unit uses an illustrated practice stage and a downloadable Scratch project.
+
+## Computer Foundations slide format
+
+Each lesson provides an empty Watch slot, an observation prompt for before viewing, a check for after viewing, and an alternate classroom explanation. No new videos were added.

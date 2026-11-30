@@ -1,0 +1,149 @@
+{
+  "desktop": {
+    "title": "ABS PC and monitor setup.jpg",
+    "artist": "Masterandbeef",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ABS_PC_and_monitor_setup.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "laptop": {
+    "title": "A laptop as a computer machine.jpg",
+    "artist": "Bisasco baby",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_laptop_as_a_computer_machine.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "keyboard": {
+    "title": "Dell keyboard.jpg",
+    "artist": "NEELA ANIRUDH",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dell_keyboard.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "mouse": {
+    "title": "A computer mouse in black and white with a computer keyboard behind it.jpg",
+    "artist": "Charlie Smith FDTB",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:A_computer_mouse_in_black_and_white_with_a_computer_keyboard_behind_it.jpg",
+    "licenseUrl": ""
+  },
+  "trackpad": {
+    "title": "Laptop touchpad 20190320.jpg",
+    "artist": "Santeri Viinamäki",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Laptop_touchpad_20190320.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "webcam": {
+    "title": "Webcam 01.jpg",
+    "artist": "Pmwiki1",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Webcam_01.jpg",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "microphone": {
+    "title": "Yeti-USB-Microphone.jpg",
+    "artist": "Evan-Amos",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Yeti-USB-Microphone.jpg",
+    "licenseUrl": ""
+  },
+  "gamepad": {
+    "title": "Logitech F710, forward.jpg",
+    "artist": "FreeMediaKid!",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Logitech_F710,_forward.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "scanner": {
+    "title": "Epson V850 scanner open 20230920.jpg",
+    "artist": "Santeri Viinamäki",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Epson_V850_scanner_open_20230920.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "headphones": {
+    "title": "Sennheiser HD650 headphones.jpg",
+    "artist": "Lucasbosch",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sennheiser_HD650_headphones.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "monitor": {
+    "title": "Dell monitor and keyboard.jpg",
+    "artist": "Takuya Oikawa",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dell_monitor_and_keyboard.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "printer": {
+    "title": "HP Deskjet All in One Printer.jpg",
+    "artist": "Kskhh",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HP_DeskJet_2630_All-in-One_Printer.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "touchscreen": {
+    "title": "Smartphone mit aktivierter Bildschirmtastatur.jpg",
+    "artist": "Karl432",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Smartphone_mit_aktivierter_Bildschirmtastatur.jpg",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "board": {
+    "title": "Computer Motherboard Closeup.jpg",
+    "artist": "Lenharth Systems",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Computer_Motherboard_Closeup.jpg",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "cpu": {
+    "title": "Intel Core i5 750 1.jpg",
+    "artist": "Qurren",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Intel_Core_i5_750_1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "ram": {
+    "title": "RAM Module (SDRAM-DDR4).jpg",
+    "artist": "ElooKoN",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:RAM_Module_(SDRAM-DDR4).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "ssd": {
+    "title": "SsdInsideOfAsusGl553vdByDesignermadsen-df9aeo4.jpg",
+    "artist": "Kent Madsen (Designermadsen)",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SsdInsideOfAsusGl553vdByDesignermadsen-df9aeo4.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "desktop-ui": {
+    "title": "XFCE-4.12-Desktop.png",
+    "artist": "Xfce Project",
+    "license": "GPL",
+    "source": "https://commons.wikimedia.org/wiki/File:XFCE-4.12-Desktop.png",
+    "licenseUrl": "http://www.gnu.org/licenses/gpl.html"
+  },
+  "files-ui": {
+    "title": "Debian 10.0.0 Xfce Thunar 1.8.4 Xfce theme - English.png",
+    "artist": "The Debian Project",
+    "license": "GPL",
+    "source": "https://commons.wikimedia.org/wiki/File:Debian_10.0.0_Xfce_Thunar_1.8.4_Xfce_theme_-_English.png",
+    "licenseUrl": "http://www.gnu.org/licenses/gpl.html"
+  },
+  "browser-ui": {
+    "title": "Firefox Browser Creative Commons screenshot.png",
+    "artist": "Software: Mozilla Foundation and contributors Website: Creative Commons and contributors Screenshot: Nobodyknowsmee",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Firefox_Browser_Creative_Commons_screenshot.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "speakers": {
+    "title": "Logitech-usb-speakers.jpg",
+    "artist": "Evan-Amos",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Logitech-usb-speakers.jpg",
+    "licenseUrl": ""
+  }
+}

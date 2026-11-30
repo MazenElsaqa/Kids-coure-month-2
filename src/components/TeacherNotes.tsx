@@ -4,11 +4,11 @@ import { useState } from "react";
 import { SlideData } from "@/data/types";
 import { motion, AnimatePresence } from "framer-motion";
 
-export function TeacherNotes({ notes }: { notes: SlideData["teacherNotes"] }) {
+export function TeacherNotes({ notes, inline = false }: { notes: SlideData["teacherNotes"]; inline?: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="fixed bottom-0 left-0 w-full z-40 px-8 pb-4 pointer-events-none">
+    <div className={inline ? "lesson-teacher mx-auto max-w-4xl px-4 pb-6" : "fixed bottom-0 left-0 w-full z-40 px-8 pb-4 pointer-events-none"}>
       <div className="max-w-4xl mx-auto flex justify-start pointer-events-auto">
         <div className="bg-white rounded-t-2xl shadow-[0_-4px_20px_rgba(0,0,0,0.1)] border border-gray-200 overflow-hidden">
           <button
@@ -16,7 +16,7 @@ export function TeacherNotes({ notes }: { notes: SlideData["teacherNotes"] }) {
             aria-expanded={isOpen}
             className="w-full min-h-11 px-6 py-2 bg-slate-100 hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset transition-colors flex items-center justify-between gap-4 text-slate-600 font-semibold text-sm"
           >
-            <span>👨‍🏫 Teacher Notes (Hidden from students)</span>
+            <span>👨‍🏫 Teacher Notes</span>
             <span>{isOpen ? "▼" : "▲"}</span>
           </button>
           

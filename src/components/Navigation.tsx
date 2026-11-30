@@ -12,12 +12,14 @@ export function Navigation({
   totalSlides,
   nextSlideId,
   prevSlideId,
+  lesson,
 }: {
   sessionId: string;
   currentSlide: number;
   totalSlides: number;
   nextSlideId: number | null;
   prevSlideId: number | null;
+  lesson?: { title: string; slides: { id: number; title: string }[] };
 }) {
   const router = useRouter();
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -27,6 +29,8 @@ export function Navigation({
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.target instanceof Element && e.target.closest("button, input, select, textarea, video, summary, [contenteditable=true]")) return;
       if (e.key === "ArrowRight" && nextSlideId) {
         router.push(`/session/${sessionId}?slide=${nextSlideId}`);
       } else if (e.key === "ArrowLeft" && prevSlideId) {
@@ -38,19 +42,54 @@ export function Navigation({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [nextSlideId, prevSlideId, router, sessionId]);
 
-  const toggleFullscreen = () => {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch((err) => {
-        console.error(`Error attempting to enable fullscreen: ${err.message}`);
-      });
-      setIsFullscreen(true);
-    } else {
-      if (document.exitFullscreen) {
-        document.exitFullscreen();
-        setIsFullscreen(false);
-      }
+  useEffect(() => {
+    const updateFullscreen = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", updateFullscreen);
+    return () => document.removeEventListener("fullscreenchange", updateFullscreen);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen?.();
+      else await document.documentElement.requestFullscreen?.();
+    } catch {
+      // Fullscreen is optional on browsers that disallow it.
     }
   };
+
+  if (lesson) {
+    return (
+      <header className="lesson-toolbar">
+        <progress className="lesson-progress" value={currentSlide} max={totalSlides} aria-label="Lesson progress" />
+        <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-3" aria-label="Lesson navigation">
+          <Link className="lesson-button" href="/" aria-label="Home">
+            <span className="sm:hidden" aria-hidden="true">⌂</span>
+            <span className="hidden sm:inline">Home</span>
+          </Link>
+          <details className="relative" key={currentSlide}>
+            <summary className="lesson-button" aria-label={`Slide ${currentSlide} / ${totalSlides}`}>
+              <span className="hidden sm:inline">Slide</span> {currentSlide} / {totalSlides} ▾
+            </summary>
+            <ol className="lesson-menu" aria-label={lesson.title}>
+              {lesson.slides.map(item => (
+                <li key={item.id}>
+                  <Link className="lesson-menu-link" aria-current={item.id === currentSlide ? "page" : undefined}
+                    href={`/session/${sessionId}?slide=${item.id}`} prefetch={false}>{item.id}. {item.title}</Link>
+                </li>
+              ))}
+            </ol>
+          </details>
+          <div className="ml-auto flex items-center gap-2">
+            {prevSlideId && <Link className="lesson-button" aria-label="Previous slide" href={`/session/${sessionId}?slide=${prevSlideId}`}>←</Link>}
+            {nextSlideId && <Link className="lesson-button lesson-button-primary" aria-label="Next slide" href={`/session/${sessionId}?slide=${nextSlideId}`}><span className="hidden sm:inline">Next</span> →</Link>}
+            <button className="lesson-button" aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"} onClick={toggleFullscreen}>
+              {isFullscreen ? "⤢" : "⛶"}
+            </button>
+          </div>
+        </nav>
+      </header>
+    );
+  }
 
   return (
     <>

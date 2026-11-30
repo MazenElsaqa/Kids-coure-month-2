@@ -1,0 +1,8 @@
+# Video updates · 2026-11-30
+
+| Lesson | Original clip | Watch for |
+| --- | --- | --- |
+| Session 1, slide 10 | [Same Arrows, Different Order](../public/lessons/algorithms/order.mp4) | Which order gets the robot around the wall? |
+| Session 2, slide 12 | [Find the First Wrong Step](../public/lessons/algorithms/repair.mp4) | Which command causes the first failure? What happens when the robot retests its route? |
+
+The clips are silent, with actions and results shown on screen. Both use the website's own media files, play on demand, and have a text alternative and a skip link. The activities supply the examples and feedback for both lesson objectives.

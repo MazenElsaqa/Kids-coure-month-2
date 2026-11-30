@@ -42,35 +42,41 @@ export default function Home() {
   ];
 
   return (
-    <main className="min-h-screen bg-slate-50 flex flex-col items-center p-5 sm:p-8">
+    <main className="min-h-screen lesson-theme flex flex-col items-center p-4 sm:p-8">
       <div className="max-w-4xl w-full py-8">
-        <div className="text-center mb-12">
-          <h1 className="font-outfit font-extrabold text-5xl md:text-7xl text-slate-800 mb-6 tracking-tight">
-            Algorithm Adventure! <span className="inline-block animate-bounce-soft">🚀</span>
+        <div className="lesson-hero text-center mb-9">
+          <div className="mb-5 flex justify-center gap-2" aria-hidden="true">
+            {["🤖", "→", "↓", "🏆"].map(tile => (
+              <span key={tile} className="grid h-12 w-12 place-items-center rounded-xl border border-violet-300/35 bg-slate-950/50 text-2xl text-violet-200 sm:h-15 sm:w-15">{tile}</span>
+            ))}
+          </div>
+          <h1 className="font-outfit font-extrabold text-4xl sm:text-5xl md:text-7xl text-white mb-5 tracking-tight">
+            Algorithm Adventure
           </h1>
-          <p className="font-inter text-xl md:text-2xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Learn how computers work, then use Scratch to make games and tell stories. Built for learners aged 6 and 9.
+          <p className="font-inter text-lg md:text-xl text-slate-200 max-w-2xl mx-auto leading-relaxed">
+            Guide a robot, solve puzzles, and build games in Scratch.
           </p>
 
           <div className="flex flex-wrap justify-center gap-3 mt-8">
             <Link
-              href="/session/23?slide=1"
-              className="min-h-12 inline-flex items-center justify-center rounded-full px-6 py-3 font-outfit font-bold text-slate-900 bg-amber-400 hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              href="/session/1?slide=1"
+              className="lesson-button lesson-button-primary px-6"
             >
-              Start with Computer Foundations →
+              Start Session 1 →
             </Link>
             <Link
               href="/curriculum"
-              className="min-h-12 inline-flex items-center justify-center rounded-full px-6 py-3 font-outfit font-bold text-white bg-slate-900 hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="lesson-button px-6"
             >
-              See the 32-session learning path
+              View the learning path
             </Link>
+            <Link href="/session/23?slide=1" className="lesson-button px-6">Computer Foundations</Link>
           </div>
         </div>
 
         <ProgressSummary />
 
-        <h2 className="font-outfit font-extrabold text-2xl text-slate-800 mt-12 mb-5">
+        <h2 className="font-outfit font-extrabold text-2xl text-white mt-12 mb-5">
           Published sessions · jump back in
         </h2>
         <div className="grid md:grid-cols-2 gap-6 md:gap-8">

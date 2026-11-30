@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { firstUnitPath } from "@/data/firstUnit";
 import { curriculum, sections, courseStats } from "@/data/curriculum";
 import { SessionCard } from "@/components/curriculum/SessionCard";
 
@@ -34,10 +35,10 @@ export default function CurriculumPage() {
 
           <div className="flex flex-wrap gap-3 mt-7">
             <Link
-              href="/session/23?slide=1"
+              href={firstUnitPath}
               className="min-h-12 inline-flex items-center justify-center rounded-full bg-amber-400 px-6 py-3 font-outfit font-bold text-slate-900 hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
             >
-              Start with Computer Foundations →
+              Start Unit 1 · My First Scratch Project →
             </Link>
             <Link
               href="/"

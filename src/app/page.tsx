@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { firstUnitPath } from "@/data/firstUnit";
 import { session1 } from "@/data/session1";
 import { session2 } from "@/data/session2";
 import { session3 } from "@/data/session3";
@@ -59,10 +60,10 @@ export default function Home() {
 
           <div className="flex flex-wrap justify-center gap-3 mt-8">
             <Link
-              href="/session/1?slide=1"
+              href={firstUnitPath}
               className="lesson-button lesson-button-primary px-6"
             >
-              Start Session 1 →
+              Start Unit 1 →
             </Link>
             <Link
               href="/curriculum"

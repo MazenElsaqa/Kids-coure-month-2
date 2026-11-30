@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LessonLab } from "@/components/first-unit/LessonLab";
@@ -55,12 +54,6 @@ export default async function FirstComputerLesson({ params }: { params: Promise<
           <h3>Worked example</h3>
           <ol>{lesson.worked.map(step => <li key={step}>{step}</li>)}</ol>
         </div>
-        {index === 0 && (
-          <details className="fu-paper fu-reference">
-            <summary>See the real Scratch editor</summary>
-            <Image src="/images/scratch/editor-full.webp" alt="Scratch editor with block groups on the left, scripting area in the middle and the stage on the right" width={1200} height={670} sizes="(max-width: 800px) 100vw, 820px" />
-          </details>
-        )}
       </section>
 
       <section id="quiz" className="fu-section">

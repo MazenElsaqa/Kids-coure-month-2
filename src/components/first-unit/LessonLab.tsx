@@ -8,11 +8,37 @@ type Scene = (typeof firstLessons)[number]["scene"];
 
 export function LessonLab({ scene }: { scene: Scene }) {
   switch (scene) {
-    case "scratch": return <ScratchLab />;
+    case "scratch": return <><ScratchLab /><ComputerParts /></>;
     case "desktop": return <DesktopLab />;
     case "files": return <FilesLab />;
     case "browser": return <BrowserLab />;
   }
+}
+
+const computerParts = [
+  { name: "Screen", detail: "The screen shows the stage, the robot and its speech bubble." },
+  { name: "Keyboard", detail: "The keyboard sends letters, numbers and actions when you press its keys." },
+  { name: "Trackpad", detail: "The trackpad moves the pointer so you can choose a block or press the green flag." },
+];
+
+function ComputerParts() {
+  const [part, setPart] = useState(0);
+  return (
+    <div className="fu-parts">
+      <div className="fu-laptop">
+        {computerParts.map((item, index) => (
+          <button key={item.name} className="fu-part" aria-pressed={index === part} onClick={() => setPart(index)}>
+            {item.name}
+          </button>
+        ))}
+      </div>
+      <div>
+        <h3>Explore the computer</h3>
+        <p>Pick a part to see how it helps you run a project.</p>
+        <p className="fu-part-detail" role="status">{computerParts[part].detail}</p>
+      </div>
+    </div>
+  );
 }
 
 function ScratchLab() {

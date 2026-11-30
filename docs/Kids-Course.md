@@ -15,3 +15,5 @@ Verified with a Next.js production build and browser checks for both lesson flow
 ## 2026-11-30 · First unit of the Scratch-first curriculum
 
 The homepage and learning path now lead to Unit 1, **My Computer, My First Scratch Project**. Four independent lesson routes introduce a starter Scratch project, desktop and keyboard controls, file saving and reopening, and browser downloads. Each has a one-hour teaching guide, English study notes, a worked example, five quiz questions with explanations, an interactive practice model, and a real Scratch task. The same downloadable starter project carries the practical work across the unit. The prior numeric lesson routes and their progress stay available.
+
+The student-facing homepage and curriculum show the Scratch-first roadmap with 54 planned lesson positions. Unit 1 is available from both entry points. Units 2–13 show their lesson sequence as planned curriculum. Unit 1 uses original practice scenes and an interactive diagram of computer parts.

@@ -9,4 +9,4 @@ The clips are silent, with actions and results shown on screen. Both use the web
 
 ## First unit of the Scratch-first curriculum
 
-Lesson 1 has an intentionally empty optional video slot in the teacher guide. The unit uses the existing Scratch editor screenshot for reference and a downloadable Scratch project for practice.
+Lesson 1 has an intentionally empty optional video slot in the teacher guide. The unit uses an illustrated practice stage and a downloadable Scratch project.

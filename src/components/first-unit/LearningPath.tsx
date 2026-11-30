@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { firstLessons, firstUnitPath } from "@/data/firstUnit";
-import { learningPath } from "@/data/learningPath";
+import { foundationLessons, foundationsPath } from "@/data/foundations";
+import credits from "@/data/foundationCredits.json";
+import { courseHref } from "@/data/course";
+import { roadmapUnits } from "@/data/learningPath";
 import styles from "./LearningPath.module.css";
 
 export function LearningPath({ home = false }: { home?: boolean }) {
-  const intro = learningPath[0];
+  const intro = roadmapUnits[0];
   return (
     <div className={styles.shell}>
       <header className={styles.header}>
@@ -16,33 +18,38 @@ export function LearningPath({ home = false }: { home?: boolean }) {
         <section className={styles.hero}>
           <div>
             <p className={styles.eyebrow}>{home ? "Algorithm Adventure" : "Curriculum"}</p>
-            <h1>{home ? "Make your first program." : "Your learning path."}</h1>
-            <p className={styles.lead}>Start with a robot in Scratch. Build games, learn how computers work, then write your own programs in Python.</p>
-            <Link href={firstUnitPath} className={styles.action}>Start Unit 1 <span aria-hidden="true">→</span></Link>
+            <h1>{home ? "Meet your computer." : "Your learning path."}</h1>
+            <p className={styles.lead}>Learn to use a computer, follow how information travels, plan an algorithm, then build programs in Scratch and Python.</p>
+            <Link href={foundationsPath} className={styles.action}>Start Unit 1 <span aria-hidden="true">→</span></Link>
             {home && <Link href="/curriculum" className={styles.secondary}>See the full curriculum</Link>}
           </div>
-          <div className={styles.art} aria-hidden="true">
-            <div className={styles.monitor}>
+          <figure className={styles.art}>
+            <div className={styles.monitor} aria-hidden="true">
               <div className={styles.chrome}><span /><span /><span /></div>
               <div className={styles.stage}>
                 <span className={styles.star}>✦</span>
-                <Image src="/lesson-files/first-robot.png" alt="" width={175} height={161} priority />
+                <Image src="/foundations/desktop.webp" alt="" width={420} height={260} priority />
                 <span className={styles.stageFlag}>⚑</span>
               </div>
             </div>
-            <div className={styles.blocks}><span>⚑ Green flag</span><span>→ Move 40 steps</span><span>“Hello!”</span></div>
-          </div>
+            <div className={styles.blocks} aria-hidden="true"><span>Hardware</span><span>Input → Output</span><span>Files & folders</span></div>
+            <figcaption className={styles.artCredit}>
+              <a href={credits.desktop.source}>{credits.desktop.artist}</a>
+              {" · "}
+              <a href={credits.desktop.licenseUrl}>{credits.desktop.license}</a>
+            </figcaption>
+          </figure>
         </section>
 
         <section className={styles.unit} aria-labelledby="unit-one">
           <div className={styles.unitHeading}>
             <div><p className={styles.eyebrow}>Unit 01 · Start here</p><h2 id="unit-one">{intro.name}</h2></div>
-            <Link href={firstUnitPath} className={styles.secondary}>Unit overview →</Link>
+            <Link href={foundationsPath} className={styles.secondary}>Unit overview →</Link>
           </div>
           <div className={styles.cards}>
-            {firstLessons.map((lesson, index) => (
-              <Link href={`${firstUnitPath}/${lesson.slug}`} key={lesson.slug} className={styles.card} data-scene={lesson.scene}>
-                <span className={styles.number}>0{index + 1}</span>
+            {foundationLessons.map((lesson, index) => (
+              <Link href={`${foundationsPath}/${lesson.slug}`} key={lesson.slug} className={styles.card} data-scene={lesson.lab}>
+                <span className={styles.number}>{String(index + 1).padStart(2, "0")}</span>
                 <div><h3>{lesson.title}</h3><p>{lesson.summary}</p></div>
                 <span className={styles.arrow} aria-hidden="true">→</span>
               </Link>
@@ -52,25 +59,19 @@ export function LearningPath({ home = false }: { home?: boolean }) {
 
         {!home && (
           <section aria-labelledby="roadmap" className={styles.roadmap}>
-            <p className={styles.eyebrow}>After Unit 1</p>
-            <h2 id="roadmap">Keep building</h2>
-            <p>The units below are planned. Open any unit to see the lessons in order.</p>
+            <p className={styles.eyebrow}>Units 02–14</p>
+            <h2 id="roadmap">Digital skills, Scratch & Python</h2>
+            <p>Open a unit to choose a lesson. Scratch begins in lesson 27, and Python in lesson 51.</p>
             <div className={styles.phases}>
-              {[
-                { label: "Scratch & computer science", units: learningPath.slice(1, 8), start: 2, lesson: 5 },
-                { label: "Python", units: learningPath.slice(8), start: 9, lesson: 35 },
-              ].map(phase => (
-                <section key={phase.label} className={styles.phase}>
-                  <h3>{phase.label}</h3>
-                  {phase.units.map((unit, index) => {
-                    const start = phase.lesson + phase.units.slice(0, index).reduce((sum, item) => sum + item.lessons.length, 0);
-                    return (
-                      <details className={styles.planned} key={unit.name}>
-                        <summary><span>Unit {String(phase.start + index).padStart(2, "0")}</span> {unit.name}</summary>
-                        <ol start={start}>{unit.lessons.map(name => <li key={name}>{name}</li>)}</ol>
-                      </details>
-                    );
-                  })}
+              {["Foundations", "Scratch", "Python"].map(phase => (
+                <section key={phase} className={styles.phase}>
+                  <h3>{phase}</h3>
+                  {roadmapUnits.filter(unit => unit.phase === phase && unit.number !== 1).map(unit => (
+                    <details className={styles.planned} key={unit.name}>
+                      <summary><span>Unit {String(unit.number).padStart(2, "0")}</span> {unit.name}</summary>
+                      <ol start={unit.firstLesson}>{unit.lessons.map((name, i) => <li key={name}><Link href={courseHref(unit.firstLesson + i)}>{name}</Link></li>)}</ol>
+                    </details>
+                  ))}
                 </section>
               ))}
             </div>

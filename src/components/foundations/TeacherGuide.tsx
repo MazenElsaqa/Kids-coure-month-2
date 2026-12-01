@@ -1,17 +1,32 @@
 import type { FoundationLesson } from "@/data/foundations";
+import { teachingSupport } from "@/data/course/teaching";
 
-const timePlan = [["5 min", "Recall"], ["20 min", "Explain"], ["8 min", "Quiz"], ["22 min", "Practice"], ["5 min", "Exit check"]];
+const timePlan = [
+  ["5 min", "Recall"], ["25 min", "Theory and visual explanation"], ["7 min", "Worked example"],
+  ["5 min", "Quiz"], ["14 min", "Practice"], ["4 min", "Exit check"],
+];
 
-export function TeacherGuide({ lesson }: { lesson: FoundationLesson }) {
-  const first = lesson.topics[0];
+export function TeacherGuide({ lesson, lessonNumber }: { lesson: FoundationLesson; lessonNumber: number }) {
+  const support = teachingSupport[lessonNumber];
   return <details className="cf-teacher">
     <summary>Teacher guide · 60 minutes</summary>
     <dl className="cf-pacing">{timePlan.map(([time, label]) => <div key={label}><dt>{time}</dt><dd>{label}</dd></div>)}</dl>
+    <p><strong>Learning goal.</strong> {support?.goal ?? lesson.summary}</p>
+    {support && <p><strong>Prepare.</strong> {support.materials}</p>}
     <p><strong>Start.</strong> {lesson.opening} Ask two learners for predictions before showing the example.</p>
-    <p><strong>Explain.</strong> {first.notes} Demonstrate the worked example before independent work. Use the Quiz button for the theory check.</p>
+    <h3>Teach and check understanding · 25 minutes</h3>
+    <ol className="cf-teacher-topics">{lesson.topics.map(topic => <li key={topic.title}>
+      <strong>{topic.title}.</strong> {topic.notes} <span>{topic.example}</span>
+    </li>)}</ol>
+    {support && <>
+      <p><strong>Watch for.</strong> {support.misconception}</p>
+      <p><strong>Ask the class.</strong> {support.check}</p>
+      <p><strong>If learners are unsure.</strong> {support.ifUnsure}</p>
+    </>}
     <p><strong>Practise together.</strong> {lesson.practice[0]}</p>
     <p><strong>Independent task.</strong> {lesson.practice[1]}</p>
     <p><strong>Look for.</strong> {lesson.practice[2]}</p>
+    {support && <p><strong>Extra challenge.</strong> {support.challenge}</p>}
     <p><strong>Exit check.</strong> {lesson.exit}</p>
   </details>;
 }

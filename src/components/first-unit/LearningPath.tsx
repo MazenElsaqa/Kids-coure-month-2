@@ -5,6 +5,18 @@ import credits from "@/data/foundationCredits.json";
 import { courseHref } from "@/data/course";
 import { roadmapUnits } from "@/data/learningPath";
 import styles from "./LearningPath.module.css";
+import { ContinueLearning, OpenLinkedUnit } from "./CurriculumNavigation";
+
+const phases = [
+  { name: "Foundations", id: "foundations", description: "Computers, data and problem solving" },
+  { name: "Scratch", id: "scratch", description: "Stories, games and block programming" },
+  { name: "Python", id: "python", description: "Write, run and test your own programs" },
+] as const;
+
+const lessonLinks = roadmapUnits.flatMap(unit => unit.lessons.map((title, index) => ({
+  href: courseHref(unit.firstLesson + index),
+  title,
+})));
 
 export function LearningPath({ home = false }: { home?: boolean }) {
   const intro = roadmapUnits[0];
@@ -15,11 +27,18 @@ export function LearningPath({ home = false }: { home?: boolean }) {
         <Link href={home ? "/curriculum" : "/"}>{home ? "Curriculum" : "Home"}</Link>
       </header>
       <main className={styles.main}>
+        {!home && <OpenLinkedUnit />}
+        <nav className={styles.phaseShortcuts} aria-label="Learning stages">
+          {phases.map(phase => <a href={`${home ? "/curriculum" : ""}#${phase.id}`} key={phase.id}>
+            <strong>{phase.name}</strong><span>{phase.description}</span>
+          </a>)}
+        </nav>
         <section className={styles.hero}>
           <div>
             <p className={styles.eyebrow}>{home ? "Algorithm Adventure" : "Curriculum"}</p>
             <h1>{home ? "Meet your computer." : "Your learning path."}</h1>
             <p className={styles.lead}>Learn to use a computer, follow how information travels, plan an algorithm, then build programs in Scratch and Python.</p>
+            <ContinueLearning lessons={lessonLinks} />
             <Link href={foundationsPath} className={styles.action}>Start Unit 1 <span aria-hidden="true">→</span></Link>
             {home && <Link href="/curriculum" className={styles.secondary}>See the full curriculum</Link>}
           </div>
@@ -41,7 +60,7 @@ export function LearningPath({ home = false }: { home?: boolean }) {
           </figure>
         </section>
 
-        <section className={styles.unit} aria-labelledby="unit-one">
+        <section className={styles.unit} id="unit-1" aria-labelledby="unit-one">
           <div className={styles.unitHeading}>
             <div><p className={styles.eyebrow}>Unit 01 · Start here</p><h2 id="unit-one">{intro.name}</h2></div>
             <Link href={foundationsPath} className={styles.secondary}>Unit overview →</Link>
@@ -63,11 +82,11 @@ export function LearningPath({ home = false }: { home?: boolean }) {
             <h2 id="roadmap">Digital skills, Scratch & Python</h2>
             <p>Open a unit to choose a lesson. Scratch begins in lesson 27, and Python in lesson 51.</p>
             <div className={styles.phases}>
-              {["Foundations", "Scratch", "Python"].map(phase => (
-                <section key={phase} className={styles.phase}>
-                  <h3>{phase}</h3>
-                  {roadmapUnits.filter(unit => unit.phase === phase && unit.number !== 1).map(unit => (
-                    <details className={styles.planned} key={unit.name}>
+              {phases.map(phase => (
+                <section key={phase.id} id={phase.id} className={styles.phase}>
+                  <h3>{phase.name}</h3>
+                  {roadmapUnits.filter(unit => unit.phase === phase.name && unit.number !== 1).map(unit => (
+                    <details className={styles.planned} id={`unit-${unit.number}`} key={unit.name}>
                       <summary><span>Unit {String(unit.number).padStart(2, "0")}</span> {unit.name}</summary>
                       <ol start={unit.firstLesson}>{unit.lessons.map((name, i) => <li key={name}><Link href={courseHref(unit.firstLesson + i)}>{name}</Link></li>)}</ol>
                     </details>

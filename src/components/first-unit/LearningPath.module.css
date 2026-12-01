@@ -59,3 +59,37 @@
 }
 .planned li a { display: inline-block; padding-block: .3rem; text-decoration: underline; text-underline-offset: .18em; color: #3a268e; }
 .planned li a:hover { color: #190a5b; }
+.phaseShortcuts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .45rem;
+  margin-bottom: .65rem;
+}
+.phaseShortcuts a {
+  display: grid;
+  align-content: center;
+  gap: .25rem;
+  min-height: 2.85rem;
+  padding: .5rem .65rem;
+  border: 1px solid #d8d2f3;
+  border-radius: .75rem;
+  background: #fffdf9;
+  color: #3522a8;
+}
+.phaseShortcuts a:hover { border-color: #5844be; background: #f1ebfe; }
+.phaseShortcuts span { font-size: .84rem; color: #514f70; }
+.resume {
+  display: grid;
+  gap: .15rem;
+  width: fit-content;
+  padding: .6rem .85rem;
+  margin-top: .9rem;
+  border: 1px solid #bdadff;
+  border-radius: .65rem;
+  color: #fffaf1;
+}
+.resume span { color: #e8e1ff; font-size: .9rem; }
+@media (max-width: 35rem) {
+  .phaseShortcuts a { padding-inline: .3rem; text-align: center; }
+  .phaseShortcuts span { display: none; }
+}

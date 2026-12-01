@@ -29,3 +29,11 @@ The published roadmap lists the 70 lessons in order. Unit 1 is available. Digita
 All 14 units link to their lessons from the student curriculum. This includes 10 computer foundations lessons, 16 data, network and computational-thinking lessons, 24 Scratch lessons and 20 Python lessons. The last 60 each have three taught concepts with extended English notes, a custom visual worked example, course-specific teacher prompts, three interpreted quiz questions, and guided and independent practical work. Interactive examples include binary switches, an ASCII reference, an 8 × 8 pixel grid, packet reassembly and flowchart decisions. Scratch tasks use the official editor. Python lessons provide executable, downloadable Python 3 examples, followed by variations and verification cases.
 
 The student-facing numeric legacy session URLs redirect to the new curriculum. The separate older course source and its assets are retained in Git for reference. The active lessons share the chapter-based slide player. Unit 1 URLs stay stable. Lesson 10 leads into lesson 11, and each new lesson's review links to its neighbours and the curriculum.
+
+## Teaching and interaction improvements
+
+The shared teacher guide allocates 25 minutes to theory and visual explanation, followed by a seven-minute worked example. The guide includes prompts for each concept. Lessons 12, 23–24, 38 and 51–53 add a worked example, a common mistake, a self-check and a lesson-specific intervention for the teacher.
+
+The curriculum links to its three stages from the top of the page. The course saves the recent slide, practice state and quiz attempt in the learner's browser. A quiz keeps one shuffled order for the current attempt, gives a hint before revealing the answer, and records first-try and retry results. The mobile slide player groups sections into a menu. Learners can print the study notes from the study slide.
+
+The new practice models cover binary place values, branching and repairing a flowchart, scoring in Scratch, and equivalent variable updates in Python. Lesson 38 offers a scoreboard starter project. The first Python activities preview the supplied examples. The downloadable files run and can be edited in a Python 3 editor. The Python capstone uses the tests written in Lesson 68 through building and presenting in Lessons 69–70.

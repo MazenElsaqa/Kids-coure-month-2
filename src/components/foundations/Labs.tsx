@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLabState } from "./learningState";
 import Link from "next/link";
 import type { FoundationLesson, Question } from "@/data/foundations";
 import { Photo } from "./Photo";
@@ -23,8 +23,8 @@ const devices = [
 
 export function DeviceExplorer({ mode }: { mode: "hardware" | "guide" | "practice" }) {
   const visible = mode === "hardware" ? [devices[0], devices[1], devices[2], devices[3], devices[4], devices[7], devices[8], devices[9]] : devices;
-  const [index, setIndex] = useState(0);
-  const [choice, setChoice] = useState<string>();
+  const [index, setIndex] = useLabState("device-index-" + mode, 0);
+  const [choice, setChoice] = useLabState<string | undefined>("device-choice-" + mode, undefined);
   const current = visible[index];
   return (
     <div className="cf-device">
@@ -53,8 +53,8 @@ export function DeviceExplorer({ mode }: { mode: "hardware" | "guide" | "practic
 }
 
 function InputJourney() {
-  const [app, setApp] = useState<"Writer" | "Calculator">("Writer");
-  const [step, setStep] = useState(-1);
+  const [app, setApp] = useLabState<"Writer" | "Calculator">("input-app", "Writer");
+  const [step, setStep] = useLabState("input-step", -1);
   const lines = app === "Writer"
     ? ["The keyboard sends Enter.", "The app follows its newline instruction.", "The cursor moves to a new line."]
     : ["The keyboard sends Enter.", "The app calculates 7 + 3.", "The screen shows 10."];
@@ -81,8 +81,8 @@ function InputJourney() {
 }
 
 function ControlsLab() {
-  const [value, setValue] = useState("");
-  const [placed, setPlaced] = useState(false);
+  const [value, setValue] = useLabState("controls-text", "");
+  const [placed, setPlaced] = useLabState("controls-file", false);
   return (
     <div className="cf-lab">
       <h3>Practise pointing and typing</h3>
@@ -105,10 +105,10 @@ function ControlsLab() {
 }
 
 function DesktopLab() {
-  const [app, setApp] = useState<"Writer" | "Calculator">("Writer");
-  const [visible, setVisible] = useState(true);
-  const [large, setLarge] = useState(false);
-  const [work, setWork] = useState("");
+  const [app, setApp] = useLabState<"Writer" | "Calculator">("desktop-app", "Writer");
+  const [visible, setVisible] = useLabState("desktop-visible", true);
+  const [large, setLarge] = useLabState("desktop-size", false);
+  const [work, setWork] = useLabState("desktop-document", "");
   return (
     <div className="cf-lab">
       <h3>Work with two windows</h3>
@@ -135,11 +135,11 @@ function DesktopLab() {
 }
 
 function SavingLab({ memory }: { memory: boolean }) {
-  const [hasFolder, setHasFolder] = useState(memory);
-  const [isOpen, setIsOpen] = useState(true);
-  const [draft, setDraft] = useState("Blue");
-  const [saved, setSaved] = useState(memory ? "Blue" : "");
-  const [notice, setNotice] = useState(memory ? "Blue is saved. Make an edit and predict what happens." : "Create the destination folder first.");
+  const [hasFolder, setHasFolder] = useLabState("saving-folder", memory);
+  const [isOpen, setIsOpen] = useLabState("saving-open", true);
+  const [draft, setDraft] = useLabState("saving-draft", "Blue");
+  const [saved, setSaved] = useLabState("saving-saved", memory ? "Blue" : "");
+  const [notice, setNotice] = useLabState("saving-notice", memory ? "Blue is saved. Make an edit and predict what happens." : "Create the destination folder first.");
   return (
     <div className="cf-lab">
       <h3>{memory ? "Compare RAM and storage" : "Save and find Planet.png"}</h3>
@@ -170,10 +170,10 @@ function SavingLab({ memory }: { memory: boolean }) {
 type FileAction = "Copy" | "Move" | "Rename" | "Delete" | "Restore";
 
 function FileLab() {
-  const [source, setSource] = useState(true);
-  const [project, setProject] = useState("");
-  const [trash, setTrash] = useState("");
-  const [notice, setNotice] = useState("Start with one file in Downloads.");
+  const [source, setSource] = useLabState("files-source", true);
+  const [project, setProject] = useLabState("files-project", "");
+  const [trash, setTrash] = useLabState("files-trash", "");
+  const [notice, setNotice] = useLabState("files-notice", "Start with one file in Downloads.");
   function perform(action: FileAction) {
     if (action === "Copy" || action === "Move") {
       setProject("Planet.png");
@@ -210,8 +210,8 @@ function FileLab() {
 }
 
 function BrowserLab() {
-  const [tab, setTab] = useState("Lesson");
-  const [location, setLocation] = useState<"Website" | "Downloads" | "My Projects">("Website");
+  const [tab, setTab] = useLabState("browser-tab", "Lesson");
+  const [location, setLocation] = useLabState<"Website" | "Downloads" | "My Projects">("browser-location", "Website");
   return (
     <div className="cf-lab">
       <h3>Follow the download</h3>
@@ -246,8 +246,8 @@ const workflowMissions: Question[] = [
 ];
 
 function DecisionLab({ missions }: { missions: Question[] }) {
-  const [step, setStep] = useState(0);
-  const [choice, setChoice] = useState<number>();
+  const [step, setStep] = useLabState("mission-step", 0);
+  const [choice, setChoice] = useLabState<number | undefined>("mission-choice", undefined);
   const [prompt, options, answer, feedback] = missions[step];
   return (
     <div className="cf-lab">

@@ -12,7 +12,7 @@ type Topic = {
   diagram?: string[];
 };
 
-export type Question = readonly [prompt: string, choices: readonly string[], answer: number, feedback: string];
+export type Question = readonly [prompt: string, choices: readonly string[], answer: number, feedback: string, hint?: string];
 
 export type FoundationLesson = {
   slug: string;

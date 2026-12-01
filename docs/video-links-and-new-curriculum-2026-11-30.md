@@ -18,3 +18,7 @@ Each lesson provides an empty Watch slot, an observation prompt for before viewi
 ## Full course Watch slides
 
 All 70 lessons include a video slot with before/after questions and an offline classroom alternative. The slots are empty and no new clips were created or embedded. Device photographs and screenshots have source and licence metadata in `src/data/foundationCredits.json`. Custom WebP teaching diagrams illustrate the worked examples for lessons 11–70.
+
+## Teaching phase and optional viewing
+
+The one-hour teacher guide allocates 25 minutes to theory and visual explanation. A teacher may use an available lesson video during this block or teach from the visual example and the offline alternative. The existing Watch slides remain available by direct link and can be skipped in one step.

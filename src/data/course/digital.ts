@@ -27,9 +27,9 @@ export const digital: CourseSpec[] = [
     ],
     model: [["Label places", "8 | 4 | 2 | 1"], ["Set 0101", "Include 4 and 1."], ["Add", "4 + 1 gives 5."]],
     practice: ["Build 5 using the switches. Explain each zero as well as each one.", "Write 9, 12 and 15 on paper first, then test each in the lab.", "Predict the change if you flip the 2 place in 0101. Check your answer and explain the difference."],
-    quiz: [q("Which weights are on in 1010?", "8 and 2", "4 and 1", "8 and 4", 0, "The 1 digits stand under the 8 and 2 places."),
-      q("What value is 0110?", "12", "6", "2", 1, "Add 4 + 2."),
-      q("Which pattern represents 9?", "1010", "1100", "1001", 2, "Use 8 + 1.")], exit: "Show 13 with switches and describe each included weight.",
+    quiz: [q("Which weights are on in 1010?", "8 and 2", "4 and 1", "8 and 4", 0, "The 1 digits stand under the 8 and 2 places.", "Write 8, 4, 2, 1 above the four digits. Which columns have a 1?"),
+      q("What value is 0110?", "12", "6", "2", 1, "Add 4 + 2.", "Ignore the columns with zero. Add only the two weights under the ones."),
+      q("Which pattern represents 9?", "1010", "1100", "1001", 2, "Use 8 + 1.", "Start with the largest weight you can use. How much more do you still need?")], exit: "Show 13 with switches and describe each included weight.",
   },
   { // 13
     opening: "How can the same bits mean 65 in one task and A in another?",

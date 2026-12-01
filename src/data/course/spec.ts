@@ -15,8 +15,8 @@ export type CourseSpec = {
   code?: string;
 };
 
-export function question(prompt: string, first: string, second: string, third: string, answer: 0 | 1 | 2, feedback: string): Question {
-  return [prompt, [first, second, third], answer, feedback];
+export function question(prompt: string, first: string, second: string, third: string, answer: 0 | 1 | 2, feedback: string, hint?: string): Question {
+  return hint ? [prompt, [first, second, third], answer, feedback, hint] : [prompt, [first, second, third], answer, feedback];
 }
 
 export function lesson(

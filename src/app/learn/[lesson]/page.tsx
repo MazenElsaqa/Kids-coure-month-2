@@ -18,8 +18,8 @@ export default async function LessonPage({ params }: { params: Promise<{ lesson:
   const data = /^\d+$/.test(id) ? getCourseLesson(number) : undefined;
   if (!data) notFound();
   return <main className="cf-wrap cf-lesson">
-    <SlidePlayer lesson={data.lesson} lessonNumber={number} lessonCount={data.total}
-      nextHref={data.nextHref} previousHref={data.previousHref} unitLabel={`Unit ${data.unit.number} · Curriculum`} />
-    <TeacherGuide lesson={data.lesson} />
+    <SlidePlayer key={data.lesson.slug} lesson={data.lesson} lessonNumber={number} lessonCount={data.total}
+      nextHref={data.nextHref} previousHref={data.previousHref} unitNumber={data.unit.number} />
+    <TeacherGuide lessonNumber={number} lesson={data.lesson} />
   </main>;
 }

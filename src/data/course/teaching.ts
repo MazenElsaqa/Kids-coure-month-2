@@ -1,4 +1,4 @@
-type TeachingSupport = {
+export type TeachingSupport = {
   goal: string;
   materials: string;
   misconception: string;

@@ -7,7 +7,9 @@ import { type FoundationLesson } from "@/data/foundations";
 import { DeviceExplorer, FoundationsLab } from "./Labs";
 import { Photo } from "./Photo";
 import { CourseLab } from "./CourseLab";
-import { teachingSupport } from "@/data/course/teaching";
+import { teachingSupport, type TeachingSupport } from "@/data/course/teaching";
+import type { UnitVideo } from "@/data/unitOne";
+import { LessonVideo } from "./LessonVideo";
 import { LessonQuiz, QuizReview, useQuiz } from "./LessonQuiz";
 import { LessonState, rememberSlide, resetLab } from "./learningState";
 
@@ -19,8 +21,9 @@ function Diagram({ items }: { items: string[] }) {
   ))}</ol>;
 }
 
-export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previousHref, unitNumber = 1 }: {
+export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previousHref, unitNumber = 1, unitOne }: {
   lesson: FoundationLesson; lessonNumber: number; lessonCount: number; nextHref?: string; previousHref?: string; unitNumber?: number;
+  unitOne?: { illustration: string; support?: TeachingSupport; video?: UnitVideo };
 }) {
   const [index, setIndex] = useState(0);
   const quiz = useQuiz(lesson.slug, lesson.quiz);
@@ -28,7 +31,8 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
   const heading = useRef<HTMLHeadingElement>(null);
   const player = useRef<HTMLDivElement>(null);
   const course = lesson.course;
-  const support = teachingSupport[lessonNumber];
+  const support = unitOne?.support ?? teachingSupport[lessonNumber];
+  const video = unitOne?.video;
   const courseVisual = course && (
     <figure className="cf-course-image">
       <Image src={course.diagram} width={1200} height={720} sizes="(max-width: 48rem) 90vw, 48vw"
@@ -46,7 +50,10 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
   const slides: Slide[] = [
     { id: "start", chapter: "Start", title: lesson.title, body: <div className="cf-pair">
       <div><p className="cf-lead">{lesson.summary}</p><h3>{lesson.opening}</h3></div>
-      {courseVisual ?? (lesson.topics[0].picture
+      {unitOne ? <figure className="cf-course-image">
+        <Image src={`/course/unit-one/${lessonNumber}.webp`} width={1080} height={650} alt={unitOne.illustration}
+          sizes="(max-width: 48rem) 92vw, 48vw" priority />
+      </figure> : courseVisual ?? (lesson.topics[0].picture
         ? <Photo name={lesson.topics[0].picture} label={lesson.title} priority />
         : <Diagram items={lesson.topics[0].diagram ?? []} />)}
     </div> },
@@ -79,8 +86,8 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
       </div>
     </div> }] : []),
     { id: "watch", chapter: "Watch", title: lesson.watch.title, body: <div className="cf-pair">
-      <div className="cf-video" role="img" aria-label="Empty video placeholder"><span>Video placeholder</span></div>
-      <dl className="cf-watch"><dt>Before watching</dt><dd>{lesson.watch.before}</dd><dt>After watching</dt><dd>{lesson.watch.after}</dd><dt>Without a video</dt><dd>{lesson.watch.alternative}</dd></dl>
+      {video ? <LessonVideo video={video} /> : <div className="cf-video" role="img" aria-label="Empty video placeholder"><span>Video placeholder</span></div>}
+      <dl className="cf-watch"><dt>Before watching</dt><dd>{lesson.watch.before}</dd>{video && <><dt>Watch for</dt><dd>{video.focus}</dd></>}<dt>After watching</dt><dd>{lesson.watch.after}</dd><dt>Without a video</dt><dd>{lesson.watch.alternative}</dd></dl>
     </div> },
     { id: "activity", chapter: "Activity", title: "Try it in the lab", body: null },
     { id: "practice", chapter: "Activity", title: "Practise and check your work", body: <div>{toolLinks}<ol className="cf-tasklist">

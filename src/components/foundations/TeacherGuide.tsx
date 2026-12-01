@@ -1,5 +1,6 @@
 import type { FoundationLesson } from "@/data/foundations";
 import { teachingSupport } from "@/data/course/teaching";
+import { unitOneTeaching } from "@/data/unitOne";
 
 const timePlan = [
   ["5 min", "Recall"], ["25 min", "Theory and visual explanation"], ["7 min", "Worked example"],
@@ -7,7 +8,7 @@ const timePlan = [
 ];
 
 export function TeacherGuide({ lesson, lessonNumber }: { lesson: FoundationLesson; lessonNumber: number }) {
-  const support = teachingSupport[lessonNumber];
+  const support = unitOneTeaching[lessonNumber] ?? teachingSupport[lessonNumber];
   return <details className="cf-teacher">
     <summary>Teacher guide · 60 minutes</summary>
     <dl className="cf-pacing">{timePlan.map(([time, label]) => <div key={label}><dt>{time}</dt><dd>{label}</dd></div>)}</dl>
@@ -23,6 +24,7 @@ export function TeacherGuide({ lesson, lessonNumber }: { lesson: FoundationLesso
       <p><strong>Ask the class.</strong> {support.check}</p>
       <p><strong>If learners are unsure.</strong> {support.ifUnsure}</p>
     </>}
+    {lessonNumber <= 10 && <p><strong>Quiz.</strong> Use a definition question, an earlier application question and the final scenario in class. Leave the others for revision.</p>}
     <p><strong>Practise together.</strong> {lesson.practice[0]}</p>
     <p><strong>Independent task.</strong> {lesson.practice[1]}</p>
     <p><strong>Look for.</strong> {lesson.practice[2]}</p>

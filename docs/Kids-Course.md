@@ -37,3 +37,9 @@ The shared teacher guide allocates 25 minutes to theory and visual explanation, 
 The curriculum links to its three stages from the top of the page. The course saves the recent slide, practice state and quiz attempt in the learner's browser. A quiz keeps one shuffled order for the current attempt, gives a hint before revealing the answer, and records first-try and retry results. The mobile slide player groups sections into a menu. Learners can print the study notes from the study slide.
 
 The new practice models cover binary place values, branching and repairing a flowchart, scoring in Scratch, and equivalent variable updates in Python. Lesson 38 offers a scoreboard starter project. The first Python activities preview the supplied examples. The downloadable files run and can be edited in a Python 3 editor. The Python capstone uses the tests written in Lesson 68 through building and presenting in Lessons 69–70.
+
+## Unit 1 lesson-by-lesson review
+
+The [Unit 1 development plan](unit-01-development.md) connects each of the ten lessons to its own classroom evidence and lab. The shared hour retains 25 minutes of theory and visual explanation, with a second guided example and a scenario question in each lesson. The unit has ten original lesson illustrations, a distinct overview illustration, and separate licensed photograph selections for hardware, controls, input/output and internal parts.
+
+The labs teach physical setup, text editing, software classification, photographed device scenarios, window management, paths, file operations, CPU/RAM/storage, downloads and the Museum Mission. Learners can reopen and export an actual label from the final mission. Unit 1 can be reviewed independently before the next unit is developed.

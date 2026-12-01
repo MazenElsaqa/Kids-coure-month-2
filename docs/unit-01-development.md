@@ -1,0 +1,18 @@
+# Unit 1 Computer Foundations development plan
+
+The unit teaches nine-year-old beginners to use an actual classroom computer and explain what happens when they act on it. Each lesson has 25 minutes of structured theory, a short model, a quiz, hands-on work and an exit check. Lesson 10 assesses the whole unit through a save, close, find and reopen mission.
+
+| Lesson | Focus | Interactive or classroom evidence |
+| --- | --- | --- |
+| 01 Hardware | Physical parts, internal components, built-in and separate devices, and normal shutdown | Assemble a workable exhibition station by choosing parts for a cable-connected setup. Identify the same roles on a classroom device. |
+| 02 Mouse, Trackpad and Keyboard | Selecting, opening, scrolling, dragging, focus and editing | Repair an actual text draft, compare where the pointer and caret are, and use the keyboard to reach an editing control. |
+| 03 Software, Operating Systems and Apps | The roles of hardware, operating system, application and data | Classify a mixing desk's equipment, operating system, editing app and saved audio file. Explain why opening a file uses an app. |
+| 04 Input, Processing and Output | Signal direction, processing, and devices with two roles | Classify 14 photographed scenarios and trace the same Enter action in two different programs. |
+| 05 Desktop, Taskbar and Windows | App focus, minimized versus closed windows, and window sizes | Switch two practice windows through their taskbar. Keep a message intact while minimized, and compare what happens after closing it. |
+| 06 File System | Folder trees, breadcrumbs, filenames and file extensions | Follow a breadcrumb to distinguish two files with the same name. Create an Archive and save a different file there. |
+| 07 File Operations | Copy, move, rename, trash and restore | Operate on a disposable practice file and verify the location and number of copies after each change. |
+| 08 CPU, RAM and Storage | Executing instructions, working memory, durable storage, save and reopen | Trace one CPU instruction and test unsaved versus saved versions across a simulated restart. |
+| 09 Browser and Downloads | Address bar, tabs, a page versus a local file, and safe download checks | Find the expected file in the browser, confirm its local location, and download the real classroom resource. |
+| 10 Skills Lab | Independent creation, retrieval and explanation | Make a fictional museum label with an app, save the agreed version, reopen it using the file manager, and download or show the finished file. |
+
+Keep the current lesson URLs. Use different photographs and diagrams for each lesson, and give the Unit 1 overview its own illustration. Device images belong to the Input and Output lesson and can be revisited within that lesson's guide and practice. Keep source and license information with photographs, an alternate live explanation with video, and independently useful notes and quiz feedback. Before review, check each of the ten labs at mobile and desktop sizes, all photo and practice assets, video controls and fallbacks, previous and next links, and the full curriculum route count.

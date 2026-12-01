@@ -159,5 +159,61 @@
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Linksys_WRT54G_v8.0_Router.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "unit1-tower": {
+    "title": "Tower PC.jpg",
+    "artist": "Michiel1972 at Dutch Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tower_PC.jpg",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "unit1-io-keyboard": {
+    "title": "Small keyboard.jpg",
+    "artist": "Douglaspperkins",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Small_keyboard.jpg",
+    "licenseUrl": ""
+  },
+  "unit1-io-mouse": {
+    "title": "USB portable mouse.jpg",
+    "artist": "Robertvan1 at English Wikipedia",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:USB_portable_mouse.jpg",
+    "licenseUrl": ""
+  },
+  "unit1-headset": {
+    "title": "Headphones with Microphone.jpg",
+    "artist": "Zephyris at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Headphones_with_Microphone.jpg",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "unit1-io-laser": {
+    "title": "HP LaserJet laser printer.jpg",
+    "artist": "Kartoffel.3.7",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HP_LaserJet_laser_printer.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "unit1-processor": {
+    "title": "Intel Core i5 11400.jpg",
+    "artist": "4300streetcar",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Intel_Core_i5_11400.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "unit1-io-barcode": {
+    "title": "Honeywell 4600g-8664.jpg",
+    "artist": "Raimond Spekking",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Honeywell_4600g-8664.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "unit1-io-earphones": {
+    "title": "Porta Pro Koss Headphones.jpg",
+    "artist": "Cooper55566",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Porta_Pro_Koss_Headphones.jpg",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   }
 }

@@ -2,6 +2,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { courseHref } from "@/data/course";
 import { TeacherGuide } from "@/components/foundations/TeacherGuide";
 import { SlidePlayer } from "@/components/foundations/SlidePlayer";
+import { unitOneApplicationQuestions, unitOneIllustrations, unitOneTeaching, unitOneVideos } from "@/data/unitOne";
 import { foundationLessons, foundationsPath, previousFoundationSlugs } from "@/data/foundations";
 
 export function generateStaticParams() {
@@ -18,14 +19,21 @@ export default async function ComputerFoundationLesson({ params }: { params: Pro
   const { lesson: slug } = await params;
   if (Object.hasOwn(previousFoundationSlugs, slug)) permanentRedirect(`${foundationsPath}/${previousFoundationSlugs[slug]}`);
   const index = foundationLessons.findIndex(lesson => lesson.slug === slug);
-  const lesson = foundationLessons[index];
-  if (!lesson) notFound();
+  const foundation = foundationLessons[index];
+  if (!foundation) notFound();
+  const lessonNumber = index + 1;
+  const lesson = { ...foundation, quiz: [...foundation.quiz, unitOneApplicationQuestions[lessonNumber]] };
+  const unitOne = {
+    illustration: unitOneIllustrations[lessonNumber],
+    support: unitOneTeaching[lessonNumber],
+    video: unitOneVideos[lessonNumber],
+  };
 
   return (
     <main className="cf-wrap cf-lesson">
-      <SlidePlayer key={lesson.slug} lesson={lesson} lessonNumber={index + 1} lessonCount={70}
+      <SlidePlayer key={lesson.slug} lesson={lesson} lessonNumber={lessonNumber} lessonCount={70} unitOne={unitOne}
         nextHref={courseHref(index + 2)} previousHref={index > 0 ? courseHref(index) : undefined} />
-      <TeacherGuide lessonNumber={index + 1} lesson={lesson} />
+      <TeacherGuide lessonNumber={lessonNumber} lesson={lesson} />
     </main>
   );
 }

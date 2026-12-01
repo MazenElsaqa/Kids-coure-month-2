@@ -183,3 +183,19 @@
 .cf-sequence-chart { display: grid; width: min(100%, 32rem); gap: .32rem; padding: 0; list-style: none; }
 .cf-sequence-chart li { display: grid; padding: .45rem .65rem; border: 1px solid #8e91b8; border-radius: .45rem; background: #262d52; }
 .cf-sequence-chart li:not(:last-child)::after { content: "↓"; color: var(--cf-mint); }
+.cf-unit-cover { width: 100%; height: auto; border-radius: .8rem; }
+.cf-unit-project { margin-top: 1.4rem; padding: 1rem clamp(.8rem, 3vw, 1.5rem); border: 1px solid #ded6f0; border-radius: .9rem; background: #fffdf8; }
+.cf-unit-project h2 { margin-block: 0 .45rem; }
+.cf-unit-project p { max-width: 65ch; }
+.cf-video-card { min-width: 0; }
+.cf-video-card .cf-video { align-content: center; gap: .8rem; padding: .9rem; }
+.cf-video-card .cf-video p { color: var(--cf-text); font-weight: 700; }
+.cf-video-card .cf-video span { font-size: .85rem; }
+.cf-video-card iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: .75rem; background: #111428; }
+.cf-unit-lab h4 { color: var(--cf-mint); margin-bottom: .3rem; }
+.cf-lab-tiles { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .55rem; }
+.cf-unit-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .55rem; width: 100%; }
+.cf-unit-list > div { padding: .6rem; border: 1px solid #596387; border-radius: .6rem; }
+.cf-unit-list p { margin-top: .35rem; }
+.cf-unit-window { display: grid; gap: .55rem; }
+.cf-unit-window .cf-result { overflow-wrap: anywhere; }

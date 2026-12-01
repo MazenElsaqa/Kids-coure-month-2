@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { LearningTrack } from "./LearningTrack";
 import { useLabState } from "./learningState";
 import type { FoundationLesson } from "@/data/foundations";
 import { Photo } from "./Photo";
@@ -36,9 +38,10 @@ export function DeviceExplorer({ mode }: { mode: "guide" | "practice" }) {
         <h3>{current.name}</h3>
         <p>{current.task}</p>
         {mode === "practice" ? <>
-          <div className="cf-actions" aria-label="Device role">
+          <div className="cf-actions" aria-label="Device role" data-device-options>
             {["Input", "Output", "Both"].map(role => (
-              <button key={role} type="button" aria-pressed={choice === role} onClick={() => setChoices(previous => ({ ...previous, [index]: role }))}>{role}</button>
+              <button key={role} type="button" aria-pressed={choice === role}
+                data-answer={choice === role ? (choice === current.role ? "correct" : "incorrect") : undefined} onClick={() => setChoices(previous => ({ ...previous, [index]: role }))}>{role}</button>
             ))}
           </div>
           <p className="cf-result" role="status">{choice
@@ -61,12 +64,20 @@ function InputJourney() {
     ? ["The keyboard sends Enter.", "The app follows its newline instruction.", "The cursor moves to a new line."]
     : ["The keyboard sends Enter.", "The app calculates 7 + 3.", "The screen shows 10."];
   return (
-    <div className="cf-lab">
+    <div className="cf-lab cf-unit-lab">
       <h3>Same key, two results</h3>
+      <p>Choose an app and send the Enter key through the computer. Follow the signal to see what appears on the screen.</p>
       <div className="cf-actions">
         {(["Writer", "Calculator"] as const).map(name => (
           <button key={name} type="button" aria-pressed={name === app} onClick={() => { setApp(name); setStep(-1); }}>{name}</button>
         ))}
+      </div>
+      <LearningTrack stages={["Keyboard", "Active app", "Screen"]} active={step} token="Signal" />
+      <div className="cf-output-preview" aria-label={`${app} display`} data-lit={step === 2}>
+        <strong>{app} display</strong>
+        {app === "Writer"
+          ? <p className="cf-demo-writing">Museum{step >= 2 && <br />}<span className="cf-demo-caret" /></p>
+          : <p className="cf-calculation">{step >= 2 ? "10" : "7 + 3"}</p>}
       </div>
       <ol className="cf-flow">
         {["Input", "Processing", "Output"].map((name, i) => <li key={name} data-active={i === step}>
@@ -91,14 +102,14 @@ function ControlsLab() {
     <div className="cf-lab">
       <h3>Repair the museum draft</h3>
     <p>Use your pointer or Tab to reach the editor. Add the missing u in Museum, press Enter after the full title, and write one fact on the second line.</p>
-      <div className="cf-actions">
+      <div className="cf-control-drag">
         <div className="cf-token" draggable={!placed} onDragStart={event => event.dataTransfer.setData("text/plain", "Practice file")}>
-          {placed ? "File moved" : "Drag Practice file"}
+          {placed ? "File moved" : <span className="cf-folder-token">Drag Practice file</span>}
         </div>
-        <div className="cf-drop" onDragOver={event => event.preventDefault()} onDrop={event => {
+        <div className="cf-drop" aria-label="Practice folder" data-filled={placed} onDragOver={event => event.preventDefault()} onDrop={event => {
           event.preventDefault();
           if (event.dataTransfer.getData("text/plain") === "Practice file") setPlaced(true);
-        }}>{placed ? "Folder: Practice file" : "Drop in folder"}</div>
+        }}>{placed ? <span className="cf-folder-token">Practice file</span> : "Drop in folder"}</div>
         <button type="button" onClick={() => setPlaced(!placed)}>{placed ? "Reset file" : "Move file with a button"}</button>
       </div>
       <label className="cf-field">Exhibition draft
@@ -121,7 +132,7 @@ function DesktopLab() {
     <div className="cf-lab">
       <h3>Work with two windows</h3>
       <div className="cf-desktop">
-        {visible && <div className="cf-window" data-large={large}>
+        {visible && <div key={app} className="cf-window cf-desktop-demo cf-window-enter" data-large={large}>
           <div className="cf-window-bar">
             <strong>{app}</strong><div className="cf-actions">
               <button type="button" onClick={() => setVisible(false)}>Minimize</button>
@@ -139,6 +150,7 @@ function DesktopLab() {
             <input value={work} onChange={event => setWork(event.target.value)} />
           </label> : <p className="cf-calculation">7 + 3 = 10</p>}
         </div>}
+        {!visible && !closed[app] && <div className="cf-minimize-ghost" aria-hidden="true">{app} ↓</div>}
       </div>
       <div className="cf-actions cf-taskbar" aria-label="Practice taskbar">
         {(["Writer", "Calculator"] as const).map(name => <button key={name} type="button" aria-pressed={visible && app === name}
@@ -157,12 +169,16 @@ function FileLab() {
   const [trash, setTrash] = useLabState("exhibit-files-trash", "");
   const [notice, setNotice] = useLabState("exhibit-files-notice", "Start with one file in Downloads.");
   const [search, setSearch] = useLabState("exhibit-files-search", "");
+  const [dropAction, setDropAction] = useLabState<"Copy" | "Move">("exhibit-file-drop-action", "Copy");
+  const [dragging, setDragging] = useState(false);
+  const canTransfer = source && !project && !trash;
   const needle = search.trim().toLowerCase();
   const matches = needle ? [
     source && "Guide.txt · Downloads", project && `${project} · My Projects`,
   ].filter((item): item is string => Boolean(item && item.toLowerCase().includes(needle))) : [];
   function perform(action: FileAction) {
     if (action === "Copy" || action === "Move") {
+      if (!canTransfer) return;
       setProject("Guide.txt");
       if (action === "Move") setSource(false);
       setNotice(action === "Copy" ? "One file in each folder. The original stayed in Downloads." : "One file in My Projects. It left Downloads.");
@@ -179,14 +195,32 @@ function FileLab() {
     <div className="cf-lab cf-unit-lab">
       <h3>Protect the exhibition guide</h3>
       <p>Keep Guide.txt in Downloads while preparing an editable copy. Rename the practice copy, search for it, and try Trash and Restore.</p>
-      <div className="cf-folders">
-        <div><h4>Downloads</h4><p>{source ? "Guide.txt" : "Empty"}</p></div>
-        <div><h4>My Projects</h4><p>{project || "Empty"}</p></div>
-        <div><h4>Trash</h4><p>{trash || "Empty"}</p></div>
+      <div className="cf-actions" role="group" aria-label="Choose the file drag action">
+        <span>Drag action</span>
+        {(["Copy", "Move"] as const).map(action => <button type="button" key={action}
+          aria-pressed={dropAction === action} onClick={() => setDropAction(action)}>{action}</button>)}
+      </div>
+      <div className="cf-folders cf-file-zones">
+        <div><h4>Downloads</h4>{source ? <div className="cf-token cf-folder-token" draggable={canTransfer}
+          onDragStart={event => {
+            event.dataTransfer.setData("text/plain", "Guide.txt");
+            event.dataTransfer.effectAllowed = dropAction === "Copy" ? "copy" : "move";
+            setDragging(true);
+          }} onDragEnd={() => setDragging(false)}>Guide.txt</div> : <p>Empty</p>}</div>
+        <div aria-label="My Projects drop zone" data-drop-open={dragging}
+          onDragOver={event => { if (!dragging) return; event.preventDefault(); event.dataTransfer.dropEffect = dropAction === "Copy" ? "copy" : "move"; }}
+          onDrop={event => {
+            if (!dragging) return;
+            event.preventDefault();
+            if (event.dataTransfer.getData("text/plain") === "Guide.txt") perform(dropAction);
+            setDragging(false);
+          }}><h4>My Projects</h4>{project ? <span className="cf-folder-token" key={project}>{project}</span>
+            : <p>{dragging ? "Drop Guide.txt here" : "Empty"}</p>}</div>
+        <div><h4>Trash</h4>{trash ? <span className="cf-folder-token">{trash}</span> : <p>Empty</p>}</div>
       </div>
       <div className="cf-actions">
-        <button type="button" disabled={!source || !!project || !!trash} onClick={() => perform("Copy")}>Copy to My Projects</button>
-        <button type="button" disabled={!source || !!project || !!trash} onClick={() => perform("Move")}>Move to My Projects</button>
+        <button type="button" disabled={!canTransfer} onClick={() => perform("Copy")}>Copy to My Projects</button>
+        <button type="button" disabled={!canTransfer} onClick={() => perform("Move")}>Move to My Projects</button>
         <button type="button" disabled={project !== "Guide.txt"} onClick={() => perform("Rename")}>Rename project file</button>
         <button type="button" disabled={!project} onClick={() => perform("Delete")}>Delete project file</button>
         <button type="button" disabled={!trash} onClick={() => perform("Restore")}>Restore</button>
@@ -222,11 +256,12 @@ function BrowserLab() {
           </div>
         </>}
       </div>
-      <div className="cf-folders">
-        <div><h4>Downloads</h4><p>{location === "Downloads" ? "MoonObserverCard.webp" : "Empty"}</p>
+      <LearningTrack stages={["Website", "Downloads", "My Projects"]} active={["Website", "Downloads", "My Projects"].indexOf(location)} token="File" />
+      <div className="cf-folders cf-file-zones">
+        <div><h4>Downloads</h4>{location === "Downloads" ? <span className="cf-folder-token">MoonObserverCard.webp</span> : <p>Empty</p>}
           {location === "Downloads" && <button type="button" onClick={() => setLocation("My Projects")}>Move to My Projects</button>}
         </div>
-        <div><h4>My Projects</h4><p>{location === "My Projects" ? "MoonObserverCard.webp" : "Empty"}</p></div>
+        <div><h4>My Projects</h4>{location === "My Projects" ? <span className="cf-folder-token">MoonObserverCard.webp</span> : <p>Empty</p>}</div>
       </div>
       <p className="cf-result" role="status">{location === "Website" ? "Find the download button by switching tabs." : `The downloaded file is in ${location}.`}</p>
       <a href="/course/unit-one/MoonObserverCard.webp" download="MoonObserverCard.webp" className="cf-link">Download the practice card to your computer ↓</a>

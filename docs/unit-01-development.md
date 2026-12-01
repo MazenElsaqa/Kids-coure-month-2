@@ -16,3 +16,9 @@ The unit teaches nine-year-old beginners to use an actual classroom computer and
 | 10 Skills Lab | Independent creation, retrieval and explanation | Make a fictional museum label with an app, save the agreed version, reopen it using the file manager, and download or show the finished file. |
 
 Keep the current lesson URLs. Use different photographs and diagrams for each lesson, and give the Unit 1 overview its own illustration. Device images belong to the Input and Output lesson and can be revisited within that lesson's guide and practice. Keep source and license information with photographs, an alternate live explanation with video, and independently useful notes and quiz feedback. Before review, check each of the ten labs at mobile and desktop sizes, all photo and practice assets, video controls and fallbacks, previous and next links, and the full curriculum route count.
+
+## Interaction and assessment follow-up
+
+The unit now puts a direct lab link on each opening slide. The diagrams respond to the student's actions. The workstation lights up after its parts are connected and checked. The input signal travels between hardware, application and screen. A file can be dragged to the project folder with an explicit Copy or Move choice. A memory operation shows what reaches RAM or storage. The corresponding click and keyboard controls supply the same result.
+
+The timed lesson structure continues to use a 25-minute theory block. A submitted quiz marks each response and reports the score out of 10. Learners can review corrections or start a fresh attempt.

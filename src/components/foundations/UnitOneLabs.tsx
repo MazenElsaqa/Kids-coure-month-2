@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { LearningTrack } from "./LearningTrack";
 import { useLabState } from "./learningState";
 
 const equipment = [
@@ -14,17 +16,46 @@ const equipment = [
 export function HardwareStation() {
   const [pieces, setPieces] = useLabState<string[]>("station-parts", []);
   const [checked, setChecked] = useLabState("station-checked", false);
+  const [dragging, setDragging] = useState(false);
   const missing = equipment.filter(item => item.required && !pieces.includes(item.name));
   const extras = equipment.filter(item => !item.required && pieces.includes(item.name));
 
+  function attach(name: string, toggle: boolean) {
+    setPieces(current => current.includes(name)
+      ? (toggle ? current.filter(part => part !== name) : current)
+      : [...current, name]);
+    setChecked(false);
+  }
+
   return <div className="cf-lab cf-unit-lab">
     <h3>Build an exhibition station</h3>
-    <p>Use separate equipment. Visitors need to type a name, select an image and see it on a screen. Choose the parts needed for those jobs.</p>
-    <div className="cf-lab-tiles">{equipment.map(item => <button key={item.name} type="button"
-      aria-pressed={pieces.includes(item.name)} onClick={() => {
-        setPieces(next => next.includes(item.name) ? next.filter(name => name !== item.name) : [...next, item.name]);
-        setChecked(false);
-      }}>{item.name}</button>)}</div>
+    <p>Drag the equipment onto the table, or tap a part to connect it. Build a station where visitors can type a name, choose an image and see it on screen.</p>
+    <div className="cf-lab-tiles">{equipment.map(item => <button key={item.name} type="button" draggable
+      aria-pressed={pieces.includes(item.name)}
+      onDragStart={event => {
+        event.dataTransfer.setData("text/plain", item.name);
+        event.dataTransfer.effectAllowed = "copy";
+        setDragging(true);
+      }}
+      onDragEnd={() => setDragging(false)}
+      onClick={() => attach(item.name, true)}>{item.name}</button>)}</div>
+    <div className="cf-station" data-drop-open={dragging} aria-label="Exhibition station workbench"
+      onDragOver={event => { if (dragging) event.preventDefault(); }}
+      onDrop={event => {
+        if (!dragging) return;
+        event.preventDefault();
+        const name = event.dataTransfer.getData("text/plain");
+        if (equipment.some(item => item.name === name)) attach(name, false);
+        setDragging(false);
+      }}>
+      <div className="cf-station-display" data-powered={checked && missing.length === 0}>
+        <span>{checked && missing.length === 0 ? "Exhibit ready" : "Exhibition screen"}</span>
+      </div>
+      <ul aria-label="Connected equipment">
+        {equipment.filter(item => pieces.includes(item.name)).map(item => <li key={item.name}>{item.name}</li>)}
+        {!pieces.length && <li data-empty="true">Drop a part onto the table</li>}
+      </ul>
+    </div>
     <button type="button" onClick={() => setChecked(true)}>Check the station</button>
     {checked && <div className="cf-result" role="status">
       {missing.length ? <p>One job still needs equipment. {missing[0].reason}</p> : <p>The station can type, select and show the exhibit.</p>}
@@ -45,6 +76,13 @@ export function SoftwareLab() {
   const [labels, setLabels] = useLabState<Record<string, string>>("recording-system-labels", {});
   const [checked, setChecked] = useLabState("recording-system-checked", false);
   const correct = studio.filter(item => labels[item.item] === item.category).length;
+  const [recording, setRecording] = useLabState("recording-demo-stage", -1);
+  const messages = [
+    "The microphone captures a sound.",
+    "The operating system passes audio data to the editor.",
+    "The editor holds the recording you are working on.",
+    "The app writes Story.wav, a file you can open later.",
+  ];
   return <div className="cf-lab cf-unit-lab">
     <h3>Label the recording booth</h3>
     <p>Assign one role to each item. Think about the difference between the recording tool and what it saves.</p>
@@ -56,6 +94,7 @@ export function SoftwareLab() {
             const choice = event.target.value;
             setLabels(previous => ({ ...previous, [row.item]: choice }));
             setChecked(false);
+            setRecording(-1);
           }}>
             <option value="">Choose a role</option>
             {categories.map(category => <option key={category}>{category}</option>)}
@@ -66,6 +105,14 @@ export function SoftwareLab() {
     </div>
     <button type="button" onClick={() => setChecked(true)} disabled={studio.some(row => !labels[row.item])}>Check the labels</button>
     {checked && <p role="status" className="cf-result">{correct} of {studio.length} roles correct.</p>}
+    {checked && correct === studio.length && <div className="cf-studio-demo">
+      <h4>Follow a recording</h4>
+      <LearningTrack stages={["Microphone", "Operating system", "Editor", "Story.wav"]} active={recording} token="Audio" />
+      <p className="cf-result" role="status">{messages[recording] ?? "Start with the sound you want to record."}</p>
+      <button type="button" onClick={() => setRecording(recording >= 3 ? 0 : recording + 1)}>
+        {["Capture sound", "Pass it to the system", "Open it in the editor", "Save Story.wav", "Record again"][recording + 1]}
+      </button>
+    </div>}
   </div>;
 }
 
@@ -88,7 +135,10 @@ export function FilePathsLab() {
       <button type="button" onClick={() => navigate("Downloads")}>Downloads</button>
     </nav>
     <div className="cf-window cf-unit-window">
-      <p><strong>Path</strong> · {files.path}</p>
+      <p><strong>Path</strong></p>
+      <ol className="cf-breadcrumb-motion" aria-label="Current path">
+        {files.path.split(" → ").map(segment => <li key={segment}>{segment}</li>)}
+      </ol>
       <div className="cf-actions">
         {files.path === "My Projects" && <button type="button" onClick={() => navigate("My Projects → Maps")}>Open Maps</button>}
         {files.path === "Downloads" && <button type="button" onClick={() => setFiles({ ...files, reading: "Map.txt · Old sketch from Downloads" })}>Open Map.txt</button>}
@@ -109,7 +159,7 @@ export function FilePathsLab() {
         </label>
         <button type="button" disabled={!note.trim()} onClick={() => setFiles({ ...files, index: note.trim(), reading: "Saved Index.txt in Archive. Leave the folder and reopen the file." })}>Save Index.txt</button>
       </>}
-      <p className="cf-result" role="status">{files.reading || "Read the current path before opening an item."}</p>
+      <p className="cf-result cf-file-result" key={files.reading} role="status">{files.reading || "Read the current path before opening an item."}</p>
     </div>
     <p>{files.found ? "Exhibition map found." : "First find the exhibition map, even though two files have the same name."}</p>
   </div>;
@@ -120,26 +170,42 @@ const initialMemory: Memory = { ram: null, storage: 10, action: "Open the saved 
 
 export function MemoryLab() {
   const [memory, setMemory] = useLabState("score-chip-trace-v2", initialMemory);
+  const [operation, setOperation] = useState<{ step: "open" | "add" | "save" | "restart"; run: number }>();
+  function update(step: NonNullable<typeof operation>["step"], next: Memory) {
+    setMemory(next);
+    setOperation(last => ({ step, run: (last?.run ?? 0) + 1 }));
+  }
+
   return <div className="cf-lab cf-unit-lab">
     <h3>What survives a restart?</h3>
     <p>In this model AutoSave is off. Compare restarting before and after Save.</p>
-    <div className="cf-folders">
-      <div><h4>CPU · instructions</h4><p>Open, add 1 or save.</p></div>
-      <div><h4>RAM · active score</h4><p>{memory.ram ?? "Nothing open"}</p></div>
-      <div><h4>SSD · saved score</h4><p>{memory.storage}</p></div>
+    <div className="cf-folders cf-memory-board">
+      <div data-active={operation?.step === "add"}><h4>CPU · instructions</h4><p>{operation?.step === "add" ? "Add 1" : "Waiting for an instruction"}</p></div>
+      <div data-active={operation?.step === "open" || operation?.step === "add" || operation?.step === "restart"}>
+        <h4>RAM · active score</h4><p className="cf-memory-value" key={memory.ram}>{memory.ram ?? "Nothing open"}</p>
+      </div>
+      <div data-active={operation?.step === "save"}><h4>SSD · saved score</h4><p className="cf-memory-value" key={memory.storage}>{memory.storage}</p></div>
+    </div>
+    <div className="cf-memory-transfer" aria-hidden="true">
+      {operation && <span key={operation.run} data-motion={operation.step}>{{
+        open: "SSD → RAM",
+        add: "CPU → RAM",
+        save: "RAM → SSD",
+        restart: "RAM cleared",
+      }[operation.step]}</span>}
     </div>
     <div className="cf-actions">
-      <button type="button" disabled={memory.ram !== null} onClick={() => setMemory({ ...memory, ram: memory.storage,
+      <button type="button" disabled={memory.ram !== null} onClick={() => update("open", { ...memory, ram: memory.storage,
         action: `Opened the saved score of ${memory.storage} into RAM.` })}>Open saved score</button>
       <button type="button" disabled={memory.ram === null} onClick={() => {
         if (memory.ram === null) return;
-        setMemory({ ...memory, ram: memory.ram + 1, action: `The CPU added 1. RAM now holds ${memory.ram + 1}; storage still holds ${memory.storage}.` });
+        update("add", { ...memory, ram: memory.ram + 1, action: `The CPU added 1. RAM now holds ${memory.ram + 1}; storage still holds ${memory.storage}.` });
       }}>Run Add 1</button>
       <button type="button" disabled={memory.ram === null} onClick={() => {
         if (memory.ram === null) return;
-        setMemory({ ...memory, storage: memory.ram, action: `Saved ${memory.ram} to storage.` });
+        update("save", { ...memory, storage: memory.ram, action: `Saved ${memory.ram} to storage.` });
       }}>Save score</button>
-      <button type="button" onClick={() => setMemory({ ...memory, ram: null,
+      <button type="button" onClick={() => update("restart", { ...memory, ram: null,
         action: `Restart cleared the active score in RAM. Storage still holds ${memory.storage}.` })}>Simulate restart</button>
     </div>
     <p className="cf-result" role="status">{memory.action}</p>
@@ -163,7 +229,12 @@ export function MuseumMission() {
   return <div className="cf-lab cf-unit-lab">
     <h3>Museum Mission</h3>
     <p>Write an exhibit label. Save it in Museum Mission, close the editor, and prove you can reopen the file from its folder.</p>
-    {mission.screen === "editor" ? <div className="cf-window cf-unit-window">
+    <ol className="cf-mission-checklist" aria-label="Project milestones">
+      <li data-complete={ready || Boolean(mission.saved)}>Write the label</li>
+      <li data-complete={Boolean(mission.saved)}>Save a copy</li>
+      <li data-complete={mission.verified}>Reopen and verify</li>
+    </ol>
+    {mission.screen === "editor" ? <div className="cf-window cf-unit-window cf-window-enter">
       <h4>Label editor </h4>
       <label className="cf-field">Exhibit title
         <input value={mission.draft.title} onChange={event => changeDraft("title", event.target.value)} maxLength={60} />
@@ -178,7 +249,7 @@ export function MuseumMission() {
         <button type="button" onClick={() => setMission({ ...mission, screen: "files", folder: false, draft: blankLabel,
           notice: "The editor is closed. Open the project folder to find the saved file." })}>Close editor</button>
       </div>
-    </div> : <div className="cf-window cf-unit-window">
+    </div> : <div className="cf-window cf-unit-window cf-window-enter">
       <h4>File manager </h4>
       <p>My Projects{mission.folder && " → Museum Mission"}</p>
       <div className="cf-actions">
@@ -193,6 +264,11 @@ export function MuseumMission() {
     </div>}
     <p className="cf-result" role="status">{mission.notice}</p>
     {mission.verified && <>
+      <div className="cf-label-preview">
+        <span>Reopened from Museum Mission</span>
+        <strong>{mission.saved?.title}</strong>
+        <p>{mission.saved?.fact}</p>
+      </div>
       <p>Tell a partner where the file was, what you typed, and what the app displayed.</p>
       <a href={`data:text/plain;charset=utf-8,${encodeURIComponent(text)}`} download={labelName} className="cf-link">Download your verified label ↓</a>
     </>}

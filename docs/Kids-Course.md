@@ -43,3 +43,9 @@ The new practice models cover binary place values, branching and repairing a flo
 The [Unit 1 development plan](unit-01-development.md) connects each of the ten lessons to its own classroom evidence and lab. The shared hour retains 25 minutes of theory and visual explanation, with a second guided example and a scenario question in each lesson. The unit has ten original lesson illustrations, a distinct overview illustration, and separate licensed photograph selections for hardware, controls, input/output and internal parts.
 
 The labs teach physical setup, text editing, software classification, photographed device scenarios, window management, paths, file operations, CPU/RAM/storage, downloads and the Museum Mission. Learners can reopen and export an actual label from the final mission. Unit 1 can be reviewed independently before the next unit is developed.
+
+## Scored quizzes and animated Unit 1 labs
+
+Every lesson now has a quiz that learners can review and submit for an equal-weight score out of 10. A selection stays neutral until submission. Results show correct and incorrect answers with labels, contrasting colours and an explanation. A new attempt starts with shuffled choices, and progress is saved in the learner's browser.
+
+The Computer Foundations labs connect motion to the task. Learners can drag or tap hardware to connect a workstation, follow an Enter signal to different results, drag a file while comparing Copy and Move, and see which values move between CPU, RAM and storage. The remaining labs show the recording path, the editing and file workspace, window size and focus, folder navigation, the download route and the final saved exhibit label. Keyboard and click controls are available for drag activities, and the animations respect reduced-motion settings.

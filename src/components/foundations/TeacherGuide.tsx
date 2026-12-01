@@ -24,7 +24,7 @@ export function TeacherGuide({ lesson, lessonNumber }: { lesson: FoundationLesso
       <p><strong>Ask the class.</strong> {support.check}</p>
       <p><strong>If learners are unsure.</strong> {support.ifUnsure}</p>
     </>}
-    {lessonNumber <= 10 && <p><strong>Quiz.</strong> Use a definition question, an earlier application question and the final scenario in class. Leave the others for revision.</p>}
+    {lessonNumber <= 10 && <p><strong>Quiz.</strong> Answer all questions and submit for a mark out of 10. Review one mistake together. If time runs short, learners can finish the attempt after class.</p>}
     <p><strong>Practise together.</strong> {lesson.practice[0]}</p>
     <p><strong>Independent task.</strong> {lesson.practice[1]}</p>
     <p><strong>Look for.</strong> {lesson.practice[2]}</p>

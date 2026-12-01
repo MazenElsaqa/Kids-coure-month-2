@@ -13,7 +13,7 @@ import { LessonVideo } from "./LessonVideo";
 import { LessonQuiz, QuizReview, useQuiz } from "./LessonQuiz";
 import { LessonState, rememberSlide, resetLab } from "./learningState";
 
-type Slide = { id: string; chapter: string; title: string; body: ReactNode };
+type Slide = { id: string; chapter: string; title: string; body: ReactNode; questionIndex?: number };
 
 function Diagram({ items }: { items: string[] }) {
   return <ol className="cf-flow">{items.map((step, index) => (
@@ -49,7 +49,9 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
   </div>;
   const slides: Slide[] = [
     { id: "start", chapter: "Start", title: lesson.title, body: <div className="cf-pair">
-      <div><p className="cf-lead">{lesson.summary}</p><h3>{lesson.opening}</h3></div>
+      <div>
+        <p className="cf-lead">{lesson.summary}</p><h3>{lesson.opening}</h3>
+      </div>
       {unitOne ? <figure className="cf-course-image">
         <Image src={`/course/unit-one/${lessonNumber}.webp`} width={1080} height={650} alt={unitOne.illustration}
           sizes="(max-width: 48rem) 92vw, 48vw" priority />
@@ -95,11 +97,11 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
     </ol></div> },
     ...lesson.quiz.map((question, i) => ({
       id: `quiz-${i + 1}`, chapter: "Quiz", title: question[0],
-      body: <LessonQuiz question={question} index={i} total={lesson.quiz.length} quiz={quiz} />,
+      questionIndex: i, body: null,
     })),
+    { id: "quiz-results", chapter: "Quiz", title: "Quiz results", body: null },
     { id: "exit", chapter: "Review", title: "Show what you learned", body: <div className="cf-quiz">
       <p className="cf-lead">{lesson.exit}</p>
-      <QuizReview questions={lesson.quiz} quiz={quiz} onRetry={() => go(slides.findIndex(slide => slide.id === "quiz-1"))} />
       <nav className="cf-actions" aria-label="Course lessons">
         {previousHref && <Link className="cf-link" href={previousHref}>← Previous lesson</Link>}
         {nextHref ? <Link className="cf-link" href={nextHref}>Next lesson →</Link>
@@ -130,11 +132,6 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
         </article>
       </>}
       <button type="button" className="cf-print" onClick={() => window.print()}>Print study notes</button>
-      <details><summary>Review questions and explanations</summary>
-        <ol>{lesson.quiz.map(([prompt, choices, answer, feedback]) => (
-          <li key={prompt}><strong>{prompt}</strong><p>{choices[answer]}. {feedback}</p></li>
-        ))}</ol>
-      </details>
     </div> },
   ];
   const key = slides.map(slide => slide.id).join("|");
@@ -159,7 +156,7 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
     const ids = key.split("|");
     const change = (event: KeyboardEvent) => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented
-        || (event.target instanceof HTMLElement && event.target.closest("input, textarea, select, [contenteditable], [data-lab]"))) return;
+        || (event.target instanceof HTMLElement && event.target.closest("input, textarea, select, [contenteditable], [data-lab], [data-exam]"))) return;
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       const focus = document.activeElement;
       if (focus instanceof HTMLElement && !player.current?.contains(focus) && focus !== document.body) return;
@@ -188,9 +185,17 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
     requestAnimationFrame(() => { heading.current?.focus({ preventScroll: true }); player.current?.scrollIntoView({ block: "start" }); });
   }
 
-  const chapterButtons = (onSelect?: () => void) => chapters.map(chapter => (
+  function openSlide(id: string) {
+    const target = slides.findIndex(slide => slide.id === id);
+    if (target >= 0) go(target);
+  }
+
+  const chapterButtons = chapters.map(chapter => (
     <button key={chapter} type="button" aria-current={current.chapter === chapter ? "step" : undefined}
-      onClick={() => { onSelect?.(); go(slides.findIndex(slide => slide.chapter === chapter)); }}>{chapter}</button>
+      onClick={event => {
+        event.currentTarget.closest("details")?.removeAttribute("open");
+        go(slides.findIndex(slide => slide.chapter === chapter));
+      }}>{chapter}</button>
   ));
 
   return (
@@ -203,17 +208,24 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
             <span aria-live="polite">Slide {index + 1} / {slides.length}</span>
           </div>
           <progress value={index + 1} max={slides.length} aria-label="Slide progress" />
-          <nav className="cf-chapters" aria-label="Lesson sections">{chapterButtons()}</nav>
+          <nav className="cf-chapters" aria-label="Lesson sections">{chapterButtons}</nav>
           <details className="cf-chapter-menu">
             <summary>Sections · {current.chapter}</summary>
-            <nav aria-label="Lesson sections">{chapterButtons(() => {
-              player.current?.querySelector("details.cf-chapter-menu")?.removeAttribute("open");
-            })}</nav>
+            <nav aria-label="Lesson sections">{chapterButtons}</nav>
           </details>
         </header>
         <section className="cf-slide" data-slide={current.id}>
           <h1 ref={heading} tabIndex={-1}>{current.title}</h1>
           {current.body}
+          {current.questionIndex !== undefined && <LessonQuiz
+            question={lesson.quiz[current.questionIndex]} index={current.questionIndex} total={lesson.quiz.length}
+            quiz={quiz} onReview={() => openSlide("quiz-results")} />}
+          {current.id === "quiz-results" && <QuizReview questions={lesson.quiz} quiz={quiz}
+            goToQuestion={question => openSlide(`quiz-${question + 1}`)} />}
+          {current.id === "exit" && <button type="button" className="cf-try-lab" onClick={() => openSlide("quiz-results")}>See quiz results</button>}
+          {current.id === "study" && <button type="button" className="cf-try-lab" onClick={() => openSlide("quiz-1")}>Take the lesson quiz</button>}
+          {unitOne && current.id === "start" &&
+            <button type="button" className="cf-try-lab" onClick={() => openSlide("activity")}>Try the interactive lab →</button>}
           {current.id === "activity" && <div data-lab>
             {course ? <CourseLab course={course} lessonNumber={lessonNumber} /> : <FoundationsLab lab={lesson.lab} />}
             <button type="button" className="cf-reset-lab" onClick={() => resetLab(lesson.slug)}>Reset activity</button>
@@ -226,7 +238,8 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
             else void player.current?.requestFullscreen?.().catch(() => {});
           }}>{full ? "Exit full screen" : "Full screen"}</button>
           <button type="button" className="cf-primary" disabled={index === max} onClick={() => go(index + 1)}>
-            {current.id === "watch" ? "Skip video →" : "Next →"}
+            {current.id === "watch" ? "Skip video →"
+              : current.id === `quiz-${lesson.quiz.length}` ? "Review quiz →" : "Next →"}
           </button>
         </footer>
       </div>

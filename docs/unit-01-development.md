@@ -32,3 +32,7 @@ The Unit 1 slide player fills the browser width. A large opening visual poses th
 Each lesson has a Photos slide with a different sourced photo or genuine software screenshot, a question to discuss, a reveal control, and a link to the larger image. The examples connect a classroom computer, keyboard, sound editor, library checkout, desktop, file manager, USB drive, open laptop, browser, and museum label to the concepts being taught. Image credits and license links are recorded with the assets.
 
 Activity colours identify states and targets. The hardware workbench shows each part as it connects, the input/output lab can animate the entire signal or step through it, and the file lab distinguishes its source, destination and Trash. The shared quiz now marks each answer on selection, explains it and updates the live score out of ten. Each choice counts once per attempt, and the full results appear when the last question is answered.
+
+## Computer museum design
+
+The redesigned Unit 1 index uses an illustrated workbench to introduce the unit, and groups the ten lessons by what learners will do. The wide lesson stage shares the unit's blue, mint and amber palette. Learners can explore three observations on every photo slide. Five lessons have a second attributed image for comparison. The observations also appear in the study notes. The Watch slide retains its clips and viewing prompts and links to the matching live demonstration. The revised file, input and memory labs let learners check an operation against a visible change or a prediction.

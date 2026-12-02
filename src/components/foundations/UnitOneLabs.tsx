@@ -182,8 +182,10 @@ const initialMemory: Memory = { ram: null, storage: 10, action: "Open the saved 
 export function MemoryLab() {
   const [memory, setMemory] = useLabState("score-chip-trace-v2", initialMemory);
   const [operation, setOperation] = useState<{ step: "open" | "add" | "save" | "restart"; run: number }>();
+  const [prediction, setPrediction] = useState<number>();
   function update(step: NonNullable<typeof operation>["step"], next: Memory) {
     setMemory(next);
+    setPrediction(undefined);
     setOperation(last => ({ step, run: (last?.run ?? 0) + 1 }));
   }
 
@@ -205,6 +207,13 @@ export function MemoryLab() {
         restart: "RAM cleared",
       }[operation.step]}</span>}
     </div>
+    {memory.ram !== null && memory.ram !== memory.storage && <fieldset className="cf-lab-prediction">
+      <legend>Which score will reopen if you restart now?</legend>
+      <div className="cf-actions">
+        {[memory.ram, memory.storage].map(score => <button key={score} type="button" aria-pressed={prediction === score}
+          onClick={() => setPrediction(score)}>Predict {score}</button>)}
+      </div>
+    </fieldset>}
     <div className="cf-actions">
       <button type="button" disabled={memory.ram !== null} onClick={() => update("open", { ...memory, ram: memory.storage,
         action: `Opened the saved score of ${memory.storage} into RAM.` })}>Open saved score</button>
@@ -216,8 +225,12 @@ export function MemoryLab() {
         if (memory.ram === null) return;
         update("save", { ...memory, storage: memory.ram, action: `Saved ${memory.ram} to storage.` });
       }}>Save score</button>
-      <button type="button" onClick={() => update("restart", { ...memory, ram: null,
-        action: `Restart cleared the active score in RAM. Storage still holds ${memory.storage}.` })}>Simulate restart</button>
+      <button type="button" onClick={() => {
+        const feedback = prediction === undefined ? "" : prediction === memory.storage
+          ? " Your prediction matched." : ` You predicted ${prediction}. Try saving the edit first and compare.`;
+        update("restart", { ...memory, ram: null,
+          action: `Restart cleared the active score in RAM. Storage still holds ${memory.storage}.${feedback}` });
+      }}>Simulate restart</button>
     </div>
     <p className="cf-result" role="status">{memory.action}</p>
   </div>;

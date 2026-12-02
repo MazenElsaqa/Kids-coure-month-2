@@ -285,5 +285,40 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Museum_label_in_the_Louvre_(324).jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "museum-hardware": {
+    "title": "Computer Laboratory.jpg",
+    "artist": "Kiruthikapalani",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Computer_Laboratory.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "museum-input": {
+    "title": "Self check out machines.jpg",
+    "artist": "Shirley Ku",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Self_check_out_machines.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "museum-storage": {
+    "title": "Laptop-hard-drive-exposed.jpg",
+    "artist": "Evan-Amos",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Laptop-hard-drive-exposed.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "museum-browser": {
+    "title": "Firefox 152.0.3 on Linux screenshot.png",
+    "artist": "Screenshot by Rebeltronic, software by Mozilla Foundation",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Firefox_152.0.3_on_Linux_screenshot.png",
+    "licenseUrl": ""
+  },
+  "museum-label": {
+    "title": "Museum exhibits.jpg",
+    "artist": "Abbaby",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Museum_exhibits.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   }
 }

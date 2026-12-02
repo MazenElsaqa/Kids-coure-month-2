@@ -376,3 +376,21 @@
   }
   .cf-signal-stage { --device-height: clamp(8rem, 19svh, 12.25rem); }
 }
+
+.cf-signal-controls {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem 1.25rem;
+}
+.cf-signal-controls .cf-result {
+  flex: 1 1 17rem;
+  margin: 0;
+}
+
+@media (min-width: 56rem) and (max-height: 51rem) {
+  .cf-museum-shell .cf-slide[data-slide="teach-example"] .cf-scene-heading h1 { font-size: clamp(2rem, 3.4vw, 3.9rem); }
+  .cf-signal-stage { --device-height: clamp(7rem, 18svh, 9rem); padding-block: .85rem; }
+  .cf-signal-wire { top: calc(var(--device-height) / 2 + .85rem); }
+}

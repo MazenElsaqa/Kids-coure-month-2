@@ -61,6 +61,8 @@ function InputJourney() {
   const [app, setApp] = useLabState<"Writer" | "Calculator">("input-app", "Writer");
   const [step, setStep] = useLabState("input-step", -1);
   const [playing, setPlaying] = useState(false);
+  const [prediction, setPrediction] = useState<"New line" | "Answer 10">();
+  const actual = app === "Writer" ? "New line" : "Answer 10";
 
   useEffect(() => {
     if (!playing || step >= 2) return;
@@ -79,9 +81,17 @@ function InputJourney() {
       <p>Choose an app and send the Enter key through the computer. Follow the signal to see what appears on the screen.</p>
       <div className="cf-actions">
         {(["Writer", "Calculator"] as const).map(name => (
-          <button key={name} type="button" aria-pressed={name === app} onClick={() => { setPlaying(false); setApp(name); setStep(-1); }}>{name}</button>
+          <button key={name} type="button" aria-pressed={name === app} onClick={() => { setPlaying(false); setPrediction(undefined); setApp(name); setStep(-1); }}>{name}</button>
         ))}
       </div>
+      <fieldset className="cf-lab-prediction">
+        <legend>What will Enter show?</legend>
+        <div className="cf-actions">
+          {(["New line", "Answer 10"] as const).map(choice =>
+            <button key={choice} type="button" aria-pressed={prediction === choice} disabled={step >= 0}
+              onClick={() => setPrediction(choice)}>{choice}</button>)}
+        </div>
+      </fieldset>
       <LearningTrack stages={["Keyboard", "Active app", "Screen"]} active={step} token="Signal" />
       <div className="cf-output-preview" aria-label={`${app} display`} data-lit={step === 2}>
         <strong>{app} display</strong>
@@ -99,9 +109,11 @@ function InputJourney() {
         <button type="button" className="cf-play-action" disabled={playing} onClick={() => { setStep(0); setPlaying(true); }}>
           {playing ? "Signal travelling…" : "Play the whole signal"}
         </button>
-        <button type="button" disabled={step < 0} onClick={() => { setPlaying(false); setStep(-1); }}>Try again</button>
+        <button type="button" disabled={step < 0} onClick={() => { setPlaying(false); setPrediction(undefined); setStep(-1); }}>Try again</button>
       </div>
-      <p className="cf-result" role="status">{step < 0 ? "Predict the output before pressing Enter." : lines[step]}</p>
+      <p className="cf-result" role="status">{step < 0 ? "Predict the output before pressing Enter." : lines[step]}
+        {step === 2 && prediction && (prediction === actual ? " Your prediction matched." : ` You predicted “${prediction}”. Switch apps to find when that happens.`)}
+      </p>
     </div>
   );
 }
@@ -212,6 +224,10 @@ function FileLab() {
         <span>Drag action</span>
         {(["Copy", "Move"] as const).map(action => <button type="button" key={action}
           aria-pressed={dropAction === action} onClick={() => setDropAction(action)}>{action}</button>)}
+      </div>
+      <div className="cf-file-count" aria-live="polite">
+        <strong>{Number(source) + Number(Boolean(project))} in your folders</strong>
+        <span>{Number(Boolean(trash))} in Trash</span>
       </div>
       <div className="cf-folders cf-file-zones">
         <div data-zone="source"><h4>Downloads</h4>{source ? <div className="cf-token cf-folder-token" draggable={canTransfer}

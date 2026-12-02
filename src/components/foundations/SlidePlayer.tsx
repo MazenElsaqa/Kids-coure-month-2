@@ -9,6 +9,8 @@ import { Photo } from "./Photo";
 import { CourseLab } from "./CourseLab";
 import { teachingSupport, type TeachingSupport } from "@/data/course/teaching";
 import type { RealWorldScene, UnitVideo } from "@/data/unitOne";
+import type { Observation } from "@/data/unitOneInvestigations";
+import { ExhibitExplorer } from "./ExhibitExplorer";
 import { LessonVideo } from "./LessonVideo";
 import { LessonQuiz, QuizReview, useQuiz } from "./LessonQuiz";
 import { LessonState, rememberSlide, resetLab } from "./learningState";
@@ -29,7 +31,7 @@ function Diagram({ items }: { items: string[] }) {
 
 export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previousHref, unitNumber = 1, unitOne }: {
   lesson: FoundationLesson; lessonNumber: number; lessonCount: number; nextHref?: string; previousHref?: string; unitNumber?: number;
-  unitOne?: { illustration: string; realWorld: RealWorldScene; support?: TeachingSupport; video?: UnitVideo };
+  unitOne?: { illustration: string; realWorld: RealWorldScene; observations: Observation[]; support?: TeachingSupport; video?: UnitVideo };
 }) {
   const [index, setIndex] = useState(0);
   const quiz = useQuiz(lesson.slug, lesson.quiz);
@@ -90,7 +92,7 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
         {toolLinks}
       </div>
     </div> }] : []),
-    { id: "watch", chapter: "Watch", title: lesson.watch.title, body: <div className="cf-pair">
+    { id: "watch", chapter: "Watch", title: lesson.watch.title, body: <div className={unitOne ? "cf-pair cf-screening" : "cf-pair"}>
       {video ? <LessonVideo video={video} /> : <div className="cf-video" role="img" aria-label="Empty video placeholder"><span>Video placeholder</span></div>}
       <dl className="cf-watch"><dt>Before watching</dt><dd>{lesson.watch.before}</dd>{video && <><dt>Watch for</dt><dd>{video.focus}</dd></>}<dt>After watching</dt><dd>{lesson.watch.after}</dd><dt>Without a video</dt><dd>{lesson.watch.alternative}</dd></dl>
     </div> },
@@ -134,6 +136,11 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
           <details><summary>Check your answer</summary><p>{support.selfCheck.answer}</p></details>
         </article>
       </>}
+      {unitOne && <article>
+        <h3>Things to notice in the real world</h3>
+        <ul className="cf-study-observations">{unitOne.observations.map(item =>
+          <li key={item.label}><strong>{item.label}.</strong> {item.detail}</li>)}</ul>
+      </article>}
       <button type="button" className="cf-print" onClick={() => window.print()}>Print study notes</button>
     </div> },
   ];
@@ -225,13 +232,13 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
           {showIntro && unitOne
             ? <div className="cf-wide-intro">
               <div className="cf-wide-intro-copy">
-                <p className="cf-kicker">Lesson {String(lessonNumber).padStart(2, "0")} · 60 minutes</p>
+                <p className="cf-kicker">Lesson {lessonNumber} / 60 minutes</p>
                 <h1 ref={heading} tabIndex={-1}>{current.title}</h1>
                 <p className="cf-opening-question">{lesson.opening}</p>
                 <p className="cf-lead">{lesson.summary}</p>
                 <div className="cf-actions">
-                  <button type="button" className="cf-primary" onClick={() => openSlide("agenda")}>Start lesson →</button>
-                  <button type="button" onClick={() => openSlide("activity")}>Try the interactive lab →</button>
+                  <button type="button" className="cf-primary" onClick={() => openSlide("agenda")}>Start lesson</button>
+                  <button type="button" onClick={() => openSlide("activity")}>Try the lab</button>
                 </div>
               </div>
               <figure className="cf-course-image cf-wide-illustration">
@@ -276,17 +283,10 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
               </div>
             </div>
           </div>}
-          {unitOne && current.id === "real-world" && <div className="cf-real-world">
-            <Photo name={unitOne.realWorld.image} label={unitOne.realWorld.alt} expandable />
-            <div className="cf-photo-challenge">
-              <h2>Look closely</h2>
-              <p>{unitOne.realWorld.prompt}</p>
-              <details>
-                <summary>Reveal the explanation</summary>
-                <p>{unitOne.realWorld.answer}</p>
-              </details>
-            </div>
-          </div>}
+          {unitOne && current.id === "real-world" &&
+            <ExhibitExplorer key={lesson.slug} exhibit={unitOne.realWorld} observations={unitOne.observations} />}
+          {unitOne && current.id === "watch" &&
+            <button type="button" className="cf-try-lab" onClick={() => openSlide("teach-example")}>Try the demonstration</button>}
           {unitOne && support && current.id === "teach-example" && <div className="cf-wide-demonstration">
             <div className="cf-demo-explanation">
               <p className="cf-lead">{support.example.explanation}</p>

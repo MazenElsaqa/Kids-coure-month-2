@@ -15,6 +15,12 @@ import { LessonState, rememberSlide, resetLab } from "./learningState";
 
 type Slide = { id: string; chapter: string; title: string; body: ReactNode; questionIndex?: number };
 
+function focusSlide(heading: HTMLHeadingElement | null, player: HTMLDivElement | null) {
+  heading?.focus({ preventScroll: true });
+  if (player && document.fullscreenElement === player) player.scrollTo({ top: 0 });
+  else player?.scrollIntoView({ block: "start" });
+}
+
 function Diagram({ items }: { items: string[] }) {
   return <ol className="cf-flow">{items.map((step, index) => (
     <li key={step}><small>{String(index + 1).padStart(2, "0")}</small><strong>{step}</strong></li>
@@ -48,23 +54,19 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
       : <a href={`/learn/${lessonNumber}/example`} download className="cf-link">Download Python example ↓</a>}
   </div>;
   const slides: Slide[] = [
-    { id: "start", chapter: "Start", title: lesson.title, body: <div className="cf-pair">
-      <div>
-        <p className="cf-lead">{lesson.summary}</p><h3>{lesson.opening}</h3>
-      </div>
-      {unitOne ? <figure className="cf-course-image">
-        <Image src={`/course/unit-one/${lessonNumber}.webp`} width={1080} height={650} alt={unitOne.illustration}
-          sizes="(max-width: 48rem) 92vw, 48vw" priority />
-      </figure> : courseVisual ?? (lesson.topics[0].picture
+    { id: "start", chapter: "Start", title: lesson.title, body: unitOne ? null : <div className="cf-pair">
+      <div><p className="cf-lead">{lesson.summary}</p><h3>{lesson.opening}</h3></div>
+      {courseVisual ?? (lesson.topics[0].picture
         ? <Photo name={lesson.topics[0].picture} label={lesson.title} priority />
         : <Diagram items={lesson.topics[0].diagram ?? []} />)}
     </div> },
-    ...lesson.topics.map((topic, i) => ({ id: `learn-${i + 1}`, chapter: "Explain", title: topic.title, body: <div className="cf-pair">
+    ...(unitOne ? [{ id: "agenda", chapter: "Plan", title: "What we’ll learn", body: null }] : []),
+    ...lesson.topics.map((topic, i) => ({ id: `learn-${i + 1}`, chapter: "Explain", title: topic.title, body: <div className={unitOne ? "cf-pair cf-story-topic" : "cf-pair"}>
       <div><p className="cf-lead">{topic.slide}</p><p className="cf-example">{topic.example}</p></div>
       {topic.picture ? <Photo name={topic.picture} label={topic.title} /> : <Diagram items={topic.diagram ?? []} />}
     </div> })),
     ...(support ? [
-      { id: "teach-example", chapter: "Explain", title: support.example.title, body: <div className="cf-pair">
+      { id: "teach-example", chapter: "Explain", title: support.example.title, body: unitOne ? null : <div className="cf-pair">
         <p className="cf-lead">{support.example.explanation}</p>
         <ol className="cf-tasklist">{support.example.trace.map(step => <li key={step}>{step}</li>)}</ol>
       </div> },
@@ -166,7 +168,7 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
       setIndex(value);
       window.history.replaceState(window.history.state, "", "#" + ids[value]);
       rememberSlide(lessonNumber, ids[value]);
-      requestAnimationFrame(() => { heading.current?.focus({ preventScroll: true }); player.current?.scrollIntoView({ block: "start" }); });
+      requestAnimationFrame(() => focusSlide(heading.current, player.current));
     };
     window.addEventListener("keydown", change);
     return () => window.removeEventListener("keydown", change);
@@ -182,7 +184,7 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
     setIndex(value);
     window.history.replaceState(window.history.state, "", "#" + slides[value].id);
     rememberSlide(lessonNumber, slides[value].id);
-    requestAnimationFrame(() => { heading.current?.focus({ preventScroll: true }); player.current?.scrollIntoView({ block: "start" }); });
+    requestAnimationFrame(() => focusSlide(heading.current, player.current));
   }
 
   function openSlide(id: string) {
@@ -198,13 +200,17 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
       }}>{chapter}</button>
   ));
 
+  const showIntro = Boolean(unitOne && current.id === "start");
+
   return (
     <LessonState.Provider value={lesson.slug}>
-      <div className="cf-player" ref={player}>
+      <div className="cf-player" data-chapter={current.chapter} ref={player}>
         <header className="cf-player-bar">
           <div className="cf-player-top">
             <a href={`/curriculum#unit-${unitNumber}`} className="cf-link">← Unit {unitNumber}</a>
-            <span>Lesson {String(lessonNumber).padStart(2, "0")} / {lessonCount}</span>
+            {unitOne
+              ? <span className="cf-stage-name">{lesson.title}</span>
+              : <span>Lesson {String(lessonNumber).padStart(2, "0")} / {lessonCount}</span>}
             <span aria-live="polite">Slide {index + 1} / {slides.length}</span>
           </div>
           <progress value={index + 1} max={slides.length} aria-label="Slide progress" />
@@ -215,8 +221,67 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
           </details>
         </header>
         <section className="cf-slide" data-slide={current.id}>
-          <h1 ref={heading} tabIndex={-1}>{current.title}</h1>
+          {showIntro && unitOne
+            ? <div className="cf-wide-intro">
+              <div className="cf-wide-intro-copy">
+                <p className="cf-kicker">Lesson {String(lessonNumber).padStart(2, "0")} · 60 minutes</p>
+                <h1 ref={heading} tabIndex={-1}>{current.title}</h1>
+                <p className="cf-opening-question">{lesson.opening}</p>
+                <p className="cf-lead">{lesson.summary}</p>
+                <div className="cf-actions">
+                  <button type="button" className="cf-primary" onClick={() => openSlide("agenda")}>Start lesson →</button>
+                  <button type="button" onClick={() => openSlide("activity")}>Try the interactive lab →</button>
+                </div>
+              </div>
+              <figure className="cf-course-image cf-wide-illustration">
+                <Image src={`/course/unit-one/${lessonNumber}.webp`} width={1080} height={650} alt={unitOne.illustration}
+                  sizes="(max-width: 56rem) 94vw, 56vw" priority />
+              </figure>
+            </div>
+            : <header className={unitOne ? "cf-scene-heading" : undefined}>
+              {unitOne && <p className="cf-kicker">{current.id === "teach-example" ? "Live demonstration" : current.chapter}</p>}
+              <h1 ref={heading} tabIndex={-1}>{current.title}</h1>
+            </header>}
           {current.body}
+          {unitOne && current.id === "agenda" && <div className="cf-wide-agenda">
+            <p className="cf-lead">{support?.goal ?? lesson.summary}</p>
+            <div className="cf-agenda-grid">
+              <div className="cf-agenda-theory">
+                <h2>Explore the ideas</h2>
+                <ol aria-label="Theory slides">
+                  {lesson.topics.map((topic, i) => <li key={topic.title}>
+                    <button type="button" onClick={() => openSlide(`learn-${i + 1}`)}>
+                      <span>{String(i + 1).padStart(2, "0")}</span>{topic.title}<span aria-hidden="true">→</span>
+                    </button>
+                  </li>)}
+                </ol>
+              </div>
+              <div className="cf-agenda-shortcuts">
+                <button type="button" data-route="demo" onClick={() => openSlide("teach-example")}>
+                  <strong>See it in action</strong><span>{support?.example.title}</span>
+                </button>
+                <button type="button" data-route="watch" onClick={() => openSlide("watch")}>
+                  <strong>{video ? "Watch and discuss" : "Class demonstration"}</strong><span>{video?.title ?? lesson.watch.title}</span>
+                </button>
+                <button type="button" data-route="lab" onClick={() => openSlide("activity")}>
+                  <strong>Try the lab</strong><span>{lesson.practice[0]}</span>
+                </button>
+                <button type="button" data-route="quiz" onClick={() => openSlide("quiz-1")}>
+                  <strong>Take the quiz</strong><span>Check your understanding with a score out of 10.</span>
+                </button>
+              </div>
+            </div>
+          </div>}
+          {unitOne && support && current.id === "teach-example" && <div className="cf-wide-demonstration">
+            <div className="cf-demo-explanation">
+              <p className="cf-lead">{support.example.explanation}</p>
+              <ol className="cf-tasklist">{support.example.trace.map(step => <li key={step}>{step}</li>)}</ol>
+              <button type="button" className="cf-demo-next" onClick={() => openSlide("teach-check")}>Predict a new result →</button>
+            </div>
+            <div data-lab><FoundationsLab lab={lesson.lab} demonstration />
+              <button type="button" className="cf-reset-lab" onClick={() => resetLab(lesson.slug)}>Reset activity</button>
+            </div>
+          </div>}
           {current.questionIndex !== undefined && <LessonQuiz
             question={lesson.quiz[current.questionIndex]} index={current.questionIndex} total={lesson.quiz.length}
             quiz={quiz} onReview={() => openSlide("quiz-results")} />}
@@ -224,8 +289,6 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
             goToQuestion={question => openSlide(`quiz-${question + 1}`)} />}
           {current.id === "exit" && <button type="button" className="cf-try-lab" onClick={() => openSlide("quiz-results")}>See quiz results</button>}
           {current.id === "study" && <button type="button" className="cf-try-lab" onClick={() => openSlide("quiz-1")}>Take the lesson quiz</button>}
-          {unitOne && current.id === "start" &&
-            <button type="button" className="cf-try-lab" onClick={() => openSlide("activity")}>Try the interactive lab →</button>}
           {current.id === "activity" && <div data-lab>
             {course ? <CourseLab course={course} lessonNumber={lessonNumber} /> : <FoundationsLab lab={lesson.lab} />}
             <button type="button" className="cf-reset-lab" onClick={() => resetLab(lesson.slug)}>Reset activity</button>

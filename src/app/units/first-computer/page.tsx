@@ -6,7 +6,7 @@ export const metadata = { title: foundationsTitle };
 
 export default function FirstComputerUnit() {
   return (
-    <main className="cf-wrap cf-overview">
+    <main className="cf-wrap cf-overview cf-wide-overview">
       <section className="cf-overview-hero">
         <div>
           <p className="cf-kicker">Unit 1 · {foundationLessons.length} one-hour lessons</p>

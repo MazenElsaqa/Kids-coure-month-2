@@ -72,7 +72,7 @@ const studio = [
   { item: "Windows", category: "Operating system", clue: "Which software helps all the apps reach the device?", reason: "The operating system helps the app reach the microphone, screen and files." },
 ] as const;
 
-export function SoftwareLab() {
+export function SoftwareLab({ demonstration = false }: { demonstration?: boolean }) {
   const [labels, setLabels] = useLabState<Record<string, string>>("recording-system-labels", {});
   const [checked, setChecked] = useLabState("recording-system-checked", false);
   const correct = studio.filter(item => labels[item.item] === item.category).length;
@@ -84,29 +84,31 @@ export function SoftwareLab() {
     "The app writes Story.wav, a file you can open later.",
   ];
   return <div className="cf-lab cf-unit-lab">
-    <h3>Label the recording booth</h3>
-    <p>Assign one role to each item. Think about the difference between the recording tool and what it saves.</p>
-    <div className="cf-unit-list">
-      {studio.map((row, index) => <div key={row.item}>
-        <div className="cf-field">
-          <label htmlFor={`studio-role-${index}`}>{row.item}</label>
-          <select id={`studio-role-${index}`} value={labels[row.item] ?? ""} onChange={event => {
-            const choice = event.target.value;
-            setLabels(previous => ({ ...previous, [row.item]: choice }));
-            setChecked(false);
-            setRecording(-1);
-          }}>
-            <option value="">Choose a role</option>
-            {categories.map(category => <option key={category}>{category}</option>)}
-          </select>
-        </div>
-        {checked && <p>{labels[row.item] === row.category ? `Correct. ${row.reason}` : row.clue}</p>}
-      </div>)}
-    </div>
-    <button type="button" onClick={() => setChecked(true)} disabled={studio.some(row => !labels[row.item])}>Check the labels</button>
-    {checked && <p role="status" className="cf-result">{correct} of {studio.length} roles correct.</p>}
-    {checked && correct === studio.length && <div className="cf-studio-demo">
-      <h4>Follow a recording</h4>
+    <h3>{demonstration ? "Follow the recording" : "Label the recording booth"}</h3>
+    {!demonstration && <>
+      <p>Assign one role to each item. Think about the difference between the recording tool and what it saves.</p>
+      <div className="cf-unit-list">
+        {studio.map((row, index) => <div key={row.item}>
+          <div className="cf-field">
+            <label htmlFor={`studio-role-${index}`}>{row.item}</label>
+            <select id={`studio-role-${index}`} value={labels[row.item] ?? ""} onChange={event => {
+              const choice = event.target.value;
+              setLabels(previous => ({ ...previous, [row.item]: choice }));
+              setChecked(false);
+              setRecording(-1);
+            }}>
+              <option value="">Choose a role</option>
+              {categories.map(category => <option key={category}>{category}</option>)}
+            </select>
+          </div>
+          {checked && <p>{labels[row.item] === row.category ? `Correct. ${row.reason}` : row.clue}</p>}
+        </div>)}
+      </div>
+      <button type="button" onClick={() => setChecked(true)} disabled={studio.some(row => !labels[row.item])}>Check the labels</button>
+      {checked && <p role="status" className="cf-result">{correct} of {studio.length} roles correct.</p>}
+    </>}
+    {(demonstration || (checked && correct === studio.length)) && <div className="cf-studio-demo">
+      {!demonstration && <h4>Follow a recording</h4>}
       <LearningTrack stages={["Microphone", "Operating system", "Editor", "Story.wav"]} active={recording} token="Audio" />
       <p className="cf-result" role="status">{messages[recording] ?? "Start with the sound you want to record."}</p>
       <button type="button" onClick={() => setRecording(recording >= 3 ? 0 : recording + 1)}>

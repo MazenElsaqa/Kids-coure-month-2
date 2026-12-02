@@ -30,7 +30,7 @@ export default async function ComputerFoundationLesson({ params }: { params: Pro
   };
 
   return (
-    <main className="cf-wrap cf-lesson">
+    <main className="cf-wrap cf-lesson cf-wide-lesson">
       <SlidePlayer key={lesson.slug} lesson={lesson} lessonNumber={lessonNumber} lessonCount={70} unitOne={unitOne}
         nextHref={courseHref(index + 2)} previousHref={index > 0 ? courseHref(index) : undefined} />
       <TeacherGuide lessonNumber={lessonNumber} lesson={lesson} />

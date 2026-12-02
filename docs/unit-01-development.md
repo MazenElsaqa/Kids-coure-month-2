@@ -22,3 +22,7 @@ Keep the current lesson URLs. Use different photographs and diagrams for each le
 The unit now puts a direct lab link on each opening slide. The diagrams respond to the student's actions. The workstation lights up after its parts are connected and checked. The input signal travels between hardware, application and screen. A file can be dragged to the project folder with an explicit Copy or Move choice. A memory operation shows what reaches RAM or storage. The corresponding click and keyboard controls supply the same result.
 
 The timed lesson structure continues to use a 25-minute theory block. A submitted quiz marks each response and reports the score out of 10. Learners can review corrections or start a fresh attempt.
+
+## Wide presentation and teaching flow
+
+The Unit 1 slide player fills the browser width. A large opening visual poses the lesson's question and links to a lesson map. The map lists the theory topics and gives direct access to the live demonstration, optional video, lab and quiz. Worked examples pair the explanation and prediction with the real interactive demonstration. The exam, practice state and existing direct slide links remain integrated in the same player.

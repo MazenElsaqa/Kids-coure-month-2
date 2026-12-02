@@ -269,12 +269,12 @@ function BrowserLab() {
   );
 }
 
-export function FoundationsLab({ lab }: { lab: FoundationLesson["lab"] }) {
+export function FoundationsLab({ lab, demonstration = false }: { lab: FoundationLesson["lab"]; demonstration?: boolean }) {
   switch (lab) {
     case "hardware": return <HardwareStation />;
-    case "io": return <><DeviceExplorer mode="practice" /><InputJourney /></>;
+    case "io": return demonstration ? <InputJourney /> : <><DeviceExplorer mode="practice" /><InputJourney /></>;
     case "controls": return <ControlsLab />;
-    case "software": return <SoftwareLab />;
+    case "software": return <SoftwareLab demonstration={demonstration} />;
     case "desktop": return <DesktopLab />;
     case "save": return <FilePathsLab />;
     case "manage": return <FileLab />;

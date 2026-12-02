@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LearningTrack } from "./LearningTrack";
 import { useLabState } from "./learningState";
 import type { FoundationLesson } from "@/data/foundations";
@@ -60,6 +60,16 @@ export function DeviceExplorer({ mode }: { mode: "guide" | "practice" }) {
 function InputJourney() {
   const [app, setApp] = useLabState<"Writer" | "Calculator">("input-app", "Writer");
   const [step, setStep] = useLabState("input-step", -1);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    if (!playing || step >= 2) return;
+    const timer = window.setTimeout(() => {
+      setStep(step + 1);
+      if (step === 1) setPlaying(false);
+    }, 650);
+    return () => window.clearTimeout(timer);
+  }, [playing, step, setStep]);
   const lines = app === "Writer"
     ? ["The keyboard sends Enter.", "The app follows its newline instruction.", "The cursor moves to a new line."]
     : ["The keyboard sends Enter.", "The app calculates 7 + 3.", "The screen shows 10."];
@@ -69,7 +79,7 @@ function InputJourney() {
       <p>Choose an app and send the Enter key through the computer. Follow the signal to see what appears on the screen.</p>
       <div className="cf-actions">
         {(["Writer", "Calculator"] as const).map(name => (
-          <button key={name} type="button" aria-pressed={name === app} onClick={() => { setApp(name); setStep(-1); }}>{name}</button>
+          <button key={name} type="button" aria-pressed={name === app} onClick={() => { setPlaying(false); setApp(name); setStep(-1); }}>{name}</button>
         ))}
       </div>
       <LearningTrack stages={["Keyboard", "Active app", "Screen"]} active={step} token="Signal" />
@@ -85,8 +95,11 @@ function InputJourney() {
         </li>)}
       </ol>
       <div className="cf-actions">
-        <button type="button" disabled={step === 2} onClick={() => setStep(step + 1)}>{step < 0 ? "Press Enter" : "Next step"}</button>
-        <button type="button" disabled={step < 0} onClick={() => setStep(-1)}>Try again</button>
+        <button type="button" disabled={playing || step === 2} onClick={() => setStep(step + 1)}>{step < 0 ? "Press Enter" : "Next step"}</button>
+        <button type="button" className="cf-play-action" disabled={playing} onClick={() => { setStep(0); setPlaying(true); }}>
+          {playing ? "Signal travelling…" : "Play the whole signal"}
+        </button>
+        <button type="button" disabled={step < 0} onClick={() => { setPlaying(false); setStep(-1); }}>Try again</button>
       </div>
       <p className="cf-result" role="status">{step < 0 ? "Predict the output before pressing Enter." : lines[step]}</p>
     </div>
@@ -201,13 +214,13 @@ function FileLab() {
           aria-pressed={dropAction === action} onClick={() => setDropAction(action)}>{action}</button>)}
       </div>
       <div className="cf-folders cf-file-zones">
-        <div><h4>Downloads</h4>{source ? <div className="cf-token cf-folder-token" draggable={canTransfer}
+        <div data-zone="source"><h4>Downloads</h4>{source ? <div className="cf-token cf-folder-token" draggable={canTransfer}
           onDragStart={event => {
             event.dataTransfer.setData("text/plain", "Guide.txt");
             event.dataTransfer.effectAllowed = dropAction === "Copy" ? "copy" : "move";
             setDragging(true);
           }} onDragEnd={() => setDragging(false)}>Guide.txt</div> : <p>Empty</p>}</div>
-        <div aria-label="My Projects drop zone" data-drop-open={dragging}
+        <div data-zone="destination" aria-label="My Projects drop zone" data-drop-open={dragging}
           onDragOver={event => { if (!dragging) return; event.preventDefault(); event.dataTransfer.dropEffect = dropAction === "Copy" ? "copy" : "move"; }}
           onDrop={event => {
             if (!dragging) return;
@@ -216,7 +229,7 @@ function FileLab() {
             setDragging(false);
           }}><h4>My Projects</h4>{project ? <span className="cf-folder-token" key={project}>{project}</span>
             : <p>{dragging ? "Drop Guide.txt here" : "Empty"}</p>}</div>
-        <div><h4>Trash</h4>{trash ? <span className="cf-folder-token">{trash}</span> : <p>Empty</p>}</div>
+        <div data-zone="trash"><h4>Trash</h4>{trash ? <span className="cf-folder-token">{trash}</span> : <p>Empty</p>}</div>
       </div>
       <div className="cf-actions">
         <button type="button" disabled={!canTransfer} onClick={() => perform("Copy")}>Copy to My Projects</button>

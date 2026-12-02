@@ -2,7 +2,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { courseHref } from "@/data/course";
 import { TeacherGuide } from "@/components/foundations/TeacherGuide";
 import { SlidePlayer } from "@/components/foundations/SlidePlayer";
-import { unitOneApplicationQuestions, unitOneIllustrations, unitOneTeaching, unitOneVideos } from "@/data/unitOne";
+import { unitOneApplicationQuestions, unitOneIllustrations, unitOneRealWorld, unitOneTeaching, unitOneVideos } from "@/data/unitOne";
 import { foundationLessons, foundationsPath, previousFoundationSlugs } from "@/data/foundations";
 
 export function generateStaticParams() {
@@ -25,6 +25,7 @@ export default async function ComputerFoundationLesson({ params }: { params: Pro
   const lesson = { ...foundation, quiz: [...foundation.quiz, unitOneApplicationQuestions[lessonNumber]] };
   const unitOne = {
     illustration: unitOneIllustrations[lessonNumber],
+    realWorld: unitOneRealWorld[lessonNumber],
     support: unitOneTeaching[lessonNumber],
     video: unitOneVideos[lessonNumber],
   };

@@ -26,3 +26,9 @@ The timed lesson structure continues to use a 25-minute theory block. A submitte
 ## Wide presentation and teaching flow
 
 The Unit 1 slide player fills the browser width. A large opening visual poses the lesson's question and links to a lesson map. The map lists the theory topics and gives direct access to the live demonstration, optional video, lab and quiz. Worked examples pair the explanation and prediction with the real interactive demonstration. The exam, practice state and existing direct slide links remain integrated in the same player.
+
+## Real-world photos and instant quiz feedback
+
+Each lesson has a Photos slide with a different sourced photo or genuine software screenshot, a question to discuss, a reveal control, and a link to the larger image. The examples connect a classroom computer, keyboard, sound editor, library checkout, desktop, file manager, USB drive, open laptop, browser, and museum label to the concepts being taught. Image credits and license links are recorded with the assets.
+
+Activity colours identify states and targets. The hardware workbench shows each part as it connects, the input/output lab can animate the entire signal or step through it, and the file lab distinguishes its source, destination and Trash. The shared quiz now marks each answer on selection, explains it and updates the live score out of ten. Each choice counts once per attempt, and the full results appear when the last question is answered.

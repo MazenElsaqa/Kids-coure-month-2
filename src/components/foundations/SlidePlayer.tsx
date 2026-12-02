@@ -8,7 +8,7 @@ import { DeviceExplorer, FoundationsLab } from "./Labs";
 import { Photo } from "./Photo";
 import { CourseLab } from "./CourseLab";
 import { teachingSupport, type TeachingSupport } from "@/data/course/teaching";
-import type { UnitVideo } from "@/data/unitOne";
+import type { RealWorldScene, UnitVideo } from "@/data/unitOne";
 import { LessonVideo } from "./LessonVideo";
 import { LessonQuiz, QuizReview, useQuiz } from "./LessonQuiz";
 import { LessonState, rememberSlide, resetLab } from "./learningState";
@@ -29,7 +29,7 @@ function Diagram({ items }: { items: string[] }) {
 
 export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previousHref, unitNumber = 1, unitOne }: {
   lesson: FoundationLesson; lessonNumber: number; lessonCount: number; nextHref?: string; previousHref?: string; unitNumber?: number;
-  unitOne?: { illustration: string; support?: TeachingSupport; video?: UnitVideo };
+  unitOne?: { illustration: string; realWorld: RealWorldScene; support?: TeachingSupport; video?: UnitVideo };
 }) {
   const [index, setIndex] = useState(0);
   const quiz = useQuiz(lesson.slug, lesson.quiz);
@@ -61,6 +61,7 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
         : <Diagram items={lesson.topics[0].diagram ?? []} />)}
     </div> },
     ...(unitOne ? [{ id: "agenda", chapter: "Plan", title: "What we’ll learn", body: null }] : []),
+    ...(unitOne ? [{ id: "real-world", chapter: "Photos", title: unitOne.realWorld.title, body: null }] : []),
     ...lesson.topics.map((topic, i) => ({ id: `learn-${i + 1}`, chapter: "Explain", title: topic.title, body: <div className={unitOne ? "cf-pair cf-story-topic" : "cf-pair"}>
       <div><p className="cf-lead">{topic.slide}</p><p className="cf-example">{topic.example}</p></div>
       {topic.picture ? <Photo name={topic.picture} label={topic.title} /> : <Diagram items={topic.diagram ?? []} />}
@@ -257,6 +258,9 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
                 </ol>
               </div>
               <div className="cf-agenda-shortcuts">
+                <button type="button" data-route="photo" onClick={() => openSlide("real-world")}>
+                  <strong>Spot it in a real photo</strong><span>{unitOne.realWorld.title}</span>
+                </button>
                 <button type="button" data-route="demo" onClick={() => openSlide("teach-example")}>
                   <strong>See it in action</strong><span>{support?.example.title}</span>
                 </button>
@@ -272,13 +276,24 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
               </div>
             </div>
           </div>}
+          {unitOne && current.id === "real-world" && <div className="cf-real-world">
+            <Photo name={unitOne.realWorld.image} label={unitOne.realWorld.alt} expandable />
+            <div className="cf-photo-challenge">
+              <h2>Look closely</h2>
+              <p>{unitOne.realWorld.prompt}</p>
+              <details>
+                <summary>Reveal the explanation</summary>
+                <p>{unitOne.realWorld.answer}</p>
+              </details>
+            </div>
+          </div>}
           {unitOne && support && current.id === "teach-example" && <div className="cf-wide-demonstration">
             <div className="cf-demo-explanation">
               <p className="cf-lead">{support.example.explanation}</p>
               <ol className="cf-tasklist">{support.example.trace.map(step => <li key={step}>{step}</li>)}</ol>
               <button type="button" className="cf-demo-next" onClick={() => openSlide("teach-check")}>Predict a new result →</button>
             </div>
-            <div data-lab><FoundationsLab lab={lesson.lab} demonstration />
+            <div data-lab={lesson.lab}><FoundationsLab lab={lesson.lab} demonstration />
               <button type="button" className="cf-reset-lab" onClick={() => resetLab(lesson.slug)}>Reset activity</button>
             </div>
           </div>}
@@ -289,7 +304,7 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
             goToQuestion={question => openSlide(`quiz-${question + 1}`)} />}
           {current.id === "exit" && <button type="button" className="cf-try-lab" onClick={() => openSlide("quiz-results")}>See quiz results</button>}
           {current.id === "study" && <button type="button" className="cf-try-lab" onClick={() => openSlide("quiz-1")}>Take the lesson quiz</button>}
-          {current.id === "activity" && <div data-lab>
+          {current.id === "activity" && <div data-lab={lesson.lab}>
             {course ? <CourseLab course={course} lessonNumber={lessonNumber} /> : <FoundationsLab lab={lesson.lab} />}
             <button type="button" className="cf-reset-lab" onClick={() => resetLab(lesson.slug)}>Reset activity</button>
           </div>}

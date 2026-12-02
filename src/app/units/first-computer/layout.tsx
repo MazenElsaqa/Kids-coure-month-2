@@ -2,6 +2,7 @@ import Link from "next/link";
 import "./foundations.css";
 import "./wide-stage.css";
 import "./museum.css";
+import "./online-stage.css";
 
 export default function FirstUnitLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -10,10 +10,12 @@ import { CourseLab } from "./CourseLab";
 import { teachingSupport, type TeachingSupport } from "@/data/course/teaching";
 import type { RealWorldScene, UnitVideo } from "@/data/unitOne";
 import type { Observation } from "@/data/unitOneInvestigations";
+import type { OnlineLesson } from "@/data/unitOneOnline";
 import { ExhibitExplorer } from "./ExhibitExplorer";
 import { LessonVideo } from "./LessonVideo";
 import { LessonQuiz, QuizReview, useQuiz } from "./LessonQuiz";
 import { LessonState, rememberSlide, resetLab } from "./learningState";
+import { HomeworkSlide, OnlineTheory } from "./OnlineLessonSlides";
 
 type Slide = { id: string; chapter: string; title: string; body: ReactNode; questionIndex?: number };
 
@@ -31,7 +33,7 @@ function Diagram({ items }: { items: string[] }) {
 
 export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previousHref, unitNumber = 1, unitOne }: {
   lesson: FoundationLesson; lessonNumber: number; lessonCount: number; nextHref?: string; previousHref?: string; unitNumber?: number;
-  unitOne?: { illustration: string; realWorld: RealWorldScene; observations: Observation[]; support?: TeachingSupport; video?: UnitVideo };
+  unitOne?: { illustration: string; realWorld: RealWorldScene; observations: Observation[]; support?: TeachingSupport; video?: UnitVideo; online: OnlineLesson };
 }) {
   const [index, setIndex] = useState(0);
   const quiz = useQuiz(lesson.slug, lesson.quiz);
@@ -41,6 +43,13 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
   const course = lesson.course;
   const support = unitOne?.support ?? teachingSupport[lessonNumber];
   const video = unitOne?.video;
+  const homework = unitOne?.online.homework;
+  const exampleSlide: Slide[] = support ? [{
+    id: "teach-example", chapter: "Explain", title: support.example.title, body: unitOne ? null : <div className="cf-pair">
+      <p className="cf-lead">{support.example.explanation}</p>
+      <ol className="cf-tasklist">{support.example.trace.map(step => <li key={step}>{step}</li>)}</ol>
+    </div>,
+  }] : [];
   const courseVisual = course && (
     <figure className="cf-course-image">
       <Image src={course.diagram} width={1200} height={720} sizes="(max-width: 48rem) 90vw, 48vw"
@@ -64,15 +73,16 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
     </div> },
     ...(unitOne ? [{ id: "agenda", chapter: "Plan", title: "What we’ll learn", body: null }] : []),
     ...(unitOne ? [{ id: "real-world", chapter: "Photos", title: unitOne.realWorld.title, body: null }] : []),
-    ...lesson.topics.map((topic, i) => ({ id: `learn-${i + 1}`, chapter: "Explain", title: topic.title, body: <div className={unitOne ? "cf-pair cf-story-topic" : "cf-pair"}>
+    ...(unitOne ? exampleSlide : []),
+    ...lesson.topics.map((topic, i) => ({ id: `learn-${i + 1}`, chapter: "Explain", title: topic.title, body: unitOne
+      ? <OnlineTheory key={topic.title} title={topic.title} idea={topic.slide} example={topic.example} picture={topic.picture}
+          steps={topic.diagram} showDemo={() => openSlide("teach-example")} />
+      : <div className="cf-pair">
       <div><p className="cf-lead">{topic.slide}</p><p className="cf-example">{topic.example}</p></div>
       {topic.picture ? <Photo name={topic.picture} label={topic.title} /> : <Diagram items={topic.diagram ?? []} />}
     </div> })),
+    ...(unitOne ? [] : exampleSlide),
     ...(support ? [
-      { id: "teach-example", chapter: "Explain", title: support.example.title, body: unitOne ? null : <div className="cf-pair">
-        <p className="cf-lead">{support.example.explanation}</p>
-        <ol className="cf-tasklist">{support.example.trace.map(step => <li key={step}>{step}</li>)}</ol>
-      </div> },
       { id: "teach-check", chapter: "Explain", title: "Predict and explain", body: <div className="cf-study">
         <p>{support.selfCheck.question}</p>
         <details><summary>Check your reasoning</summary><p>{support.selfCheck.answer}</p></details>
@@ -96,7 +106,7 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
       {video ? <LessonVideo video={video} /> : <div className="cf-video" role="img" aria-label="Empty video placeholder"><span>Video placeholder</span></div>}
       <dl className="cf-watch"><dt>Before watching</dt><dd>{lesson.watch.before}</dd>{video && <><dt>Watch for</dt><dd>{video.focus}</dd></>}<dt>After watching</dt><dd>{lesson.watch.after}</dd><dt>Without a video</dt><dd>{lesson.watch.alternative}</dd></dl>
     </div> },
-    { id: "activity", chapter: "Activity", title: "Try it in the lab", body: null },
+    { id: "activity", chapter: "Activity", title: unitOne ? "Try it in your browser" : "Try it in the lab", body: null },
     { id: "practice", chapter: "Activity", title: "Practise and check your work", body: <div>{toolLinks}<ol className="cf-tasklist">
       {lesson.practice.map(step => <li key={step}>{step}</li>)}
     </ol></div> },
@@ -105,7 +115,9 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
       questionIndex: i, body: null,
     })),
     { id: "quiz-results", chapter: "Quiz", title: "Quiz results", body: null },
-    { id: "exit", chapter: "Review", title: "Show what you learned", body: <div className="cf-quiz">
+    homework ? { id: "homework", chapter: "HW", title: homework.title, body:
+      <HomeworkSlide homework={homework} previousHref={previousHref} nextHref={nextHref} openActivity={() => openSlide("activity")} />,
+    } : { id: "exit", chapter: "Review", title: "Show what you learned", body: <div className="cf-quiz">
       <p className="cf-lead">{lesson.exit}</p>
       <nav className="cf-actions" aria-label="Course lessons">
         {previousHref && <Link className="cf-link" href={previousHref}>← Previous lesson</Link>}
@@ -152,7 +164,8 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
   useEffect(() => {
     const ids = key.split("|");
     const sync = () => {
-      const found = ids.indexOf(window.location.hash.slice(1));
+      const hash = window.location.hash.slice(1);
+      const found = ids.indexOf(hash === "exit" && ids.includes("homework") ? "homework" : hash);
       const next = found < 0 ? 0 : found;
       setIndex(next);
       rememberSlide(lessonNumber, ids[next]);
@@ -238,7 +251,7 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
                 <p className="cf-lead">{lesson.summary}</p>
                 <div className="cf-actions">
                   <button type="button" className="cf-primary" onClick={() => openSlide("agenda")}>Start lesson</button>
-                  <button type="button" onClick={() => openSlide("activity")}>Try the lab</button>
+                  <button type="button" onClick={() => openSlide("activity")}>Try the activity</button>
                 </div>
               </div>
               <figure className="cf-course-image cf-wide-illustration">
@@ -275,10 +288,13 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
                   <strong>{video ? "Watch and discuss" : "Class demonstration"}</strong><span>{video?.title ?? lesson.watch.title}</span>
                 </button>
                 <button type="button" data-route="lab" onClick={() => openSlide("activity")}>
-                  <strong>Try the lab</strong><span>{lesson.practice[0]}</span>
+                  <strong>Try it in your browser</strong><span>{unitOne.online.cue}</span>
                 </button>
                 <button type="button" data-route="quiz" onClick={() => openSlide("quiz-1")}>
                   <strong>Take the quiz</strong><span>Check your understanding with a score out of 10.</span>
+                </button>
+                <button type="button" onClick={() => openSlide("homework")}>
+                  <strong>See the homework</strong><span>{unitOne.online.homework.title}</span>
                 </button>
               </div>
             </div>
@@ -287,15 +303,16 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
             <ExhibitExplorer key={lesson.slug} exhibit={unitOne.realWorld} observations={unitOne.observations} />}
           {unitOne && current.id === "watch" &&
             <button type="button" className="cf-try-lab" onClick={() => openSlide("teach-example")}>Try the demonstration</button>}
-          {unitOne && support && current.id === "teach-example" && <div className="cf-wide-demonstration">
-            <div className="cf-demo-explanation">
-              <p className="cf-lead">{support.example.explanation}</p>
-              <ol className="cf-tasklist">{support.example.trace.map(step => <li key={step}>{step}</li>)}</ol>
-              <button type="button" className="cf-demo-next" onClick={() => openSlide("teach-check")}>Predict a new result →</button>
-            </div>
+          {unitOne && support && current.id === "teach-example" && <div className="cf-online-demonstration">
+            <p className="cf-online-idea">{unitOne.online.cue}</p>
             <div data-lab={lesson.lab}><FoundationsLab lab={lesson.lab} demonstration />
               <button type="button" className="cf-reset-lab" onClick={() => resetLab(lesson.slug)}>Reset activity</button>
             </div>
+            <details className="cf-demo-steps">
+              <summary>Explain what happened</summary>
+              <p>{support.example.explanation}</p>
+              <ol>{support.example.trace.map(step => <li key={step}>{step}</li>)}</ol>
+            </details>
           </div>}
           {current.questionIndex !== undefined && <LessonQuiz
             question={lesson.quiz[current.questionIndex]} index={current.questionIndex} total={lesson.quiz.length}

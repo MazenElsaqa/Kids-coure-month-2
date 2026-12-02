@@ -320,5 +320,40 @@
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Museum_exhibits.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "online-typing": {
+    "title": "Hands are seen typing on a laptop keyboard.jpg",
+    "artist": "Shixart1985",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hands_are_seen_typing_on_a_laptop_keyboard.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "online-taskbar": {
+    "title": "Fedora 33 Xfce Desktop en.png",
+    "artist": "Fedora Project",
+    "license": "GPL",
+    "source": "https://commons.wikimedia.org/wiki/File:Fedora_33_Xfce_Desktop_en.png",
+    "licenseUrl": "http://www.gnu.org/licenses/gpl.html"
+  },
+  "online-file-manager": {
+    "title": "Debian 13.0.0 Xfce Thunar 4.20.2 Adwaita - English.png",
+    "artist": "The Debian Project",
+    "license": "GPL",
+    "source": "https://commons.wikimedia.org/wiki/File:Debian_13.0.0_Xfce_Thunar_4.20.2_Adwaita_-_English.png",
+    "licenseUrl": "http://www.gnu.org/licenses/gpl.html"
+  },
+  "online-usb": {
+    "title": "Plug-usb-into-laptop.jpg",
+    "artist": "Casey McLaughlin",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Plug-usb-into-laptop.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "online-audio": {
+    "title": "Shure SM58.jpg",
+    "artist": "SM58&Beta58a.jpg: Iain Fergusson - Iainf 06:42, 24 June 2006 (UTC) derivative work: Binksternet (talk)",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Shure_SM58.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
   }
 }

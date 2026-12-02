@@ -215,5 +215,75 @@
     "license": "CC0",
     "source": "https://commons.wikimedia.org/wiki/File:Porta_Pro_Koss_Headphones.jpg",
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "real1-lab": {
+    "title": "Computer lab showing desktop PCs warwick.jpg",
+    "artist": "User Mike1024 on en.wikipedia",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Computer_lab_showing_desktop_PCs_warwick.jpg",
+    "licenseUrl": ""
+  },
+  "real2-editing": {
+    "title": "Hand on computer keyboard.jpg",
+    "artist": "Soumil Kumar",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hand_on_computer_keyboard.jpg",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "real3-editor": {
+    "title": "Audacity 3.6 Screenshot.png",
+    "artist": "Audacity",
+    "license": "GPL",
+    "source": "https://commons.wikimedia.org/wiki/File:Audacity_3.6_Screenshot.png",
+    "licenseUrl": "http://www.gnu.org/licenses/gpl.html"
+  },
+  "real4-checkout": {
+    "title": "LibrarySelfCheckout.jpg",
+    "artist": "The Interior",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:LibrarySelfCheckout.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "real5-desktop": {
+    "title": "Xubuntu-10.10-screenshot.png",
+    "artist": "Canonical Ltd.",
+    "license": "GPL",
+    "source": "https://commons.wikimedia.org/wiki/File:Xubuntu-10.10-screenshot.png",
+    "licenseUrl": "http://www.gnu.org/licenses/gpl.html"
+  },
+  "real6-folders": {
+    "title": "MX 21.2.1 Numix theme with Thunar - English.png",
+    "artist": "MX Linux developer team",
+    "license": "GPL",
+    "source": "https://commons.wikimedia.org/wiki/File:MX_21.2.1_Numix_theme_with_Thunar_-_English.png",
+    "licenseUrl": "http://www.gnu.org/licenses/gpl.html"
+  },
+  "real7-drive": {
+    "title": "Usb flash drive on a laptop closeup.jpg",
+    "artist": "Shixart1985",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Usb_flash_drive_on_a_laptop_closeup.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "real8-inside": {
+    "title": "Laptop open servicing.jpg",
+    "artist": "Solutionservice21",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Laptop_open_servicing.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "real9-browser": {
+    "title": "Firefox 145.0 on Linux screenshot.webp",
+    "artist": "Software: Mozilla Foundation and contributorsWebsite and content: Wikimedia Foundation, Alan Jamieson, Colin / Wikimedia Commons, Japan Meteorological Agency, Martin Kraft, and contributorsScreenshot: VulcanSphere",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Firefox_145.0_on_Linux_screenshot.webp",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "real10-label": {
+    "title": "Museum label in the Louvre (324).jpg",
+    "artist": "Darafsh",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Museum_label_in_the_Louvre_(324).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   }
 }

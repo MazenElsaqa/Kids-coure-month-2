@@ -28,23 +28,40 @@ export function useQuiz(lesson: string, questions: Question[]) {
     setAttempt(previous => previous.seed ? previous : { ...previous, seed: randomSeed() });
   }, [setAttempt]);
   const firstBlank = questions.findIndex((question, index) => !validChoice(attempt.answers[index], question));
+  const correctCount = questions.filter(([, , correct], index) => attempt.answers[index] === correct).length;
+  const score = questions.length ? Math.round(correctCount * 100 / questions.length) / 10 : 0;
   return {
     attempt,
     begin,
     firstBlank,
+    correctCount,
+    score,
     answered: questions.filter((question, index) => validChoice(attempt.answers[index], question)).length,
     retry: () => setAttempt({ seed: randomSeed(), answers: {}, submitted: false }),
     answer: (index: number, choice: number) => setAttempt(previous => {
-      if (previous.submitted) return previous;
+      const question = questions[index];
+      if (!question || previous.submitted || validChoice(previous.answers[index], question) || !validChoice(choice, question)) {
+        return previous;
+      }
       return { ...previous, answers: { ...previous.answers, [index]: choice } };
     }),
-    submit: () => setAttempt(previous => (previous.submitted || !questions.length ||
-      !questions.every((question, index) => validChoice(previous.answers[index], question))
-      ? previous : { ...previous, submitted: true })),
   };
 }
 
 type Quiz = ReturnType<typeof useQuiz>;
+
+function ScoreCard({ quiz, total }: { quiz: Quiz; total: number }) {
+  const finished = quiz.answered === total;
+  return <div className="cf-grade cf-live-grade" aria-live="polite" aria-atomic="true">
+    <strong className="cf-score" aria-label={`Score: ${quiz.score} out of 10`} key={quiz.score}>
+      {quiz.score}<span> / 10</span>
+    </strong>
+    <div>
+      <p>{finished ? "Final score" : "Live score"}</p>
+      <p>{quiz.correctCount} correct · {quiz.answered} of {total} answered</p>
+    </div>
+  </div>;
+}
 
 function shuffled(length: number, seed: number, index: number) {
   const result = Array.from({ length }, (_, position) => position);
@@ -65,12 +82,15 @@ export function LessonQuiz({ question, index, total, quiz, onReview }: {
   const { attempt, begin, answer } = quiz;
   const [, choices, correct, feedback] = question;
   const selected = attempt.answers[index];
+  const answered = validChoice(selected, question);
+  const isCorrect = selected === correct;
 
   useEffect(() => {
     if (!attempt.seed) begin();
   }, [attempt.seed, begin]);
 
   return <div className="cf-quiz cf-exam" data-exam>
+    <ScoreCard quiz={quiz} total={total} />
     <div className="cf-exam-progress">
       <span className="cf-kicker">Question {index + 1} of {total}</span>
       <span>{quiz.answered} / {total} answered</span>
@@ -79,24 +99,24 @@ export function LessonQuiz({ question, index, total, quiz, onReview }: {
     <div className="cf-choices" role="group" aria-label="Answer choices">
       {attempt.seed > 0 && shuffled(choices.length, attempt.seed, index).map((position, i) => {
         const picked = selected === position;
-        const state = attempt.submitted && position === correct ? "correct"
-          : attempt.submitted && picked ? "incorrect" : picked ? "chosen" : undefined;
-        return <button type="button" key={position} aria-pressed={picked} aria-disabled={attempt.submitted}
-          data-answer={state} onClick={() => { if (!attempt.submitted) answer(index, position); }}>
+        const state = answered && position === correct ? "correct"
+          : answered && picked ? "incorrect" : undefined;
+        return <button type="button" key={position} aria-pressed={picked} aria-disabled={answered || attempt.submitted}
+          data-answer={state} onClick={() => answer(index, position)}>
           <span className="cf-answer-letter" aria-hidden="true">{String.fromCharCode(65 + i)}</span>
           <span>{choices[position]}</span>
           {state && <span className="cf-answer-state">{{
             correct: picked ? "✓ Correct · your answer" : "✓ Correct answer",
             incorrect: "✕ Incorrect · your answer",
-            chosen: "Selected",
           }[state]}</span>}
         </button>;
       })}
     </div>
-    <p className="cf-result" role="status">{attempt.submitted
-      ? `${selected === correct ? "Correct." : "Incorrect."} ${feedback}`
-      : selected === undefined ? "Pick one answer. Your quiz is marked out of 10." : "Answer saved. You can change it until you submit."}</p>
-    <button type="button" onClick={onReview}>{attempt.submitted ? "Back to results" : "Review and submit"}</button>
+    <p className="cf-result cf-instant-feedback" data-answer={answered ? isCorrect ? "correct" : "incorrect" : undefined}
+      role="status">{answered
+        ? `${isCorrect ? "Correct." : "Incorrect."} ${feedback}`
+        : "Pick one answer to see your result and update your score."}</p>
+    <button type="button" onClick={onReview}>{quiz.answered === total ? "See final results" : "Review progress"}</button>
   </div>;
 }
 
@@ -104,18 +124,14 @@ export function QuizReview({ questions, quiz, goToQuestion }: {
   questions: Question[]; quiz: Quiz; goToQuestion: (index: number) => void;
 }) {
   const { attempt } = quiz;
-  const correctCount = questions.filter(([, , correct], index) => attempt.answers[index] === correct).length;
-  const score = Math.round(correctCount * 100 / questions.length) / 10;
   const complete = quiz.firstBlank < 0;
 
   return <div className="cf-quiz cf-exam cf-exam-summary" data-exam>
-    {attempt.submitted ? <>
-      <div className="cf-grade" role="status">
-        <strong className="cf-score" aria-label={`Score: ${score} out of 10`}>{score}<span> / 10</span></strong>
-        <div><p>{correctCount} of {questions.length} correct</p><p>{correctCount === questions.length
-          ? "Great work! You got every answer right."
-          : "Review the explanations below, then try for a higher score."}</p></div>
-      </div>
+    <ScoreCard quiz={quiz} total={questions.length} />
+    {complete ? <>
+      <p>{quiz.correctCount === questions.length
+        ? "Great work! You got every answer right."
+        : "Review the explanations and see if you can beat your score next time."}</p>
       <ol className="cf-exam-results">
         {questions.map(([prompt, choices, correct, feedback], index) => {
           const selected = attempt.answers[index];
@@ -131,15 +147,13 @@ export function QuizReview({ questions, quiz, goToQuestion }: {
       </ol>
       <button type="button" onClick={() => { quiz.retry(); goToQuestion(0); }}>Try quiz again</button>
     </> : <>
-      <p role="status">{quiz.answered} of {questions.length} answered. Each question has equal weight. The total is out of 10.</p>
+      <p>Each question has equal weight. Answer the remaining questions to complete your quiz.</p>
       <ol className="cf-question-grid" aria-label="Check your answers">
         {questions.map((question, index) => <li key={index}><button type="button" onClick={() => goToQuestion(index)}>
-          Q{index + 1} · {validChoice(attempt.answers[index], question) ? "Answered" : "Unanswered"}</button></li>)}
+          Q{index + 1} · {!validChoice(attempt.answers[index], question) ? "Unanswered"
+            : attempt.answers[index] === question[2] ? "Correct" : "Incorrect"}</button></li>)}
       </ol>
-      <div className="cf-actions">
-        {!complete && <button type="button" onClick={() => goToQuestion(quiz.firstBlank)}>Go to unanswered question</button>}
-        <button type="button" className="cf-primary" disabled={!complete} onClick={quiz.submit}>Submit quiz</button>
-      </div>
+      <button type="button" className="cf-primary" onClick={() => goToQuestion(quiz.firstBlank)}>Go to unanswered question</button>
     </>}
   </div>;
 }

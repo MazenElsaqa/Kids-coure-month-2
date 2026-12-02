@@ -49,3 +49,9 @@ The labs teach physical setup, text editing, software classification, photograph
 Every lesson now has a quiz that learners can review and submit for an equal-weight score out of 10. A selection stays neutral until submission. Results show correct and incorrect answers with labels, contrasting colours and an explanation. A new attempt starts with shuffled choices, and progress is saved in the learner's browser.
 
 The Computer Foundations labs connect motion to the task. Learners can drag or tap hardware to connect a workstation, follow an Enter signal to different results, drag a file while comparing Copy and Move, and see which values move between CPU, RAM and storage. The remaining labs show the recording path, the editing and file workspace, window size and focus, folder navigation, the download route and the final saved exhibit label. Keyboard and click controls are available for drag activities, and the animations respect reduced-motion settings.
+
+### Immediate feedback and real-world examples
+
+The shared quiz displays a score out of ten throughout the attempt. Each selected answer is marked and explained immediately, with the correct option identified after a miss. Learners can revisit completed questions or start a fresh attempt from the results.
+
+Unit 1 adds a different attributed real-world example to every lesson. The Photos slide and lesson map give learners a prompt with a reveal control, while the labs use colour and motion to show connected hardware, the input signal and active file drop targets.

@@ -175,3 +175,105 @@
   .cf-agenda-shortcuts { grid-template-columns: minmax(0, 1fr); }
   .cf-wide-lesson .cf-player-foot button { font-size: .85rem; }
 }
+
+.cf-wide-lesson .cf-player[data-chapter="Photos"] { --cf-scene-accent: #ffbf9b; }
+.cf-agenda-shortcuts [data-route="photo"] { --cf-route: #ffbf9b; }
+.cf-real-world { display: grid; grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 3rem); align-items: start; }
+.cf-real-world .cf-photo-frame {
+  border: 2px solid #7b648a;
+  border-radius: clamp(.7rem, 1.7vw, 1.25rem);
+  background: radial-gradient(ellipse at 50% 50%, #343158, #201c36);
+}
+.cf-photo-challenge {
+  min-width: 0;
+  display: grid;
+  gap: .8rem;
+  padding: clamp(.9rem, 2.8vw, 2rem);
+  border: 1px solid #8c6c91;
+  border-radius: 1.15rem;
+  background: radial-gradient(ellipse at 0 0, #533854, #292a49 75%);
+}
+.cf-photo-challenge h2 { color: #ffdbc6; font-size: clamp(1.3rem, 2.7vw, 2rem); }
+.cf-photo-challenge > p { color: #f7ecfa; font-size: clamp(1.02rem, 1.7vw, 1.4rem); }
+.cf-photo-challenge details { padding: .65rem .8rem; border: 1px solid #d29bb4; border-radius: .75rem; background: #3f3051; }
+.cf-photo-challenge summary { cursor: pointer; color: #ffdfd3; font-weight: 750; }
+.cf-photo-challenge details p { margin-top: .65rem; color: var(--cf-text); }
+
+.cf-wide-lesson [data-lab] { --cf-play: #9beae3; --cf-play-surface: #193d52; --cf-play-edge: #477f9b; }
+.cf-wide-lesson [data-lab="hardware"], .cf-wide-lesson [data-lab="browser"] { --cf-play: #87e2ff; --cf-play-surface: #243d65; --cf-play-edge: #4689c4; }
+.cf-wide-lesson [data-lab="controls"], .cf-wide-lesson [data-lab="manage"] { --cf-play: #ffce8b; --cf-play-surface: #4c3555; --cf-play-edge: #b27a8b; }
+.cf-wide-lesson [data-lab="software"], .cf-wide-lesson [data-lab="desktop"] { --cf-play: #d6bcff; --cf-play-surface: #3e3069; --cf-play-edge: #8574bd; }
+.cf-wide-lesson [data-lab="save"], .cf-wide-lesson [data-lab="mission"] { --cf-play: #ffc3dd; --cf-play-surface: #4c3054; --cf-play-edge: #bd77a5; }
+.cf-wide-lesson [data-lab="memory"] { --cf-play: #ade9ae; --cf-play-surface: #2d494b; --cf-play-edge: #5a9e91; }
+.cf-wide-lesson [data-lab] .cf-lab {
+  gap: .8rem;
+  border-block-start: .22rem solid var(--cf-play);
+  border-inline-color: var(--cf-play-edge);
+  background: radial-gradient(ellipse at 10% 0, var(--cf-play-surface), #212847 72%);
+}
+.cf-wide-lesson [data-lab] .cf-lab > h3 { color: var(--cf-play); }
+.cf-wide-lesson [data-lab] .cf-lab button { border-color: var(--cf-play-edge); }
+.cf-wide-lesson [data-lab] .cf-lab button:hover:not(:disabled) { border-color: var(--cf-play); box-shadow: 0 0 0 2px color-mix(in srgb, var(--cf-play) 22%, transparent); }
+.cf-wide-lesson [data-lab] .cf-lab button[aria-pressed="true"],
+.cf-wide-lesson [data-lab] .cf-play-action { background: var(--cf-play); color: #19243f; border-color: var(--cf-play); }
+.cf-wide-lesson [data-lab] .cf-lab button[draggable="true"] { border-style: dashed; }
+.cf-wide-lesson [data-lab] .cf-track { background: var(--cf-play-surface); }
+.cf-wide-lesson [data-lab] .cf-track-rail { background: var(--cf-play-edge); }
+.cf-wide-lesson [data-lab] .cf-track-rail span { background: var(--cf-play); box-shadow: 0 .2rem .9rem #13142291; }
+.cf-wide-lesson [data-lab] .cf-track li[aria-current="step"] { color: var(--cf-play); }
+.cf-wide-lesson [data-lab] .cf-track li[data-reached="true"] { color: #f8efff; }
+.cf-wide-lesson [data-lab] .cf-track li[data-reached="true"]::before { content: "✓ "; color: var(--cf-play); }
+.cf-wide-lesson [data-lab] .cf-lab-tiles button { background: #283762; }
+.cf-wide-lesson [data-lab] .cf-file-zones > [data-zone] { border-width: 2px; }
+.cf-wide-lesson [data-lab] .cf-file-zones > [data-zone="source"] { border-color: #e2b573; background: #463847; }
+.cf-wide-lesson [data-lab] .cf-file-zones > [data-zone="destination"] { border-color: #7bcabb; background: #25464e; }
+.cf-wide-lesson [data-lab] .cf-file-zones > [data-zone="destination"][data-drop-open="true"] {
+  border-color: #bbf6e5; border-style: dashed; box-shadow: 0 0 .9rem #72cdb759;
+}
+.cf-wide-lesson [data-lab] .cf-file-zones > [data-zone="trash"] { border-color: #d891b3; background: #50354e; }
+
+.cf-station-board {
+  display: grid;
+  grid-template-columns: minmax(2rem, .48fr) minmax(0, 1.9fr) minmax(1.5rem, .5fr);
+  grid-template-rows: minmax(5.6rem, auto) minmax(1.65rem, auto);
+  align-items: end;
+  gap: .45rem;
+  width: min(100%, 29rem);
+  padding: .75rem;
+  border-radius: .9rem;
+  background: linear-gradient(transparent 77%, #495b82 77% 81%, #6378a0 81% 87%, transparent 87%), #1d294d;
+  box-shadow: inset 0 0 0 1px #5a6b97;
+}
+.cf-station-board > [data-connected] { opacity: .48; border-style: dashed; }
+.cf-station-board > [data-connected="true"] { opacity: 1; border-style: solid; }
+.cf-station-board .cf-station-display { min-height: 5.6rem; width: 100%; border-color: #8c9fe3; }
+.cf-station-board .cf-station-display[data-powered="true"] { background: linear-gradient(140deg, #9cefc4, #8adaf6); }
+.cf-station-tower {
+  grid-row: 1 / 3;
+  height: 84%;
+  border: 2px solid #90c1f1;
+  border-radius: .45rem;
+  background: repeating-linear-gradient(#283760 0 15%, #445683 15% 18%, #283760 18% 30%);
+}
+.cf-station-tower i { display: block; width: .45rem; height: .45rem; border-radius: 50%; margin: .35rem; background: #6b7eaa; }
+.cf-station-tower[data-connected="true"] i { background: #9bffc9; box-shadow: 0 0 .5rem #9bffc9; }
+.cf-station-keyboard {
+  grid-column: 2;
+  grid-row: 2;
+  min-height: 1.55rem;
+  border: 2px solid #a49bea;
+  border-radius: .35rem;
+  background: repeating-linear-gradient(90deg,#4b4776 0 .65rem,#8880b8 .65rem .78rem);
+}
+.cf-station-mouse {
+  grid-column: 3;
+  grid-row: 2;
+  width: min(100%, 2.1rem);
+  min-height: 2rem;
+  border: 2px solid #e9a7ca;
+  border-radius: 50% 50% 40% 40%;
+  background: linear-gradient(90deg, #6e4b7f 48%, #d98ebd 48% 53%, #6e4b7f 53%);
+}
+.cf-station-progress { width: min(100%, 29rem); text-align: center; color: #e5ecff; }
+.cf-station-progress strong { color: #a2f0ff; }
+@media (max-width: 56rem) { .cf-real-world { grid-template-columns: minmax(0, 1fr); } }

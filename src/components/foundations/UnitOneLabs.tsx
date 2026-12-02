@@ -48,8 +48,17 @@ export function HardwareStation() {
         if (equipment.some(item => item.name === name)) attach(name, false);
         setDragging(false);
       }}>
-      <div className="cf-station-display" data-powered={checked && missing.length === 0}>
-        <span>{checked && missing.length === 0 ? "Exhibit ready" : "Exhibition screen"}</span>
+      <div className="cf-station-board" aria-hidden="true">
+        <div className="cf-station-tower" data-connected={pieces.includes("Computer tower")}><i /></div>
+        <div className="cf-station-display" data-connected={pieces.includes("Monitor")} data-powered={checked && missing.length === 0}>
+          <span>{checked && missing.length === 0 ? "Exhibit ready" : "Monitor"}</span>
+        </div>
+        <div className="cf-station-keyboard" data-connected={pieces.includes("Keyboard")} />
+        <div className="cf-station-mouse" data-connected={pieces.includes("Mouse")} />
+      </div>
+      <div className="cf-station-progress">
+        <p><strong>{4 - missing.length} of 4</strong> needed parts connected</p>
+        <progress value={4 - missing.length} max={4} aria-label="Required parts connected" />
       </div>
       <ul aria-label="Connected equipment">
         {equipment.filter(item => pieces.includes(item.name)).map(item => <li key={item.name}>{item.name}</li>)}

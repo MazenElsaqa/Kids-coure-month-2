@@ -140,3 +140,84 @@ export const unitOneApplicationQuestions: Record<number, import("./foundations")
   9: ["You saved the Moon Observer Card, then closed the resource tab. Where should you look for your copy?", ["The resource tab's close button", "The browser's address bar", "The Downloads list or the folder you saved it to"], 2, "Downloading creates a local file. Closing the page does not remove that copy.", "Follow the download arrow from the website to the computer. Where did the file finish?"],
   10: ["A partner opened the correct file path but saw your old title. You remember editing the title. What should you check first?", ["Whether you saved that edit before closing", "Whether you hid the taskbar", "Whether the computer has a keyboard"], 0, "Editing the open draft and saving a version are separate actions. Verify the latest saved text by reopening it.", "Which action updates the copy your partner can reopen?"],
 };
+
+export type RealWorldScene = {
+  image: string;
+  alt: string;
+  title: string;
+  prompt: string;
+  answer: string;
+};
+
+export const unitOneRealWorld: Record<number, RealWorldScene> = {
+  1: {
+    image: "real1-lab",
+    alt: "Rows of desktop computers and monitors in a computer lab",
+    title: "A real computer lab",
+    prompt: "Point to the part that shows you your work. Is the dark screen the whole computer?",
+    answer: "The monitor shows the work. A separate desktop computer sends the picture to the monitor. A laptop fits its screen, keyboard and computer together.",
+  },
+  2: {
+    image: "real2-editing",
+    alt: "A hand above the keys of a lighted keyboard",
+    title: "From a key to a letter",
+    prompt: "The hand presses a letter key. Where will the letter appear if a text box has focus?",
+    answer: "It goes at the blinking caret inside the focused text box. Moving the mouse pointer away does not move that caret.",
+  },
+  3: {
+    image: "real3-editor",
+    alt: "Audacity recording software with audio waveforms and editing controls",
+    title: "A recording app you can use",
+    prompt: "Find the picture of a sound wave. Which part is the app, and which part is the sound data?",
+    answer: "Audacity is the editing app. The waveform shows the sound data the app is working with. Saving creates a file you can open again.",
+  },
+  4: {
+    image: "real4-checkout",
+    alt: "A library self-checkout station with a screen and a reading pad",
+    title: "Check out a book at the library",
+    prompt: "The station reads a book tag and then shows a confirmation. Which thing goes in, and which thing comes out?",
+    answer: "The reader gives the computer the book's code as input. The app works out which book it is. The confirmation on the screen is the output.",
+  },
+  5: {
+    image: "real5-desktop",
+    alt: "An Xubuntu desktop with a top panel, an open menu and a file manager window",
+    title: "Find a window on a real desktop",
+    prompt: "Point to the file window and then the bar at the edge of the desktop. Where would you look after minimizing the window?",
+    answer: "The panel or taskbar can help you bring the file window back. Minimize hides the window and leaves your work open.",
+  },
+  6: {
+    image: "real6-folders",
+    alt: "Two Thunar file manager windows with folder icons and a location bar",
+    title: "Read the location in a file manager",
+    prompt: "Look at the folder icons and the top of a window. If two folders contain Map.txt, what helps you find the correct one?",
+    answer: "Follow the folder path in the location bar and open the file from that folder. Two files can have the same name in different folders.",
+  },
+  7: {
+    image: "real7-drive",
+    alt: "A small USB flash drive plugged into the side of a laptop",
+    title: "Take a copy on a USB drive",
+    prompt: "You want the file on the laptop to stay where it is, and you want a version on the USB drive. Choose Copy or Move.",
+    answer: "Choose Copy. Check one file on the laptop and one on the USB drive. Move would change the location of the file.",
+  },
+  8: {
+    image: "real8-inside",
+    alt: "An open laptop case showing the motherboard, cooling fan and electronic components",
+    title: "Inside a real laptop",
+    prompt: "The cover is off and you can see the parts. Which kind of part keeps a saved file after the power is turned off?",
+    answer: "Storage, such as an SSD, keeps the saved file. RAM holds temporary work. A photograph of an assembled computer will not always show every part clearly.",
+  },
+  9: {
+    image: "real9-browser",
+    alt: "Firefox showing a Wikipedia page, with the browser controls and address bar above it",
+    title: "Find the browser and the website",
+    prompt: "Which part tells you what page you are visiting? If you download a picture, where can you find your saved copy later?",
+    answer: "The address bar shows the web address. A download saves a local copy. Look in the browser’s downloads list or the folder you saved it in.",
+  },
+  10: {
+    image: "real10-label",
+    alt: "A title and identifying details printed on a museum label at the Louvre",
+    title: "Make something a visitor can read",
+    prompt: "What two things would you put on your own museum label before saving the file for someone else to open?",
+    answer: "Give it a clear title and at least one fact about the exhibit. Save the file, close it and reopen it from the folder to check that another person can find it.",
+  },
+};

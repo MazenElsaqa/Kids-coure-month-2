@@ -12,7 +12,7 @@ export function LearningTrack({ stages, active, token }: {
   } as CSSProperties}>
     <div className="cf-track-rail" aria-hidden="true"><span>{token}</span></div>
     <ol>
-      {stages.map((stage, index) => <li key={stage} aria-current={index === active ? "step" : undefined}>{stage}</li>)}
+      {stages.map((stage, index) => <li key={stage} data-reached={index < active} aria-current={index === active ? "step" : undefined}>{stage}</li>)}
     </ol>
   </div>;
 }

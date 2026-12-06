@@ -5,78 +5,6 @@ import type { FoundationLesson } from "@/data/foundations";
 
 type Course = NonNullable<FoundationLesson["course"]>;
 
-function Bits({ binary }: { binary: boolean }) {
-  const weights = [8, 4, 2, 1];
-  const [value, setValue] = useLabState("bits-value", 0);
-  const [challenge, setChallenge] = useLabState<number | null>("binary-challenge", null);
-  const [checked, setChecked] = useLabState("binary-check", false);
-  const pattern = value.toString(2).padStart(4, "0");
-  const active = weights.filter(weight => (value & weight) !== 0);
-  return <div className="cf-lab">
-    <h3>{binary ? "Build a number with four switches" : "Send a lamp pattern"}</h3>
-    {binary && <div className="cf-actions">
-      <button type="button" aria-pressed={challenge === null} onClick={() => { setChallenge(null); setChecked(false); }}>Explore switches</button>
-      {[0, 9, 13, 15].map(target => <button type="button" key={target} aria-pressed={challenge === target}
-        onClick={() => { setChallenge(target); setValue(0); setChecked(false); }}>Make {target}</button>)}
-    </div>}
-    {challenge !== null && <p>Choose weights that add up to {challenge}. Then check your prediction.</p>}
-    <div className="cf-bit-grid">
-      {weights.map((weight, i) => <div key={weight}>
-        {binary && <span>{weight}</span>}
-        <button type="button" aria-label={binary ? `Weight ${weight}` : `Lamp ${i + 1}`} aria-pressed={(value & weight) !== 0}
-          onClick={() => { setValue(previous => previous ^ weight); setChecked(false); }}>{pattern[i]}</button>
-      </div>)}
-    </div>
-    {challenge !== null && <button type="button" onClick={() => setChecked(true)}>Check pattern</button>}
-    <p className="cf-result" role="status">{!binary ? `${pattern} · ${active.length} lamps are on.`
-      : challenge !== null && !checked ? `Your pattern: ${pattern}`
-      : `${pattern} → ${active.join(" + ") || "0"} = ${value}${challenge === null ? "" : value === challenge ? ". Target reached!" : ". Try a different set of weights."}`}</p>
-  </div>;
-}
-
-function Ascii() {
-  const [value, setValue] = useLabState("ascii-value", 65);
-  const [show, setShow] = useLabState("ascii-table", false);
-  const character = String.fromCharCode(value);
-  return <div className="cf-lab">
-    <h3>Read three representations</h3>
-    <label className="cf-field">ASCII character
-      <select value={value} onChange={e => setValue(Number(e.target.value))}>
-        {Array.from({ length: 95 }, (_, i) => i + 32).map(code => <option key={code} value={code}>{code === 32 ? "SPACE" : String.fromCharCode(code)}</option>)}
-      </select>
-    </label>
-    <ol className="cf-flow">
-      <li><strong>Binary</strong>{value.toString(2).padStart(8, "0")}</li>
-      <li><strong>Decimal</strong>{value}</li>
-      <li><strong>Character</strong>{value === 32 ? "SPACE" : character}</li>
-    </ol>
-    <button type="button" onClick={() => setShow(!show)}>{show ? "Hide reference table" : "Show ASCII reference table"}</button>
-    {show && <div className="cf-ascii-table"><table>
-      <caption>Printable ASCII characters</caption>
-      <thead><tr><th>Binary</th><th>Decimal</th><th>Character</th></tr></thead>
-      <tbody>{Array.from({ length: 95 }, (_, i) => i + 32).map(code => <tr key={code} data-current={code === value}>
-        <td>{code.toString(2).padStart(8, "0")}</td><td>{code}</td><td>{code === 32 ? "SPACE" : String.fromCharCode(code)}</td>
-      </tr>)}</tbody>
-    </table></div>}
-  </div>;
-}
-
-const pixelColours = ["Blank", "Mint", "Gold", "Violet"];
-function Pixels() {
-  const [colour, setColour] = useLabState("pixels-colour", 1);
-  const [cells, setCells] = useLabState<number[]>("pixels-cells", Array(64).fill(0));
-  return <div className="cf-lab">
-    <h3>Paint an 8 × 8 bitmap</h3>
-    <div className="cf-actions">{pixelColours.map((name, i) => <button key={name} type="button" data-pixel={i} aria-pressed={colour === i} onClick={() => setColour(i)}>{name}</button>)}</div>
-    <div className="cf-pixels" aria-label="8 by 8 pixel grid">
-      {cells.map((pixel, i) => <button type="button" key={i} data-pixel={pixel}
-        aria-label={`Row ${Math.floor(i / 8) + 1}, column ${i % 8 + 1}: ${pixelColours[pixel]}`}
-        onClick={() => setCells(previous => previous.map((p, n) => n === i ? colour : p))} />)}
-    </div>
-    <p className="cf-result" role="status">64 positions · {cells.filter(Boolean).length} painted.</p>
-  </div>;
-}
-
 function Packets() {
   const [arrived, setArrived] = useLabState<number[]>("packet-arrivals", []);
   return <div className="cf-lab">
@@ -208,10 +136,6 @@ export function CourseLab({ course, lessonNumber }: { course: Course; lessonNumb
   const custom = Boolean(course.widget) || [38, 51, 52, 53].includes(lessonNumber);
   return <>
     {!custom && <Trace model={course.model} />}
-    {course.widget === "bits" && <Bits binary={false} />}
-    {course.widget === "binary" && <Bits binary />}
-    {course.widget === "ascii" && <Ascii />}
-    {course.widget === "pixels" && <Pixels />}
     {course.widget === "packets" && <Packets />}
     {course.widget === "flowchart" && <Flowchart />}
     {course.widget === "sequence" && <Sequence model={course.model} />}

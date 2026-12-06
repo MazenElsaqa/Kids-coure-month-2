@@ -1,5 +1,8 @@
 import Link from "next/link";
 import "../units/first-computer/foundations.css";
+import "../units/first-computer/wide-stage.css";
+import "../units/first-computer/online-stage.css";
+import "./digital-stage.css";
 
 export default function CourseLayout({ children }: { children: React.ReactNode }) {
   return <div className="cf-shell">

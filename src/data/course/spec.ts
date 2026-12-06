@@ -11,7 +11,7 @@ export type CourseSpec = {
   exit: string;
   photo?: string;
   screenshot?: string;
-  widget?: "bits" | "binary" | "ascii" | "pixels" | "packets" | "flowchart" | "sequence";
+  widget?: "packets" | "flowchart" | "sequence";
   code?: string;
 };
 

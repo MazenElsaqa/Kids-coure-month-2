@@ -1,5 +1,5 @@
 import type { FoundationLesson } from "@/data/foundations";
-import { teachingSupport } from "@/data/course/teaching";
+import { teachingSupport, type TeachingSupport } from "@/data/course/teaching";
 import { unitOneTeaching } from "@/data/unitOne";
 import type { OnlineLesson } from "@/data/unitOneOnline";
 
@@ -12,8 +12,10 @@ const onlineTimePlan = [
   ["5 min", "Opening and predictions"], ["25 min", "Photos and theory"], ["7 min", "Clip or worked example"],
   ["14 min", "Guided and independent practice"], ["5 min", "Quiz and feedback"], ["4 min", "Homework briefing"],
 ];
-export function TeacherGuide({ lesson, lessonNumber, online }: { lesson: FoundationLesson; lessonNumber: number; online?: OnlineLesson }) {
-  const support = unitOneTeaching[lessonNumber] ?? teachingSupport[lessonNumber];
+export function TeacherGuide({ lesson, lessonNumber, online, teaching }: {
+  lesson: FoundationLesson; lessonNumber: number; online?: OnlineLesson; teaching?: TeachingSupport;
+}) {
+  const support = teaching ?? unitOneTeaching[lessonNumber] ?? teachingSupport[lessonNumber];
   return <details className="cf-teacher">
     <summary>Teacher guide · 60 minutes</summary>
     <dl className="cf-pacing">{(online ? onlineTimePlan : timePlan).map(([time, label]) => <div key={label}><dt>{time}</dt>
@@ -31,7 +33,7 @@ export function TeacherGuide({ lesson, lessonNumber, online }: { lesson: Foundat
       <p><strong>Ask the class.</strong> {support.check}</p>
       <p><strong>If learners are unsure.</strong> {support.ifUnsure}</p>
     </>}
-    {lessonNumber <= 10 && <p><strong>Quiz.</strong> The score out of 10 updates after each answer. Pause on one mistake and read the explanation together. If time runs short, learners can finish the attempt after class.</p>}
+    {(online || lessonNumber <= 10) && <p><strong>Quiz.</strong> The score out of 10 updates after each answer. Pause on one mistake and read the explanation together. If time runs short, learners can finish the attempt after class.</p>}
     <p><strong>Practise together.</strong> {lesson.practice[0]}</p>
     <p><strong>Independent task.</strong> {lesson.practice[1]}</p>
     <p><strong>Look for.</strong> {lesson.practice[2]}</p>

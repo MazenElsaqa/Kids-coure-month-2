@@ -29,7 +29,7 @@ export function getCourseLesson(number: number) {
     opening: spec.opening,
     topics: spec.concepts.map(([title, slide, notes, example], i) => ({
       title, slide, notes, example,
-      ...(i === 0 && spec.photo ? { picture: spec.photo } : { diagram: [title, spec.model[i][0], spec.model[i][1]] }),
+      ...(i === 0 && spec.photo ? { picture: spec.photo } : entry.unit.number === 2 ? {} : { diagram: [title, spec.model[i][0], spec.model[i][1]] }),
     })),
     watch: {
       title: `Watch · ${entry.title}`,

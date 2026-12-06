@@ -1,0 +1,58 @@
+.cf-blueprint.cf-museum-shell:has(.cf-museum-home) {
+  color: var(--blueprint-ink);
+  background: var(--blueprint-grid);
+}
+
+.cf-blueprint.cf-museum-shell:has(.cf-museum-home) .cf-site-header {
+  background: var(--blueprint-card);
+  border-color: var(--blueprint-line);
+}
+.cf-blueprint.cf-museum-shell:has(.cf-museum-home) .cf-brand span {
+  background: var(--blueprint-blue);
+  color: white;
+  box-shadow: none;
+}
+
+.cf-blueprint.cf-shell .cf-museum-home {
+  --museum-paper: var(--blueprint-ink);
+  --museum-mint: var(--blueprint-cyan);
+  --museum-amber: var(--blueprint-lime);
+}
+
+.cf-blueprint .cf-museum-home :is(.cf-museum-unit, .cf-museum-unit span, .cf-museum-intro > p:last-of-type, .cf-museum-room p, .cf-museum-room li a > span:last-child span, .cf-museum-directory a span:first-child) {
+  color: var(--blueprint-muted);
+}
+
+.cf-blueprint .cf-museum-home :is(.cf-museum-directory, .cf-museum-room li a) { background: var(--blueprint-card); }
+.cf-blueprint .cf-museum-home :is(.cf-museum-directory, .cf-museum-directory a + a, .cf-museum-room, .cf-museum-room li + li) { border-color: var(--blueprint-line); }
+.cf-blueprint .cf-museum-home :is(.cf-museum-directory a, .cf-museum-room li a):hover { background: var(--blueprint-blue-wash); }
+.cf-blueprint .cf-museum-home .cf-museum-directory a:first-child { box-shadow: inset 0 .24rem var(--blueprint-blue); }
+
+.cf-blueprint .cf-museum-home .cf-museum-cover {
+  border-color: var(--blueprint-ink);
+  box-shadow: .45rem .45rem 0 var(--blueprint-lime);
+}
+
+.cf-blueprint .cf-museum-home .cf-museum-actions .cf-museum-start {
+  background: var(--blueprint-blue);
+  color: white;
+  border-color: var(--blueprint-blue);
+}
+
+.cf-blueprint .cf-museum-home .cf-museum-number { background: var(--blueprint-blue-wash); color: var(--blueprint-blue); }
+
+/* Keep the lesson's foreground and state colors scoped to its existing components. */
+.cf-blueprint.cf-shell .cf-lesson .cf-player {
+  --blueprint-stage: #182447;
+  background:
+    linear-gradient(#A9C3F912 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, #A9C3F912 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--blueprint-stage);
+}
+
+.cf-blueprint.cf-shell .du-lesson .cf-player { --blueprint-stage: #102E45; }
+.cf-blueprint.cf-shell .nt-lesson .cf-player { --blueprint-stage: #142F39; }
+
+@media print {
+  .cf-blueprint.cf-shell .cf-lesson .cf-player { background: white; }
+}

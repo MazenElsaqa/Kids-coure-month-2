@@ -32,3 +32,8 @@
 @media (prefers-reduced-motion: reduce) {
   .nt-flow[data-running="true"] li { animation: none; }
 }
+
+@media (max-width: 42rem) {
+  .nt-controls { order: -2; }
+  .nt-result { order: -1; }
+}

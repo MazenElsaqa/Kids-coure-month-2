@@ -4,9 +4,10 @@ import "../units/first-computer/wide-stage.css";
 import "../units/first-computer/online-stage.css";
 import "./digital-stage.css";
 import "./network-stage.css";
+import "../workshop-course.css";
 
 export default function CourseLayout({ children }: { children: React.ReactNode }) {
-  return <div className="cf-shell">
+  return <div className="cf-shell cf-workshop">
     <header className="cf-site-header"><div className="cf-wrap">
       <Link className="cf-brand" href="/"><span aria-hidden="true">A</span> Algorithm Adventure</Link>
       <Link href="/curriculum">Curriculum</Link>

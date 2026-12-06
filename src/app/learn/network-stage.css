@@ -16,8 +16,8 @@
 .nt-flow li + li::before { content: "→"; position: absolute; left: -.75rem; color: #c4ed8f; }
 .nt-flow[data-running="true"] li { animation: nt-pulse .64s ease-out both; }
 @keyframes nt-pulse {
-  0%, 100% { background: #235145; }
-  43% { background: #326d4a; box-shadow: inset 0 0 0 2px #ddff9b; }
+  0%, 100% { background: var(--nt-route-node, #235145); }
+  43% { background: var(--nt-route-pulse, #326d4a); box-shadow: inset 0 0 0 2px var(--nt-route-outline, #ddff9b); }
 }
 .nt-slots { display: flex; gap: .7rem; flex-wrap: wrap; }
 .nt-slots > div { display: grid; padding: .8rem 1rem; border: 1px dashed #8bb6a3; border-radius: .55rem; min-width: 7rem; }

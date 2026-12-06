@@ -1,0 +1,217 @@
+.cf-workshop.cf-shell,
+.cf-workshop.cf-shell:has(.cf-wide-lesson),
+.cf-workshop.cf-shell.cf-museum-shell {
+  --cf-ink: var(--workshop-ink);
+  --cf-paper: var(--workshop-paper);
+  --cf-blue: var(--workshop-blue);
+  --cf-subtle: var(--workshop-muted);
+  background: var(--workshop-grid);
+  color: var(--workshop-ink);
+}
+
+.cf-workshop.cf-shell .cf-site-header {
+  background: var(--workshop-card);
+  border-color: var(--workshop-line);
+}
+
+.cf-workshop.cf-shell .cf-brand span {
+  background: var(--workshop-blue);
+  color: white;
+  box-shadow: none;
+}
+
+.cf-workshop.cf-shell .cf-museum-home {
+  --museum-paper: var(--workshop-ink);
+  --museum-mint: var(--workshop-coral);
+  --museum-amber: var(--workshop-yellow);
+}
+
+.cf-workshop .cf-museum-home :is(.cf-museum-unit, .cf-museum-unit span, .cf-museum-intro > p:last-of-type, .cf-museum-room p, .cf-museum-room li a > span:last-child span, .cf-museum-directory a span:first-child) {
+  color: var(--workshop-muted);
+}
+
+.cf-workshop .cf-museum-home :is(.cf-museum-directory, .cf-museum-room li a) { background: var(--workshop-card); }
+.cf-workshop .cf-museum-home :is(.cf-museum-directory, .cf-museum-directory a + a, .cf-museum-room, .cf-museum-room li + li) { border-color: var(--workshop-line); }
+.cf-workshop .cf-museum-home :is(.cf-museum-directory a, .cf-museum-room li a):hover { background: var(--workshop-blue-wash); }
+.cf-workshop .cf-museum-home .cf-museum-directory a:first-child { box-shadow: inset 0 .24rem var(--workshop-blue); }
+
+.cf-workshop .cf-museum-home .cf-museum-cover {
+  border-color: var(--workshop-ink);
+  box-shadow: .45rem .45rem 0 var(--workshop-yellow);
+}
+
+.cf-workshop .cf-museum-home .cf-museum-actions .cf-museum-start {
+  background: var(--workshop-blue);
+  color: white;
+  border-color: var(--workshop-blue);
+}
+
+.cf-workshop .cf-museum-home .cf-museum-number { background: var(--workshop-blue-wash); color: var(--workshop-blue); }
+
+.cf-workshop.cf-shell .cf-lesson .cf-player {
+  --cf-stage: var(--workshop-paper);
+  --cf-surface: var(--workshop-card);
+  --cf-text: var(--workshop-ink);
+  --cf-muted: var(--workshop-muted);
+  --cf-line: var(--workshop-line);
+  --cf-mint: var(--workshop-blue);
+  --museum-blue: var(--workshop-card);
+  --museum-amber: #885200;
+  background: var(--workshop-grid);
+  color: var(--cf-text);
+}
+
+.cf-workshop.cf-shell .cf-lesson .cf-player[data-chapter] {
+  --cf-scene-accent: var(--workshop-blue);
+  --workshop-section-marker: var(--workshop-blue);
+}
+
+.cf-workshop.cf-shell .cf-lesson .cf-player[data-chapter="Photos"],
+.cf-workshop.cf-shell .cf-lesson .cf-player[data-chapter="Watch"],
+.cf-workshop.cf-shell .cf-lesson .cf-player[data-chapter="HW"] { --workshop-section-marker: var(--workshop-yellow); }
+.cf-workshop.cf-shell .cf-lesson .cf-player[data-chapter="Quiz"] { --workshop-section-marker: var(--workshop-coral); }
+
+.cf-workshop.cf-shell .cf-lesson .cf-player :is(.cf-player-bar, .cf-player-foot) {
+  background: var(--workshop-card);
+  border-color: var(--workshop-line);
+}
+
+.cf-workshop.cf-shell .cf-player .cf-player-top { background: transparent; }
+.cf-workshop.cf-shell .cf-player .cf-stage-name { color: var(--workshop-ink); }
+
+.cf-workshop.cf-shell .cf-player progress,
+.cf-workshop.cf-shell .cf-player progress::-webkit-progress-bar { background: var(--workshop-blue-wash); }
+.cf-workshop.cf-shell .cf-lesson .cf-player progress::-webkit-progress-value { background: var(--workshop-blue); }
+.cf-workshop.cf-shell .cf-lesson .cf-player progress::-moz-progress-bar { background: var(--workshop-blue); }
+
+.cf-workshop.cf-shell .cf-player :is(.cf-wide-intro-copy h1, .cf-online-idea) { color: var(--workshop-ink); }
+.cf-workshop.cf-shell .cf-player :is(.cf-kicker, .cf-opening-question) { color: var(--workshop-blue); }
+.cf-workshop.cf-shell .cf-player .cf-scene-heading::after { background: var(--workshop-section-marker); }
+.cf-workshop.cf-shell .cf-player :is(.cf-example, .du-example, .cf-image-focus) {
+  color: var(--workshop-ink);
+  border-inline-start: .22rem solid var(--workshop-yellow);
+  padding-inline-start: .75rem;
+}
+.cf-workshop.cf-shell .cf-player :is(.cf-online-example p, .cf-clip-time, .du-caption, .cf-agenda-timing, .cf-demo-steps, .cf-model-note, .cf-study-observations, .cf-exhibit-detail) {
+  color: var(--workshop-muted);
+}
+
+.cf-workshop.cf-shell .cf-lesson .cf-player button:not([data-lab] *) {
+  background: var(--workshop-card);
+  color: var(--workshop-ink);
+  border-color: var(--workshop-line);
+}
+
+.cf-workshop.cf-shell .cf-lesson .cf-player button:not([data-lab] *):hover:not(:disabled) { border-color: var(--workshop-blue); }
+.cf-workshop.cf-shell .cf-lesson .cf-player button:is(.cf-primary, [aria-current="step"]):not([data-lab] *) {
+  background: var(--workshop-blue);
+  color: white;
+  border-color: var(--workshop-blue);
+}
+.cf-workshop.cf-shell .cf-lesson .cf-player button[aria-pressed="true"]:not([data-lab] *) {
+  background: var(--workshop-yellow);
+  color: var(--workshop-ink);
+  border-color: #966500;
+}
+
+.cf-workshop.cf-shell .cf-lesson .cf-player :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--workshop-blue);
+  outline-offset: 3px;
+}
+.cf-workshop.cf-shell .cf-lesson .cf-player [data-lab] :is(button, a, input, select, textarea, summary):focus-visible {
+  outline-color: var(--workshop-yellow);
+}
+
+.cf-workshop.cf-shell .cf-player :is(.cf-story-topic > div:first-child, .cf-study article, .cf-study details, .cf-live-watch, .cf-screening .cf-watch, .cf-video-card, .du-photo-questions, .du-detail, .cf-photo-challenge.cf-exhibit-controls, .cf-homework-handoff) {
+  color: var(--workshop-ink);
+  background: var(--workshop-card);
+  border-color: var(--workshop-line);
+}
+.cf-workshop.cf-shell .cf-player :is(.cf-homework-handoff h2, .cf-agenda-theory li button span, .cf-idea-arrow) { color: var(--workshop-blue); }
+.cf-workshop.cf-shell .cf-player .cf-screening .cf-watch { border-inline-start-color: var(--workshop-yellow); }
+.cf-workshop.cf-shell .cf-player .cf-agenda-shortcuts button { border-inline-start-color: var(--workshop-blue); }
+.cf-workshop.cf-shell .cf-player .cf-agenda-shortcuts button strong { color: var(--workshop-blue); }
+.cf-workshop.cf-shell .cf-player .cf-agenda-shortcuts [data-route="watch"] { border-inline-start-color: var(--workshop-yellow); }
+.cf-workshop.cf-shell .cf-player .cf-agenda-shortcuts [data-route="quiz"] { border-inline-start-color: var(--workshop-coral); }
+.cf-workshop.cf-shell .cf-player :is(.cf-photo-frame, .cf-video) { background: var(--workshop-blue-wash); border-color: var(--workshop-line); }
+
+.cf-workshop.cf-shell .cf-player :is(.cf-concept-board, .du-model, .cf-flow li):not([data-lab] *) {
+  background: var(--workshop-blue-wash);
+  border-color: var(--workshop-line);
+}
+.cf-workshop.cf-shell .cf-player :is(.cf-concept-board, .du-model) button:not([data-lab] *) { border-top-color: var(--workshop-blue); }
+.cf-workshop.cf-shell .cf-player .cf-concept-board[data-arrangement="sequence"] li + li::before,
+.cf-workshop.cf-shell .cf-player .du-model[data-layout="sequence"] li + li::before { color: var(--workshop-blue); }
+
+.cf-workshop.cf-shell .cf-player :is(.cf-activity-directions, .cf-quiz-hint, .cf-exam-progress, .cf-exam-results li) {
+  background: var(--workshop-card);
+  color: var(--workshop-muted);
+  border-color: var(--workshop-line);
+}
+.cf-workshop.cf-shell .cf-player .cf-grade {
+  background: var(--workshop-blue-wash);
+  border-color: var(--workshop-line);
+  border-inline-start: .3rem solid var(--workshop-blue);
+}
+.cf-workshop.cf-shell .cf-player .cf-grade :is(p, .cf-score span) { color: var(--workshop-ink); }
+.cf-workshop.cf-shell .cf-player .cf-score { text-shadow: none; }
+.cf-workshop.cf-shell .cf-player .cf-exam [data-answer="correct"]:is(button, .cf-instant-feedback) {
+  background: #E3F5E9;
+  color: #134D31;
+  border-color: #35885E;
+}
+.cf-workshop.cf-shell .cf-player .cf-exam [data-answer="incorrect"]:is(button, .cf-instant-feedback) {
+  background: #FFE5DE;
+  color: #781F15;
+  border-color: #B24633;
+}
+.cf-workshop.cf-shell .cf-player .cf-exam-results li[data-answer="correct"] { border-inline-start-color: #35885E; }
+.cf-workshop.cf-shell .cf-player .cf-exam-results li[data-answer="incorrect"] { border-inline-start-color: #B24633; }
+.cf-workshop.cf-shell .cf-player .cf-exam-results li[data-answer="correct"] strong { color: #134D31; }
+.cf-workshop.cf-shell .cf-player .cf-exam-results li[data-answer="incorrect"] strong { color: #781F15; }
+
+.cf-workshop.cf-shell .cf-player [data-lab] {
+  --cf-text: #FFF7E8;
+  --cf-muted: #D9E5FA;
+  --cf-surface: #223955;
+  --cf-mint: #C1D3FF;
+  --museum-mint: #C1D3FF;
+  --museum-amber: var(--workshop-yellow);
+  background: var(--workshop-ink);
+  color: var(--cf-text);
+  padding: clamp(.65rem, 1.6vw, 1.2rem);
+  border-radius: .9rem;
+  min-width: 0;
+}
+.cf-workshop.cf-shell .cf-player [data-lab] :is(.cf-activity-directions, .du-detail) {
+  background: #294263;
+  color: var(--cf-text);
+  border-color: #8096B6;
+}
+.cf-workshop.cf-shell .cf-player [data-lab] .du-caption { color: var(--cf-muted); }
+
+.cf-workshop.cf-shell .cf-player .nt-lab { background: #223955; border-color: #8096B6; }
+.cf-workshop.cf-shell .cf-player .nt-flow { background: #13243D; }
+.cf-workshop.cf-shell .cf-player .nt-flow li {
+  --nt-route-node: #284B88;
+  --nt-route-pulse: #3C67A8;
+  --nt-route-outline: var(--workshop-yellow);
+  background: var(--nt-route-node);
+  border-color: #8AA9DB;
+}
+.cf-workshop.cf-shell .cf-player .nt-flow li + li::before { color: var(--workshop-yellow); }
+.cf-workshop.cf-shell .cf-player .nt-controls button[aria-pressed="true"] { background: var(--workshop-yellow); color: var(--workshop-ink); }
+.cf-workshop.cf-shell .cf-player .nt-result { background: #294263; border-color: var(--workshop-yellow); }
+.cf-workshop.cf-shell .cf-player .nt-slots strong { color: var(--workshop-yellow); }
+.cf-workshop.cf-shell .cf-player .nt-page { background: var(--workshop-card); color: var(--workshop-ink); }
+
+.cf-workshop.cf-shell .cf-player .cf-photo-challenge :is(h2, p, summary) { color: var(--workshop-ink); }
+.cf-workshop.cf-shell .cf-player .cf-photo-challenge details {
+  background: var(--workshop-blue-wash);
+  border-color: var(--workshop-line);
+}
+.cf-workshop.cf-shell .cf-player .nt-lab :is(input, select) {
+  background: #13243D;
+  color: white;
+  border-color: #8AA9DB;
+}

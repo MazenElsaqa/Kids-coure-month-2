@@ -102,7 +102,7 @@ export function SoftwareLab({ demonstration = false }: { demonstration?: boolean
   const [sound, setSound] = useLabState<keyof typeof recordings>("recording-sample", "One tap");
   const [allowed, setAllowed] = useLabState("recording-input-allowed", true);
   const sample = recordings[sound];
-  const soundPath = `/course/unit-one/${sample.file}.wav`;
+  const soundPath = `/course/unit-one/audio/${sample.file}/Story.wav`;
   const messages = [
     "The microphone captures a sound.",
     "The operating system passes audio data to the editor.",

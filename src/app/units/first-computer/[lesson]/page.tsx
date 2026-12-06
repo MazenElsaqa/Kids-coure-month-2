@@ -4,6 +4,7 @@ import { TeacherGuide } from "@/components/foundations/TeacherGuide";
 import { SlidePlayer } from "@/components/foundations/SlidePlayer";
 import { unitOneApplicationQuestions, unitOneIllustrations, unitOneRealWorld, unitOneTeaching, unitOneVideos } from "@/data/unitOne";
 import { unitOneInvestigations } from "@/data/unitOneInvestigations";
+import { unitOneOnline } from "@/data/unitOneOnline";
 import { foundationLessons, foundationsPath, previousFoundationSlugs } from "@/data/foundations";
 
 export function generateStaticParams() {
@@ -23,20 +24,22 @@ export default async function ComputerFoundationLesson({ params }: { params: Pro
   const foundation = foundationLessons[index];
   if (!foundation) notFound();
   const lessonNumber = index + 1;
-  const lesson = { ...foundation, quiz: [...foundation.quiz, unitOneApplicationQuestions[lessonNumber]] };
+  const online = unitOneOnline[lessonNumber];
+  const lesson = { ...foundation, practice: online.practice, quiz: [...foundation.quiz, unitOneApplicationQuestions[lessonNumber]] };
   const unitOne = {
     illustration: unitOneIllustrations[lessonNumber],
     realWorld: unitOneRealWorld[lessonNumber],
     observations: unitOneInvestigations[lessonNumber],
     support: unitOneTeaching[lessonNumber],
     video: unitOneVideos[lessonNumber],
+    online,
   };
 
   return (
     <main className="cf-wrap cf-lesson cf-wide-lesson">
       <SlidePlayer key={lesson.slug} lesson={lesson} lessonNumber={lessonNumber} lessonCount={70} unitOne={unitOne}
         nextHref={courseHref(index + 2)} previousHref={index > 0 ? courseHref(index) : undefined} />
-      <TeacherGuide lessonNumber={lessonNumber} lesson={lesson} />
+      <TeacherGuide lessonNumber={lessonNumber} lesson={lesson} online={online} />
     </main>
   );
 }

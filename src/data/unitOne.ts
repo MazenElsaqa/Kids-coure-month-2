@@ -3,10 +3,10 @@ import type { TeachingSupport } from "./course/teaching";
 export type UnitVideo = { id: string; title: string; channel: string; start?: number; end?: number; focus: string };
 
 export const unitOneVideos: Partial<Record<number, UnitVideo>> = {
-  1: { id: "F-wdTl6-drY", title: "Basic Parts of a Computer", channel: "LearnFree", focus: "Look for the separate case, monitor, keyboard and mouse. Point to their equivalents on your classroom computer." },
+  1: { id: "F-wdTl6-drY", title: "Basic Parts of a Computer", channel: "LearnFree", focus: "Look for the separate case, monitor, keyboard and mouse. Point to their equivalents on the lesson photos or the device you are using." },
   3: { id: "fkGCLIQx1MI", title: "Understanding Operating Systems", channel: "LearnFree", focus: "Listen for a job the operating system does for apps. Name a familiar application that relies on it." },
   4: { id: "NkoS2JXaBuM", title: "Inputs and outputs", channel: "Micro:bit Educational Foundation", focus: "Pick an input on the micro:bit and describe the signal that causes an output." },
-  5: { id: "2hdBB_oow9Y", title: "Windows 11 Desktop Basics", channel: "Bobology", start: 387, end: 454, focus: "Watch the minimize and restore demonstration. Find the same action on your classroom system." },
+  5: { id: "2hdBB_oow9Y", title: "Windows 11 Desktop Basics", channel: "Bobology", start: 387, end: 454, focus: "Watch the minimize and restore demonstration. Find the same action in the practice desktop." },
   8: { id: "HB4I2CgkcCo", title: "Basic Computer Parts Explained for Beginners", channel: "LearnFree", start: 24, end: 87, focus: "This excerpt identifies the CPU, RAM and a hard drive. Compare the hard drive with the SSD shown in class." },
   9: { id: "FxirRVJWUTs", title: "Browser Basics", channel: "LearnFree", focus: "Find the address bar and watch for a saved image. Compare the older browser controls with the ones you use today." },
 };
@@ -153,7 +153,7 @@ export const unitOneRealWorld: Record<number, RealWorldScene> = {
   1: {
     image: "real1-lab",
     alt: "Rows of desktop computers and monitors in a computer lab",
-    title: "A real computer lab",
+    title: "Inside a room full of computers",
     prompt: "Point to the part that shows you your work. Is the dark screen the whole computer?",
     answer: "The monitor shows the work. A separate desktop computer sends the picture to the monitor. A laptop fits its screen, keyboard and computer together.",
   },

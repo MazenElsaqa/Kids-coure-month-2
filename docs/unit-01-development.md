@@ -36,3 +36,9 @@ Activity colours identify states and targets. The hardware workbench shows each 
 ## Computer museum design
 
 The redesigned Unit 1 index uses an illustrated workbench to introduce the unit, and groups the ten lessons by what learners will do. The wide lesson stage shares the unit's blue, mint and amber palette. Learners can explore three observations on every photo slide. Five lessons have a second attributed image for comparison. The observations also appear in the study notes. The Watch slide retains its clips and viewing prompts and links to the matching live demonstration. The revised file, input and memory labs let learners check an operation against a visible change or a prediction.
+
+## Online teaching and homework preview
+
+The ten Unit 1 lessons are designed for a 60-minute online class. The teacher guide keeps 25 minutes for theory and gives a lesson-specific prompt for a screen share. Start Explain with a full-width working scene. Ask learners to predict a result in chat, run the scene as a class, then read the matching photo or idea slides. Use the detailed study notes for independent reading. Each photo investigation has two attributed visual references. The Input, Processing & Output scene traces a simulated electrical signal from a keyboard to a computer and screen, and the recording scene shows a waveform when the editor receives audio.
+
+The last four classroom minutes are a homework briefing. The HW slide tells learners what to make, what evidence to hand in, and how to check their work. Screen-based lab activities run on the lesson page. Paper and browser-based alternatives cover learners without desktop access or download permissions where the task allows. Learners share their work through their teacher's existing channel. The older Unit 1 Review link leads to HW, and quiz corrections remain in Quiz results.

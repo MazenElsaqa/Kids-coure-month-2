@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { LearningTrack } from "./LearningTrack";
 import { useLabState } from "./learningState";
 
@@ -80,6 +80,7 @@ const studio = [
   { item: "Story.wav", category: "Saved file", clue: "Does this contain the finished recording?", reason: "This is the data the app saved." },
   { item: "Windows", category: "Operating system", clue: "Which software helps all the apps reach the device?", reason: "The operating system helps the app reach the microphone, screen and files." },
 ] as const;
+const waveform = [12, 16, 42, 28, 80, 55, 112, 42, 94, 68, 116, 52, 75, 28, 52, 22, 13];
 
 export function SoftwareLab({ demonstration = false }: { demonstration?: boolean }) {
   const [labels, setLabels] = useLabState<Record<string, string>>("recording-system-labels", {});
@@ -119,6 +120,9 @@ export function SoftwareLab({ demonstration = false }: { demonstration?: boolean
     {(demonstration || (checked && correct === studio.length)) && <div className="cf-studio-demo">
       {!demonstration && <h4>Follow a recording</h4>}
       <LearningTrack stages={["Microphone", "Operating system", "Editor", "Story.wav"]} active={recording} token="Audio" />
+      <div className="cf-studio-wave" data-recording={recording >= 2} aria-hidden="true">
+        {waveform.map((height, index) => <span key={index} style={{ "--wave-height": `${height}px` } as CSSProperties} />)}
+      </div>
       <p className="cf-result" role="status">{messages[recording] ?? "Start with the sound you want to record."}</p>
       <button type="button" onClick={() => setRecording(recording >= 3 ? 0 : recording + 1)}>
         {["Capture sound", "Pass it to the system", "Open it in the editor", "Save Story.wav", "Record again"][recording + 1]}

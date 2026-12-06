@@ -23,7 +23,7 @@ export function ExhibitExplorer({ exhibit, observations }: { exhibit: RealWorldS
       <div className="cf-exhibit-options" role="group" aria-label="Exhibit details">
         {observations.map((item, index) => (
           <button key={item.label} type="button" aria-controls={panelId} aria-pressed={selected === index} onClick={() => setSelected(index)}>
-            {item.label}
+            {item.label}{item.image && <span className="cf-photo-option-note">Compare photo</span>}
           </button>
         ))}
       </div>

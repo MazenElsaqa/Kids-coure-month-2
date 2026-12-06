@@ -61,59 +61,85 @@ function InputJourney() {
   const [app, setApp] = useLabState<"Writer" | "Calculator">("input-app", "Writer");
   const [step, setStep] = useLabState("input-step", -1);
   const [playing, setPlaying] = useState(false);
-  const [prediction, setPrediction] = useState<"New line" | "Answer 10">();
+  const running = playing && step >= 0 && step < 2;
+  const [prediction, setPrediction] = useLabState<"New line" | "Answer 10" | null>("input-prediction", null);
   const actual = app === "Writer" ? "New line" : "Answer 10";
 
   useEffect(() => {
-    if (!playing || step >= 2) return;
+    if (!running) return;
     const timer = window.setTimeout(() => {
       setStep(step + 1);
       if (step === 1) setPlaying(false);
-    }, 650);
+    }, 800);
     return () => window.clearTimeout(timer);
-  }, [playing, step, setStep]);
+  }, [running, step, setStep]);
   const lines = app === "Writer"
-    ? ["The keyboard sends Enter.", "The app follows its newline instruction.", "The cursor moves to a new line."]
-    : ["The keyboard sends Enter.", "The app calculates 7 + 3.", "The screen shows 10."];
+    ? ["The keyboard sends the Enter key action.", "Writer follows its instruction to start a new line.", "The cursor moves to a new line."]
+    : ["The keyboard sends the Enter key action.", "Calculator works out 7 + 3.", "The screen shows 10."];
   return (
-    <div className="cf-lab cf-unit-lab">
-      <h3>Same key, two results</h3>
-      <p>Choose an app and send the Enter key through the computer. Follow the signal to see what appears on the screen.</p>
-      <div className="cf-actions">
-        {(["Writer", "Calculator"] as const).map(name => (
-          <button key={name} type="button" aria-pressed={name === app} onClick={() => { setPlaying(false); setPrediction(undefined); setApp(name); setStep(-1); }}>{name}</button>
-        ))}
+    <div className="cf-lab cf-unit-lab cf-signal-lab">
+      <div className="cf-signal-toolbar">
+        <fieldset className="cf-lab-prediction">
+          <legend>Choose an app</legend>
+          <div className="cf-actions">{(["Writer", "Calculator"] as const).map(name => (
+            <button key={name} type="button" aria-pressed={name === app}
+              onClick={() => { setPlaying(false); setPrediction(null); setApp(name); setStep(-1); }}>{name}</button>
+          ))}</div>
+        </fieldset>
+        <fieldset className="cf-lab-prediction">
+          <legend>What will Enter show?</legend>
+          <div className="cf-actions">
+            {(["New line", "Answer 10"] as const).map(choice =>
+              <button key={choice} type="button" aria-pressed={prediction === choice} disabled={step >= 0}
+                onClick={() => setPrediction(choice)}>{choice}</button>)}
+          </div>
+        </fieldset>
       </div>
-      <fieldset className="cf-lab-prediction">
-        <legend>What will Enter show?</legend>
-        <div className="cf-actions">
-          {(["New line", "Answer 10"] as const).map(choice =>
-            <button key={choice} type="button" aria-pressed={prediction === choice} disabled={step >= 0}
-              onClick={() => setPrediction(choice)}>{choice}</button>)}
+      <div className="cf-signal-stage" data-step={step} aria-label="Keyboard, computer and screen">
+        <div className="cf-signal-wire" aria-hidden="true"><span /></div>
+        <div className="cf-signal-node" data-active={step === 0}>
+          <div className="cf-signal-device cf-signal-keyboard">
+            <span aria-hidden="true" />
+            <button type="button" disabled={step >= 0} onClick={() => { setPlaying(false); setStep(0); }}
+              aria-label="Send Enter from the keyboard">Enter ↵</button>
+          </div>
+          <p><strong>Keyboard</strong><span>Input</span></p>
         </div>
-      </fieldset>
-      <LearningTrack stages={["Keyboard", "Active app", "Screen"]} active={step} token="Signal" />
-      <div className="cf-output-preview" aria-label={`${app} display`} data-lit={step === 2}>
-        <strong>{app} display</strong>
-        {app === "Writer"
-          ? <p className="cf-demo-writing">Museum{step >= 2 && <br />}<span className="cf-demo-caret" /></p>
-          : <p className="cf-calculation">{step >= 2 ? "10" : "7 + 3"}</p>}
+        <div className="cf-signal-node" data-active={step === 1}>
+          <div className="cf-signal-device cf-signal-computer">
+            <span aria-hidden="true" />
+            <strong>{app}</strong>
+          </div>
+          <p><strong>Computer</strong><span>Processing</span></p>
+        </div>
+        <div className="cf-signal-node" data-active={step === 2}>
+          <div className="cf-signal-device cf-signal-screen" aria-label={`${app} display`}>
+            <strong>{app} display</strong>
+            {app === "Writer"
+              ? <p className="cf-demo-writing">Museum{step === 2 && <br />}<span className="cf-demo-caret" /></p>
+              : <p className="cf-calculation">{step === 2 ? "10" : "7 + 3"}</p>}
+          </div>
+          <p><strong>Screen</strong><span>Output</span></p>
+        </div>
       </div>
-      <ol className="cf-flow">
-        {["Input", "Processing", "Output"].map((name, i) => <li key={name} data-active={i === step}>
-          <strong>{name}</strong><span>{i <= step ? lines[i] : "Waiting"}</span>
-        </li>)}
-      </ol>
-      <div className="cf-actions">
-        <button type="button" disabled={playing || step === 2} onClick={() => setStep(step + 1)}>{step < 0 ? "Press Enter" : "Next step"}</button>
-        <button type="button" className="cf-play-action" disabled={playing} onClick={() => { setStep(0); setPlaying(true); }}>
-          {playing ? "Signal travelling…" : "Play the whole signal"}
-        </button>
-        <button type="button" disabled={step < 0} onClick={() => { setPlaying(false); setPrediction(undefined); setStep(-1); }}>Try again</button>
+      <div className="cf-signal-controls">
+        <div className="cf-actions">
+          <button type="button" disabled={running || step === 2} onClick={() => { setPlaying(false); setStep(step + 1); }}>
+            {step < 0 ? "Press Enter" : "Next step"}
+          </button>
+          <button type="button" className="cf-play-action" disabled={running} onClick={() => { setStep(0); setPlaying(true); }}>
+            {running ? "Signal travelling…" : "Play the whole signal"}
+          </button>
+          <button type="button" disabled={step < 0} onClick={() => { setPlaying(false); setPrediction(null); setStep(-1); }}>Try again</button>
+        </div>
+        <p className="cf-result" role="status">{step < 0 ? "Predict the output before pressing Enter." : lines[step]}
+          {step === 2 && prediction && (prediction === actual ? " Your prediction matched." : ` You predicted “${prediction}”. Switch apps to find when that happens.`)}
+        </p>
       </div>
-      <p className="cf-result" role="status">{step < 0 ? "Predict the output before pressing Enter." : lines[step]}
-        {step === 2 && prediction && (prediction === actual ? " Your prediction matched." : ` You predicted “${prediction}”. Switch apps to find when that happens.`)}
-      </p>
+      <details className="cf-model-note">
+        <summary>What does the glow mean?</summary>
+        <p>The glow shows the direction the signal travels. A real wired keyboard sends a pattern of electrical signals. The model slows the journey down so you can follow it.</p>
+      </details>
     </div>
   );
 }

@@ -1,19 +1,21 @@
 import type { FoundationLesson } from "@/data/foundations";
 import { teachingSupport } from "@/data/course/teaching";
 import { unitOneTeaching } from "@/data/unitOne";
+import type { OnlineLesson } from "@/data/unitOneOnline";
 
 const timePlan = [
   ["5 min", "Recall"], ["25 min", "Theory and visual explanation"], ["7 min", "Worked example"],
   ["5 min", "Quiz"], ["14 min", "Practice"], ["4 min", "Exit check"],
 ];
 
-export function TeacherGuide({ lesson, lessonNumber }: { lesson: FoundationLesson; lessonNumber: number }) {
+export function TeacherGuide({ lesson, lessonNumber, online }: { lesson: FoundationLesson; lessonNumber: number; online?: OnlineLesson }) {
   const support = unitOneTeaching[lessonNumber] ?? teachingSupport[lessonNumber];
   return <details className="cf-teacher">
     <summary>Teacher guide · 60 minutes</summary>
-    <dl className="cf-pacing">{timePlan.map(([time, label]) => <div key={label}><dt>{time}</dt><dd>{label}</dd></div>)}</dl>
+    <dl className="cf-pacing">{timePlan.map(([time, label]) => <div key={label}><dt>{time}</dt>
+      <dd>{online && label === "Exit check" ? "Homework briefing" : label}</dd></div>)}</dl>
     <p><strong>Learning goal.</strong> {support?.goal ?? lesson.summary}</p>
-    {support && <p><strong>Prepare.</strong> {support.materials}</p>}
+    {online ? <p><strong>Screen share.</strong> {online.host}</p> : support && <p><strong>Prepare.</strong> {support.materials}</p>}
     <p><strong>Start.</strong> {lesson.opening} Ask two learners for predictions before showing the example.</p>
     <h3>Teach and check understanding · 25 minutes</h3>
     <ol className="cf-teacher-topics">{lesson.topics.map(topic => <li key={topic.title}>
@@ -29,6 +31,8 @@ export function TeacherGuide({ lesson, lessonNumber }: { lesson: FoundationLesso
     <p><strong>Independent task.</strong> {lesson.practice[1]}</p>
     <p><strong>Look for.</strong> {lesson.practice[2]}</p>
     {support && <p><strong>Extra challenge.</strong> {support.challenge}</p>}
-    <p><strong>Exit check.</strong> {lesson.exit}</p>
+    {online
+      ? <p><strong>Homework.</strong> Introduce “{online.homework.title}” and show what to hand in. Ask learners to share their work in the existing class channel or bring it to the next call.</p>
+      : <p><strong>Exit check.</strong> {lesson.exit}</p>}
   </details>;
 }

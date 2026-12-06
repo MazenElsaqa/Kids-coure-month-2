@@ -13,11 +13,11 @@ export const unitOneInvestigations: Record<number, [Observation, Observation, Ob
   2: [
     { label: "Find the focus", detail: "Clicking inside a text field puts the keyboard's attention there. Move the mouse away and type a letter. The letter still goes to that field because it has focus." },
     { label: "Spot the caret", detail: "The thin blinking line is the caret. Press Left once and it moves one position in the text. With no selection, a new letter goes where the caret is." },
-    { label: "Replace a selection", detail: "Holding Shift and pressing an arrow selects some text in many editors. Type now and your new text replaces the selection. Try this with a practice word and use Undo to see how the original comes back." },
+    { label: "Look at the keys", detail: "Find the keyboard in the photo. Then try holding Shift and pressing an arrow in the online draft to select text. Typing replaces the selection. Use Undo to get the original back.", image: { name: "online-typing", alt: "A learner resting both hands on a laptop keyboard" } },
   ],
   3: [
     { label: "Read the sound", detail: "The waveform is a drawing of how the sound signal changes over time. Zooming in changes what you see on the screen. It does not change what was recorded." },
-    { label: "Follow the system", detail: "The recording app asks the operating system to use the microphone and play sound. If the wrong microphone is selected, check the chosen input device before changing the recording itself." },
+    { label: "Start at the microphone", detail: "The microphone is the hardware that captures sound. Compare it with the waveform in the app. If the app receives no sound, check which input device the operating system has selected.", image: { name: "online-audio", alt: "A handheld recording microphone with a rounded metal grille" } },
     { label: "Find the saved work", detail: "The application is the tool. Your saved recording contains your data. You can close the app, open a compatible file later, and use the same editor again." },
   ],
   4: [
@@ -27,18 +27,18 @@ export const unitOneInvestigations: Record<number, [Observation, Observation, Ob
   ],
   5: [
     { label: "Pick the active window", detail: "The window with focus receives keyboard input. With a lesson tab and a notes window open, click your notes before you type. Check which title bar or control has the focus highlight." },
-    { label: "Hide your work safely", detail: "Minimize gets a window out of the way while its contents stay open. Use the taskbar, panel or dock to bring it back. Look for the icon or the app name." },
+    { label: "Compare another desktop", detail: "Find the row of app icons at the bottom of this desktop. It may be called a taskbar, dock or panel. When you minimize a window, look for its app icon or name to bring it back.", image: { name: "online-taskbar", alt: "An Xfce desktop with an app menu at the top and a row of app icons at the bottom" } },
     { label: "Close or resize", detail: "Maximize gives the same window more room. Close ends the window and may ask you to save. Try these actions in the practice desktop and check whether the note is still there." },
   ],
   6: [
     { label: "Start at a known folder", detail: "A folder holds files and may contain other folders. Start at a folder you recognize, such as My Projects, then open each folder in order." },
     { label: "Read the breadcrumb", detail: "The location bar shows where the window is. My Projects › Maps › Archive describes a route into two nested folders. A second window can show a different location at the same time." },
-    { label: "Check the full path", detail: "Two folders can contain Map.txt because the full paths differ. Compare the location bar before opening or saving so you keep the expected copy." },
+    { label: "Compare two windows", detail: "Each file manager window has its own location bar. Two folders can both contain Map.txt. Check the folder route above the icons before opening or saving the map.", image: { name: "online-file-manager", alt: "Two Thunar file manager windows with different folder contents and location bars" } },
   ],
   7: [
-    { label: "Choose Copy", detail: "Copy makes another file at the destination and keeps the source. To check, count one file on the laptop and one on the USB drive. Editing the copy later does not edit the original." },
+    { label: "Choose Copy", detail: "Copy makes another file at the destination and keeps the source. If you copy a file to a USB drive, you can count one on the laptop and one on the drive." },
     { label: "Choose Move", detail: "Move changes where the file lives. Look for it in the new folder, then check that it is no longer in the original one. This is useful when you are organizing files instead of keeping a backup." },
-    { label: "Check the name", detail: "Rename changes how the file is labelled. Its contents stay the same. Search for the new name, then reopen the file to check that you found the expected version." },
+    { label: "Connect a USB device", detail: "Find the connector going into the laptop. When a USB drive is connected, it can become another place to store a file. Copy keeps the source and adds a second file to the destination.", image: { name: "online-usb", alt: "Close-up of a hand plugging a USB connector into a laptop" } },
   ],
   8: [
     { label: "Follow the instruction", detail: "The CPU follows the program's instructions. In the score model it adds one to the value being used right now. That action alone does not save an updated file." },
@@ -51,8 +51,8 @@ export const unitOneInvestigations: Record<number, [Observation, Observation, Ob
     { label: "Open a saved copy", detail: "Downloading creates a local file. Use the downloads list to find where it landed. Close the resource tab, then open the file from that folder to prove that it is a separate copy." },
   ],
   10: [
-    { label: "Read the title", detail: "A visitor should be able to identify the object quickly. Compare the close-up label with a gallery view. A short title and a useful fact are enough to tell someone where to start.", image: { name: "museum-label", alt: "A museum gallery with several exhibits a visitor can explore" } },
+    { label: "Read the title", detail: "A visitor should be able to identify the object quickly. Read the title in the close-up. A short title and a useful fact tell someone where to start." },
     { label: "Save the label", detail: "Write your own label and save it in the Museum Mission folder with the agreed name. Close the editor to make sure you are looking for the saved version rather than an open draft." },
-    { label: "Test with a partner", detail: "Tell a partner the folder and filename without opening the file for them. Ask them to read the title and fact. If they find a different copy, check the path and the saved version together." },
+    { label: "Imagine a visitor", detail: "Pick a place in this gallery for your label. During the call, tell a classmate the folder and filename of the practice label. Ask them to find it and read the title and fact.", image: { name: "museum-label", alt: "A museum gallery with several exhibits a visitor can explore" } },
   ],
 };

@@ -76,11 +76,11 @@ function shuffled(length: number, seed: number, index: number) {
   return result;
 }
 
-export function LessonQuiz({ question, index, total, quiz, onReview }: {
-  question: Question; index: number; total: number; quiz: Quiz; onReview: () => void;
+export function LessonQuiz({ question, index, total, quiz, onReview, showHint = false }: {
+  question: Question; index: number; total: number; quiz: Quiz; onReview: () => void; showHint?: boolean;
 }) {
   const { attempt, begin, answer } = quiz;
-  const [, choices, correct, feedback] = question;
+  const [, choices, correct, feedback, hint] = question;
   const selected = attempt.answers[index];
   const answered = validChoice(selected, question);
   const isCorrect = selected === correct;
@@ -89,13 +89,14 @@ export function LessonQuiz({ question, index, total, quiz, onReview }: {
     if (!attempt.seed) begin();
   }, [attempt.seed, begin]);
 
-  return <div className="cf-quiz cf-exam" data-exam>
+  return <div className="cf-quiz cf-exam" data-exam data-compact={showHint}>
     <ScoreCard quiz={quiz} total={total} />
     <div className="cf-exam-progress">
       <span className="cf-kicker">Question {index + 1} of {total}</span>
-      <span>{quiz.answered} / {total} answered</span>
+      {!showHint && <span>{quiz.answered} / {total} answered</span>}
       <progress value={quiz.answered} max={total} aria-label="Quiz questions answered" />
     </div>
+    {showHint && hint && !answered && <details className="cf-quiz-hint" key={index}><summary>Need a hint?</summary><p>{hint}</p></details>}
     <div className="cf-choices" role="group" aria-label="Answer choices">
       {attempt.seed > 0 && shuffled(choices.length, attempt.seed, index).map((position, i) => {
         const picked = selected === position;
@@ -120,8 +121,8 @@ export function LessonQuiz({ question, index, total, quiz, onReview }: {
   </div>;
 }
 
-export function QuizReview({ questions, quiz, goToQuestion }: {
-  questions: Question[]; quiz: Quiz; goToQuestion: (index: number) => void;
+export function QuizReview({ questions, quiz, goToQuestion, distinguishProgress = false }: {
+  questions: Question[]; quiz: Quiz; goToQuestion: (index: number) => void; distinguishProgress?: boolean;
 }) {
   const { attempt } = quiz;
   const complete = quiz.firstBlank < 0;
@@ -147,7 +148,8 @@ export function QuizReview({ questions, quiz, goToQuestion }: {
       </ol>
       <button type="button" onClick={() => { quiz.retry(); goToQuestion(0); }}>Try quiz again</button>
     </> : <>
-      <p>Each question has equal weight. Answer the remaining questions to complete your quiz.</p>
+      <p>{distinguishProgress ? "Your quiz is in progress. Each question has equal weight. Answer the remaining questions to see your final result."
+        : "Each question has equal weight. Answer the remaining questions to complete your quiz."}</p>
       <ol className="cf-question-grid" aria-label="Check your answers">
         {questions.map((question, index) => <li key={index}><button type="button" onClick={() => goToQuestion(index)}>
           Q{index + 1} · {!validChoice(attempt.answers[index], question) ? "Unanswered"

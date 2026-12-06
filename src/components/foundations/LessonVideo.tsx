@@ -19,6 +19,11 @@ export function LessonVideo({ video }: { video: {
         <div><p>{video.title}</p><span>{video.channel}</span></div>
         <button type="button" className="cf-primary" onClick={() => setPlaying(true)}>Play lesson video</button>
       </div>}
+    {video.end !== undefined && <p className="cf-clip-time">Class excerpt {formatTime(video.start ?? 0)}–{formatTime(video.end)}. Stop at the end time on YouTube.</p>}
     <a className="cf-link" href={original} target="_blank" rel="noreferrer">Open video on YouTube ↗</a>
   </div>;
+}
+
+function formatTime(seconds: number) {
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }

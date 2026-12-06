@@ -1,12 +1,13 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import credits from "@/data/foundationCredits.json";
 
-export function Photo({ name, label, priority = false, expandable = false }: { name: string; label: string; priority?: boolean; expandable?: boolean }) {
+export function Photo({ name, label, priority = false, expandable = false, focus }: { name: string; label: string; priority?: boolean; expandable?: boolean; focus?: string }) {
   const credit = credits[name as keyof typeof credits];
   if (!credit) return null;
   return (
     <figure className="cf-photo">
-      <div className="cf-photo-frame">
+      <div className="cf-photo-frame" data-focused={Boolean(focus)} style={focus ? { "--photo-focus": focus } as CSSProperties : undefined}>
         <Image alt={label} src={`/foundations/${name}.webp`} fill priority={priority}
           sizes="(max-width: 48rem) 92vw, 48vw" />
       </div>

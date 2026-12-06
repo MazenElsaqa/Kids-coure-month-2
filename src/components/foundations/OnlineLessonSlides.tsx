@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import type { OnlineLesson } from "@/data/unitOneOnline";
 import { Photo } from "./Photo";
+import { unitOneTopicVisuals } from "@/data/unitOneTopicVisuals";
+import { topicExperiment } from "./TopicExperiments";
 
 type TheoryProps = {
   title: string;
@@ -11,34 +13,41 @@ type TheoryProps = {
   example: string;
   picture?: string;
   steps?: string[];
-  showDemo: () => void;
+  lessonNumber: number;
+  topicIndex: number;
+  showDemo: (id: string) => void;
 };
 
-export function OnlineTheory({ title, idea, example, picture, steps, showDemo }: TheoryProps) {
-  const [index, setIndex] = useState(0);
-  const exampleLine = steps?.[index];
-  const route = exampleLine?.split(" → ");
+export function OnlineTheory({ title, idea, example, picture, steps, lessonNumber, topicIndex, showDemo }: TheoryProps) {
+  const [selected, setSelected] = useState<number>();
+  const visual = unitOneTopicVisuals[lessonNumber]?.[topicIndex];
+  const image = visual?.photo ?? (picture ? { name: picture, label: title, look: "" } : undefined);
+  const target = visual?.activity ?? "teach-example";
+  const liveModel = topicExperiment(lessonNumber, topicIndex);
+  const label = target === "activity" ? "Try the controls" : target === "device-guide" ? "Compare real devices"
+    : target === "study" ? "Read the worked example" : "Try the live example";
 
   return <div className="cf-online-theory">
-    <p className="cf-online-idea">{idea}</p>
-    {picture && <Photo name={picture} label={title} expandable />}
-    {steps && route && <div className="cf-idea-board" data-lab>
-      <p className="cf-idea-display" aria-live="polite">
-        {route.length > 1 ? <strong className="cf-idea-path" key={index}>{route.map((node, i) =>
-          <span key={i}>{i > 0 && <span className="cf-idea-arrow"> → </span>}{node}</span>)}</strong>
-          : <strong key={index}>{exampleLine}</strong>}
-      </p>
-      {steps.length > 1 && <div className="cf-idea-controls">
-        <button type="button" disabled={index === 0} onClick={() => setIndex(index - 1)}>← Back</button>
-        <span>{index + 1} / {steps.length}</span>
-        <button type="button" onClick={() => setIndex((index + 1) % steps.length)}>
-          {index + 1 === steps.length ? "Start again ↺" : "Reveal next →"}
-        </button>
+    <div className="cf-theory-summary">
+      <p className="cf-online-idea">{idea}</p>
+      <button type="button" onClick={() => showDemo(target)}>{label} →</button>
+    </div>
+    <div className="cf-theory-visual" data-has-photo={Boolean(image)}>
+      {image && <div className="cf-theory-photo">
+        <Photo name={image.name} label={image.label} expandable />
+        {image.look && <p className="cf-image-focus"><strong>Look for</strong> {image.look}</p>}
       </div>}
-    </div>}
-    <div className="cf-online-example">
-      <p>{example}</p>
-      <button type="button" onClick={showDemo}>Open the live demonstration →</button>
+      <div className="cf-theory-model">
+        {!liveModel && steps && steps.length > 0 && <ol className="cf-concept-board" data-arrangement={visual?.arrangement ?? "sequence"} aria-label={title}>
+          {steps.map((line, index) => <li key={line}>
+            <button type="button" aria-pressed={selected === index} onClick={() => setSelected(index)}>
+              {line.split(" → ").map((part, position) => <span key={position}>{position > 0 && <span className="cf-idea-arrow"> → </span>}{part}</span>)}
+            </button>
+          </li>)}
+        </ol>}
+        <p className="cf-online-example">{example}</p>
+        {liveModel}
+      </div>
     </div>
   </div>;
 }

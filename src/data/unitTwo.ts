@@ -16,7 +16,7 @@ type TheoryModel = {
   cells: [label: string, value: string][];
 };
 
-export type UnitTwoPresentation = {
+export type LessonPresentation = {
   title: string;
   photos: [ImageClue, ImageClue];
   theory: TheoryModel[];
@@ -28,7 +28,7 @@ const sequence = (...cells: TheoryModel["cells"]): TheoryModel => ({ layout: "se
 const compare = (...cells: TheoryModel["cells"]): TheoryModel => ({ layout: "compare", cells });
 const grid = (...cells: TheoryModel["cells"]): TheoryModel => ({ layout: "grid", cells });
 
-export const unitTwoLessons: Record<number, UnitTwoPresentation> = {
+export const unitTwoLessons: Record<number, LessonPresentation> = {
   11: {
     title: "Find the parts that switch and show a signal",
     photos: [

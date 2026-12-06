@@ -418,5 +418,77 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Raspberry-Pi-2-Bare-BR.jpg",
     "licenseUrl": ""
+  },
+  "network-router": {
+    "artist": "Weihao Chiu",
+    "source": "https://commons.wikimedia.org/wiki/File:D-Link_DI-524.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "network-ethernet": {
+    "artist": "Wikideas1",
+    "source": "https://commons.wikimedia.org/wiki/File:Ethernet_connector.webp",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "network-earpiece": {
+    "artist": "CIA MAN275",
+    "source": "https://commons.wikimedia.org/wiki/File:Plantronics_Voyager_Legend.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "network-speaker": {
+    "artist": "Pittigrilli",
+    "source": "https://commons.wikimedia.org/wiki/File:JBL_GO2_Bluetooth_speaker_00_10_27_681000.jpeg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "network-switch": {
+    "artist": "Dsimic",
+    "source": "https://commons.wikimedia.org/wiki/File:Cisco_small_business_SG300-28_28-port_Gigabit_Ethernet_rackmount_switch.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "network-ship": {
+    "artist": "David Monniaux",
+    "source": "https://commons.wikimedia.org/wiki/File:France_Telecom_Marine_Rene_Descartes_p1150247.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "network-browser": {
+    "artist": "Totalaero",
+    "source": "https://commons.wikimedia.org/wiki/File:Chromium_%28web_browser%29.png",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "network-search": {
+    "artist": "Mplungjan",
+    "source": "https://commons.wikimedia.org/wiki/File:Google_search_result_for_Magic_Flute_opera.png",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "network-server": {
+    "artist": "Victor Grigas",
+    "source": "https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_35.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "network-first-server": {
+    "artist": "Coolcaesar",
+    "source": "https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "network-room": {
+    "artist": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "source": "https://commons.wikimedia.org/wiki/File:IBMPortableModularDataCenter.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "network-adapter": {
+    "artist": "Paowee",
+    "source": "https://commons.wikimedia.org/wiki/File:TP-Link_Archer_T2UB_Nano_dongle_plugged_in_to_a_computer.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   }
 }

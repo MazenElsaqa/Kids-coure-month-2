@@ -355,5 +355,68 @@
     "license": "CC BY 2.5",
     "source": "https://commons.wikimedia.org/wiki/File:Shure_SM58.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+  },
+  "digital-switch": {
+    "title": "DIP switch 01 Pengo.jpg",
+    "artist": "Peter Halasz. (User:Pengo)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DIP_switch_01_Pengo.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "digital-terminal": {
+    "title": "DEC VT100 terminal.jpg",
+    "artist": "Jason Scott",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DEC_VT100_terminal.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "digital-cat": {
+    "title": "Cat03.jpg",
+    "artist": "Fir0002",
+    "license": "GFDL 1.2",
+    "source": "https://commons.wikimedia.org/wiki/File:Cat03.jpg",
+    "licenseUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html"
+  },
+  "digital-cpu": {
+    "title": "Intel 4004.jpg",
+    "artist": "Original uploader was LucaDetomi at it.wikipedia",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Intel_4004.jpg",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "digital-led": {
+    "title": "Red LED.jpg",
+    "artist": "Mister rf",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_LED.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "digital-calculator": {
+    "title": "Calculator.jpg",
+    "artist": "Jorge Franganillo",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Calculator.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "digital-keyboard": {
+    "title": "IBM Model M.png",
+    "artist": "Raymangold22",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:IBM_Model_M.png",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "digital-camera": {
+    "title": "Canon EOS 300D.jpg",
+    "artist": "The original uploader was Céréales Killer at French Wikipedia.",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Canon_EOS_300D.jpg",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "digital-board": {
+    "title": "Raspberry-Pi-2-Bare-BR.jpg",
+    "artist": "Evan-Amos",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Raspberry-Pi-2-Bare-BR.jpg",
+    "licenseUrl": ""
   }
 }

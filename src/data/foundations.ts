@@ -27,7 +27,7 @@ export type FoundationLesson = {
   lab: "hardware" | "controls" | "software" | "io" | "desktop" | "save" | "manage" | "memory" | "browser" | "mission" | "course";
   course?: {
     model: ModelStep[];
-    widget?: "bits" | "binary" | "ascii" | "pixels" | "packets" | "flowchart" | "sequence";
+    widget?: "packets" | "flowchart" | "sequence";
     diagram: string;
     screenshot?: string;
     code?: string;

@@ -44,3 +44,67 @@ export const networks = [
   ["Pick one local task and one online task in the lab.", "Use an approved classroom setup or a role-play to simulate losing the outside connection.", "Explain what you would check before sending a file to a class service."],
   [q("Does an installed app always work offline?", "No", "Yes", "Only on Monday", 0, "An installed app can still need a service."),q("A saved image opens but a fresh page fails. Check what?", "Image colour", "Connection or site", "Mouse shape", 1, "Local storage can work while the online connection fails."),q("What should you check before uploading?", "Only the file size", "Only the date", "File and destination", 2, "Check what you send and who should receive it.")], "Give one local check and one online check for an app problem.", {photo:"desktop-ui"}),
 ];
+
+const additions = [
+  {
+    concepts: [
+      ["Switch, access point and router", "One box can do three jobs.", "A switch joins wired devices on a local network. An access point joins wireless devices to that network. A router links different networks. At home these jobs often share one box; in a school they may be separate.", "Point to the job that still lets a wireless laptop reach a wired printer."],
+      ["Find the link that failed", "Change one connection and run two checks.", "A local printer needs the laptop and printer to share a reachable network, and the printer must be on. A new public page also needs a working connection out of that network. Comparing the tasks helps you find where the problem is.", "Switch off only the outside link and try both tasks."],
+    ],
+    practice: ["Connect the laptop by Wi-Fi and run both tasks.", "Switch off the outside link. Retest printing and the fresh website. Then try Ethernet with the outside link still off.", "Disconnect the laptop entirely. Explain why this time the local printer also stops."],
+    quiz: [q("The website stopped opening but the local printer works. Which check comes next?", "Rename the drawing", "Check the outside link", "Change the printer ink", 1, "The local path already worked. Check the connection used only by the website."),
+      q("A classroom access point lets a tablet join by radio. Where is the tablet first connected?", "The local network", "Every website", "A cellular tower", 0, "Wi-Fi connects it to this local network first.")],
+  },
+  {
+    concepts: [
+      ["Discovery, pairing and connection", "Seeing a name is just the first step.", "Discovery lists a nearby device. Pairing sets up information the devices can use to recognize each other. A paired device may be powered off and disconnected. On some devices you can compare a name and a matching code before confirming.", "Read the classroom device label before choosing the matching pairing request."],
+      ["Two links during streaming", "Fetching music and playing it are separate jobs.", "An online service can send a song over the internet to the laptop, then the laptop sends audio over Bluetooth. A saved song already lives on the laptop, so the second link can work by itself. If the headset is out of range, the first link may still work.", "Say which link you would check if a downloaded song plays through the laptop speaker."],
+    ],
+    practice: ["Compare both device labels and pair only the teacher's unit, 42.", "Play the saved sound before changing the audio output. Select Lab Speaker · 42 and play it again.", "Explain what pairing changed, then name the separate change that sent sound to the speaker."],
+    quiz: [q("A device is paired but turned off. What can be true?", "It is still sending audio", "Its battery is never used", "It is remembered but not connected", 2, "A stored pairing does not guarantee a live connection."),
+      q("The headset works with a saved song. What additional link might streaming require?", "Internet access", "A USB printer", "A second headset", 0, "The app still has to fetch audio from its streaming service.")],
+  },
+  {
+    concepts: [
+      ["Routes can differ", "Routers forward toward a destination.", "A route is the path through links and networking equipment. Internet traffic can go through buildings and across oceans. When a path changes, a different route can be available. There may also be no reachable path for a while.", "Send one piece through the north route and one through the south route."],
+      ["A model of reliable delivery", "Missing and out-of-order pieces are different problems.", "In our numbered model, a receiver can put pieces back in order and detect an empty slot. Some transport protocols handle missing data by sending it again. Other systems can accept a missing piece. The practice routes are choices for this model; real routers make forwarding decisions.", "Let one link fail. Retry the missing piece using the working path."],
+    ],
+    practice: ["Send packet 2 first. Read the arrival order and identify the empty slot.", "Turn off the north link, select that route and send packet 1. Compare the arrival list before and after.", "Send packet 1 by the south route. Read the whole word and explain how delivery order differs from message order."],
+    quiz: [q("Packet 2 arrives before packet 1. Which should the receiver read first once both arrive?", "The most recent packet", "The first-numbered piece", "Whichever took the shorter route", 1, "The message order comes from the sequence information."),
+      q("The receiver has piece 2 but slot 1 is empty. What do we know?", "The message was printed", "It arrived in full", "Piece 1 has not been recorded", 2, "An empty slot is evidence that the receiver still lacks that piece.")],
+  },
+  {
+    concepts: [
+      ["The web uses the internet", "The internet carries data for many services.", "The web is a system of pages and resources that browsers request and display. Other internet services, such as many online games and voice calls, can use the same network without being web pages. Search helps locate pages on the web.", "Give one example of using the internet outside a browser."],
+      ["Check where a result leads", "Read the actual host and path.", "The host tells you which site you are contacting. The path can identify a particular page on it. A result title can be similar to the site you wanted even if its host is different. Use teacher-provided links for class work and ask if an unfamiliar page requests information.", "Compare museum.example/rocks with shop.example/rocks."],
+    ],
+    practice: ["Open museum.example/dinosaurs directly and point out its host and path.", "Search the practice index for museum and follow the rocks result.", "Say what changed in the address and what stayed the same. Explain why the result list was a separate page."],
+    quiz: [q("Which pair is on the same host?", "museum.example/rocks and museum.example/dinosaurs", "museum.example/rocks and shop.example/rocks", "shop.example and museum.example", 0, "The text before the first slash after the hostname is museum.example in both addresses."),
+      q("A title says Museum but the link leads to an unfamiliar host. What is the next classroom step?", "Enter your details", "Ignore the address", "Check the teacher's link", 2, "Verify the destination before using an unfamiliar result.")],
+  },
+  {
+    concepts: [
+      ["Finding the server", "A host name usually needs an address lookup.", "When needed, the browser or device uses DNS to look up network addresses for a name, such as museum.example in our model. It may reuse a stored answer and a connection. The site path describes what to request after reaching the service.", "Say which part of museum.example/rocks is looked up and which part describes the page."],
+      ["Read what the browser learned", "A reply and a failed trip give different clues.", "HTTP is the set of rules for these requests and responses. A 200 response can report that a request succeeded. A 404 response says the server could not provide the resource at that address. Being offline can prevent any reply. Our model starts after address lookup.", "Compare the browser view after a missing page with a missing picture."],
+    ],
+    practice: ["Step through Complete page. Name the sender and receiver of each request and response.", "Compare Missing image with Missing page. Note whether the main heading appears in both cases.", "Run Offline and explain why there is no 404 response."],
+    quiz: [q("Which service usually helps find a network address for a host name?", "Bluetooth", "DNS", "The printer queue", 1, "DNS can help the device look up where the host can be reached."),
+      q("Which outcome proves a web server replied in our model?", "Laptop is offline", "A blank screen by itself", "A 404 for the picture", 2, "A 404 is a response. An offline connection can prevent a response.")],
+  },
+  {
+    concepts: [
+      ["Save, sync and share", "These actions have different destinations.", "Saving can store a copy on the device. Sync keeps copies or changes up to date across a service and devices when allowed. Sharing gives other people or a service access. Some apps keep edits queued while offline; read the task's status to see what actually happened.", "Compare a design labelled Saved locally with a design labelled Uploaded."],
+      ["Choose what you send and who receives it", "Check both the file and its destination.", "A public link and a class assignment have different audiences. Look at the contents and filename before sharing, and ask the teacher if the audience is unclear. Use invented practice material here. The activity never reads or sends a personal file.", "Find the approved classroom destination before using the simulated send button."],
+    ],
+    practice: ["Turn off the outside connection. Open the saved project and try submitting it to class.", "Reconnect. Try the practice file with the unknown link, then with the approved class assignment.", "Explain what blocked each attempt. Point to the evidence that the final simulated upload reached class."],
+    quiz: [q("Your project says Saved locally. Can the teacher see it through the class service yet?", "Yes, always", "Only if the screen is bright", "Check whether a separate upload or sync succeeded", 2, "A local save does not establish that the class service received it."),
+      q("You are online and an unknown public form asks for a private file. What should you do?", "Stop and check with the teacher", "Send it to check the connection", "Use the same form twice", 0, "A working connection does not make a destination appropriate.")],
+  },
+] satisfies { concepts: import("./spec").Concept[]; practice: import("./spec").CourseSpec["practice"]; quiz: ReturnType<typeof q>[] }[];
+
+export const enhancedNetworks = networks.map((base, i) => ({
+  ...base,
+  concepts: [...base.concepts, ...additions[i].concepts],
+  practice: additions[i].practice,
+  quiz: [...base.quiz, ...additions[i].quiz],
+}));

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { FoundationLesson } from "@/data/foundations";
-import type { ImageClue, UnitTwoPresentation } from "@/data/unitTwo";
+import type { ImageClue, LessonPresentation } from "@/data/unitTwo";
 import { Photo } from "./Photo";
 import { SignalLab, NumberLab } from "./DigitalSignals";
 import { EncodingLab } from "./DigitalEncoding";
@@ -22,7 +22,7 @@ export function DigitalLab({ number, demonstration = false }: { number: number; 
 
 export function DigitalTheory({ topic, model, rgb = false, onExample }: {
   topic: FoundationLesson["topics"][number];
-  model: UnitTwoPresentation["theory"][number];
+  model: LessonPresentation["theory"][number];
   rgb?: boolean;
   onExample: () => void;
 }) {
@@ -42,7 +42,7 @@ export function DigitalTheory({ topic, model, rgb = false, onExample }: {
   </div>;
 }
 
-export function DigitalPhotos({ photos }: { photos: UnitTwoPresentation["photos"] }) {
+export function DigitalPhotos({ photos }: { photos: LessonPresentation["photos"] }) {
   const [selected, setSelected] = useState(0);
   const [marked, setMarked] = useState(false);
   const [zoom, setZoom] = useState(false);

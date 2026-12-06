@@ -1,12 +1,12 @@
 import { foundationLessons, foundationsPath, type FoundationLesson } from "../foundations";
 import { roadmapUnits } from "../learningPath";
 import { digital } from "./digital";
-import { networks } from "./networks";
+import { enhancedNetworks } from "./networks";
 import { thinking } from "./thinking";
 import { scratchLessons } from "./scratch";
 import { pythonLessons } from "./python";
 
-const specs = [...digital, ...networks, ...thinking, ...scratchLessons, ...pythonLessons];
+const specs = [...digital, ...enhancedNetworks, ...thinking, ...scratchLessons, ...pythonLessons];
 const roadmap = roadmapUnits.flatMap(unit => unit.lessons.map(title => ({ title, unit })));
 const total = roadmap.length;
 
@@ -29,7 +29,7 @@ export function getCourseLesson(number: number) {
     opening: spec.opening,
     topics: spec.concepts.map(([title, slide, notes, example], i) => ({
       title, slide, notes, example,
-      ...(i === 0 && spec.photo ? { picture: spec.photo } : entry.unit.number === 2 ? {} : { diagram: [title, spec.model[i][0], spec.model[i][1]] }),
+      ...(i === 0 && spec.photo && entry.unit.number !== 3 ? { picture: spec.photo } : entry.unit.number === 2 || entry.unit.number === 3 ? {} : { diagram: [title, spec.model[i][0], spec.model[i][1]] }),
     })),
     watch: {
       title: `Watch · ${entry.title}`,

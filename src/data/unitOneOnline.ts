@@ -19,7 +19,7 @@ export const unitOneOnline: Record<number, OnlineLesson> = {
     host: "Share the workstation photos first. Ask learners to point with their own finger or name the device in chat. Then share the simulated station and connect one device at a time.",
     practice: [
       "In the browser activity, build a station where you can type a label and show an image. Use drag or tap the devices.",
-      "Add the device needed to record a voice. Check the station and change one choice if needed.",
+      "Switch to Record a guide. Predict the additional part, connect it and check whether the station can record.",
       "Show the connected station and explain one device that sends information and one that presents a result.",
     ],
     homework: {
@@ -27,11 +27,11 @@ export const unitOneOnline: Record<number, OnlineLesson> = {
       minutes: 12,
       steps: [
         "Draw a computer setup for recording a story. Use paper, a drawing app, or the station in the activity as your starting point.",
-        "Label the keyboard, screen, microphone and the part that runs the recording app. Show where two of the parts connect.",
+        "Label the keyboard, monitor, microphone and computer. Draw an arrow from the microphone to the computer and a second arrow from the computer to the screen.",
         "Add a speech bubble explaining which device your voice reaches first and where you would see the recording.",
       ],
       deliverable: "One drawing, digital postcard or annotated activity screenshot.",
-      check: "A friend can use your labels to find where sound goes in and where the recording appears.",
+      check: "Check four labels, two arrows and a note that says the microphone captures sound and the screen displays the recording.",
     },
   },
   2: {
@@ -39,7 +39,7 @@ export const unitOneOnline: Record<number, OnlineLesson> = {
     host: "Enlarge the draft before screen sharing. Move the pointer away after placing the caret. Have learners predict where the next letter will appear.",
     practice: [
       "Focus the draft in the browser activity. Put the caret at the missing letter, then fix Orbit Museum.",
-      "Press Enter after the title and write one short fact. Move the Practice file into the folder using drag or the button.",
+      "Press Enter after the title and write one short fact. Open the extra controls, click the exhibit card once, then open it and scroll. Try moving the practice file.",
       "Explain the difference between moving the caret and changing the letters. Point to which action moved the file.",
     ],
     homework: {
@@ -51,15 +51,15 @@ export const unitOneOnline: Record<number, OnlineLesson> = {
         "Add two notes about the keys you would use. Say which key moves the caret and which adds a new line.",
       ],
       deliverable: "A before-and-after drawing, a short text with notes, or two cropped screenshots.",
-      check: "Your correction and the start of the second line are easy to find.",
+      check: "Check the corrected title and the new line. Explain that an arrow key moves the caret and Enter starts a new line.",
     },
   },
   3: {
-    cue: "Follow a clap from the microphone to a recording you can save.",
+    cue: "Follow one or two taps through the recorder. Predict what happens when the app is denied microphone access.",
     host: "Use the waveform screenshot and the recording simulation on screen share. Invite learners to mime a clap and predict the next stage. The activity works without microphone permission.",
     practice: [
       "Use the recording booth to match the microphone, operating system, recording app and recording file to their jobs.",
-      "Step through the recording. Pause at the waveform and describe what the app received and what Save creates.",
+      "Step through the recording. Compare the one-tap and two-tap waveforms. Export Story.wav and play the example.",
       "Swap two labels on purpose. Explain why they no longer match before correcting them.",
     ],
     homework: {
@@ -71,14 +71,14 @@ export const unitOneOnline: Record<number, OnlineLesson> = {
         "Circle the panel for the hardware and add one sentence about which item a friend would reopen to hear the recording.",
       ],
       deliverable: "A four-panel drawing or slide. You can also read your storyboard aloud in the next class.",
-      check: "The microphone, operating system, app and saved file each have their own job.",
+      check: "Give each part its own job. The microphone captures sound, the system lets the app use it, the app shows and exports the audio, and the exported file can be played.",
     },
   },
   4: {
     cue: "Choose Writer or Calculator. Predict the result, then send Enter.",
     host: "Ask learners to predict the result in chat before running the signal. Step through Keyboard, Computer and Screen, then swap apps and repeat the same key.",
     practice: [
-      "In the device guide, choose a device for a video call. Explain what goes into the computer and what comes out.",
+      "Trace Enter in both apps first. Then open Classify the devices and choose a headset, a webcam and a touchscreen to compare their roles.",
       "Run Enter in Writer and Calculator. Step through the signal and record the result for each app.",
       "Tell the class what stayed the same and what changed. Include what the app did between the key and screen.",
     ],
@@ -91,14 +91,14 @@ export const unitOneOnline: Record<number, OnlineLesson> = {
         "Add one alternative input and predict how the result would change. For a library scanner, try a code the app cannot read.",
       ],
       deliverable: "One illustrated signal journey with arrows and a second prediction.",
-      check: "The middle panel explains a job done by the program, such as looking up a title.",
+      check: "Both journeys show an input, a program action and a visible or audible result. For example, the program may look up a title or ask you to try again.",
     },
   },
   5: {
     cue: "Hide the Writer window. Find it on the taskbar and bring it back.",
     host: "Share the simulated desktop while keeping the call open. Ask learners where Writer went after Minimize and collect predictions in chat before restoring it.",
     practice: [
-      "Open Writer in the simulated desktop and type a short practice note. Minimize it and use the taskbar to bring it back.",
+      "Type a practice note in Writer. Open Calculator from the app menu, minimize Writer and use the taskbar to bring it back.",
       "Maximize and restore the window. Point to what changed and read the note to see what stayed the same.",
       "Close the simulation window and use its launcher to open it again. Explain how this differs from restoring an already open window.",
     ],
@@ -111,7 +111,7 @@ export const unitOneOnline: Record<number, OnlineLesson> = {
         "Write one sentence explaining what would be different if you used Close instead.",
       ],
       deliverable: "A three-panel comic or screenshot strip with a sentence underneath.",
-      check: "Your arrow leads from the taskbar to the same open window.",
+      check: "Show the same note before and after restore. Explain how Minimize keeps a window open and Close may ask you to save first.",
     },
   },
   6: {
@@ -119,7 +119,7 @@ export const unitOneOnline: Record<number, OnlineLesson> = {
     host: "Share the browser file manager. Let learners direct you by naming the next folder in chat. Make the breadcrumb large before asking which Map.txt is the exhibition route.",
     practice: [
       "Open Map.txt in Downloads, then open Map.txt in My Projects → Maps. Read each one.",
-      "Create Archive under Maps. Write a short hint, save Index.txt there, and leave the folder.",
+      "Create Archive under Maps. Use New Index.txt, write a hint, save it, and close the index editor.",
       "Return to Index.txt by following its full path. Read the hint to prove you reopened the saved copy.",
     ],
     homework: {
@@ -127,7 +127,7 @@ export const unitOneOnline: Record<number, OnlineLesson> = {
       minutes: 12,
       steps: [
         "Draw a folder tree or make practice folders in a place your teacher approves. Create two folders named Maps and Old Maps.",
-        "Put a paper or digital Map.txt in each folder. Give the two maps different titles inside.",
+        "Put a paper Map.txt in each folder, or use the supplied practice text file in the lab and make two digital copies. Give the two maps different titles inside.",
         "Write the path to the new map and a clue a classmate can use to check they found it.",
       ],
       deliverable: "One folder tree or two cropped screenshots, plus the path and the clue.",
@@ -139,8 +139,8 @@ export const unitOneOnline: Record<number, OnlineLesson> = {
     host: "Use only the practice files in the website. Ask learners to predict both folder counts in chat before choosing Copy or Move.",
     practice: [
       "Copy the practice file from Downloads to My Projects. Check the source and destination counts.",
-      "Rename a practice copy and compare its label before and after. Move a file and look at both folder counts again.",
-      "Put a practice file in Trash and use Restore. Explain how you know it returned to its folder.",
+      "Type Guide-draft as the new name, then open the copy to check its contents. Put it in Trash and restore it to My Projects.",
+      "Use Reset trial to return to one Guide.txt in Downloads. Run Move and compare both folder counts with Copy.",
     ],
     homework: {
       title: "Keep an original safe",
@@ -151,7 +151,7 @@ export const unitOneOnline: Record<number, OnlineLesson> = {
         "Start over and move Guide.txt instead. Record both folders again, then show a practice file going to Trash and being restored.",
       ],
       deliverable: "Two labelled before-and-after drawings or activity screenshots, with one Restore arrow or note.",
-      check: "Your evidence shows why Copy is the action to use when the original must stay.",
+      check: "Show both folder counts after Copy and Move. Show the renamed copy and point to the folder where Restore returned it.",
     },
   },
   8: {
@@ -159,7 +159,7 @@ export const unitOneOnline: Record<number, OnlineLesson> = {
     host: "Share the score model and point to CPU, RAM and storage before clicking. Use only the simulation for restarts so everyone stays in the call.",
     practice: [
       "Open the score, run Add 1, and predict what will reopen after a simulated restart without saving.",
-      "Test your prediction. Repeat with Save before the simulated restart, then reopen the score.",
+      "Reopen the first score. Switch to With Save to start from 10 again. Add 1, predict, save, restart and reopen.",
       "Compare the two results and tell the class which action changed storage.",
     ],
     homework: {
@@ -168,7 +168,7 @@ export const unitOneOnline: Record<number, OnlineLesson> = {
       steps: [
         "Open the score in the activity and add 1. Predict the number you will see after a restart without Save.",
         "Test it. Repeat with Save before the simulated restart. Write down the actual number after each reopening.",
-        "Make two rows for the two trials. In each row, underline the number that was in storage when you restarted.",
+        "Copy the two rows from Restart results. Include the starting value, your prediction, the saved value before restart and what reopened in both trials.",
       ],
       deliverable: "A two-row prediction and results table on paper or in a message, with a sentence about Save.",
       check: "Your table shows when the CPU changed the working score and when storage changed.",
@@ -178,9 +178,9 @@ export const unitOneOnline: Record<number, OnlineLesson> = {
     cue: "Download the Moon card, switch tabs, and find the saved copy again.",
     host: "Share the practice browser first so learners can try without downloading. If demonstrating the real file, share just the relevant window and open the provided Moon card.",
     practice: [
-      "Open the Moon card tab in the browser activity. Point to the address bar and say what switching tabs will do.",
-      "Run the practice download and find the file in the Downloads panel. Return to the first tab and check again.",
-      "If your device allows downloads, use the provided real file link and open it from Downloads. Otherwise show the same journey in the practice browser.",
+      "Open Resource page. Find the address bar, then choose the source that matches the teacher’s expected resource.",
+      "Download in the model. Close the resource tab, open the copy from Downloads and say why the site still has its original.",
+      "Move the copy to My Projects and open it there. Try the practice upload, or download the real image if your device allows it.",
     ],
     homework: {
       title: "Deliver the Moon Observer Card",
@@ -198,7 +198,7 @@ export const unitOneOnline: Record<number, OnlineLesson> = {
     cue: "Save a label, close the editor, then find and reopen the saved file.",
     host: "Share a new practice label, then hide the editor and let learners direct you using folder names. Invite them to use the browser activity on their own devices.",
     practice: [
-      "Write a title and one made-up exhibit fact in the mission editor. Save the label in Museum Mission.",
+      "Open Writer and invent a new exhibit. Add its title and one useful detail. Choose Museum Mission as the save location.",
       "Close the editor and reopen the file by following the path. Read the saved title and fact aloud.",
       "Explain which action provided input, what the editor did, and what the screen showed.",
     ],
@@ -210,8 +210,8 @@ export const unitOneOnline: Record<number, OnlineLesson> = {
         "Close the editor, open Museum Mission, and reopen the saved label. Download it if your device allows, or capture the reopened label.",
         "Write the folder path and one sentence about how you checked the saved version. On paper, you can sketch the label and draw the save, close and reopen sequence.",
       ],
-      deliverable: "Your exhibit label as a text file, screenshot or paper mock-up, plus its path and your check.",
-      check: "A visitor sees a clear title and fact, and a classmate can follow your path to the saved label.",
+      deliverable: "Hand in the reopened text file or a screenshot showing its folder path. For the paper route, show the label and a diagram of where you would save and reopen it.",
+      check: "Include a readable title and detail. For digital work, show that you reopened the latest version. For paper work, label the folder and the steps you would follow.",
     },
   },
 };

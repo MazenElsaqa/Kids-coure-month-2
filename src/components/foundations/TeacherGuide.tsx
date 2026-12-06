@@ -8,15 +8,20 @@ const timePlan = [
   ["5 min", "Quiz"], ["14 min", "Practice"], ["4 min", "Exit check"],
 ];
 
+const onlineTimePlan = [
+  ["5 min", "Opening and predictions"], ["25 min", "Photos and theory"], ["7 min", "Clip or worked example"],
+  ["14 min", "Guided and independent practice"], ["5 min", "Quiz and feedback"], ["4 min", "Homework briefing"],
+];
 export function TeacherGuide({ lesson, lessonNumber, online }: { lesson: FoundationLesson; lessonNumber: number; online?: OnlineLesson }) {
   const support = unitOneTeaching[lessonNumber] ?? teachingSupport[lessonNumber];
   return <details className="cf-teacher">
     <summary>Teacher guide · 60 minutes</summary>
-    <dl className="cf-pacing">{timePlan.map(([time, label]) => <div key={label}><dt>{time}</dt>
-      <dd>{online && label === "Exit check" ? "Homework briefing" : label}</dd></div>)}</dl>
+    <dl className="cf-pacing">{(online ? onlineTimePlan : timePlan).map(([time, label]) => <div key={label}><dt>{time}</dt>
+      <dd>{label}</dd></div>)}</dl>
     <p><strong>Learning goal.</strong> {support?.goal ?? lesson.summary}</p>
     {online ? <p><strong>Screen share.</strong> {online.host}</p> : support && <p><strong>Prepare.</strong> {support.materials}</p>}
     <p><strong>Start.</strong> {lesson.opening} Ask two learners for predictions before showing the example.</p>
+    {online && <p><strong>Use the time in class.</strong> Pick one photo question and the theory linked to the live example. Use the clip as part of the worked-example block if it suits the class. Leave the extra theory and examples in Study Notes for independent reading.</p>}
     <h3>Teach and check understanding · 25 minutes</h3>
     <ol className="cf-teacher-topics">{lesson.topics.map(topic => <li key={topic.title}>
       <strong>{topic.title}.</strong> {topic.notes} <span>{topic.example}</span>

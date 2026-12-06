@@ -5,10 +5,10 @@ export type UnitVideo = { id: string; title: string; channel: string; start?: nu
 export const unitOneVideos: Partial<Record<number, UnitVideo>> = {
   1: { id: "F-wdTl6-drY", title: "Basic Parts of a Computer", channel: "LearnFree", focus: "Look for the separate case, monitor, keyboard and mouse. Point to their equivalents on the lesson photos or the device you are using." },
   3: { id: "fkGCLIQx1MI", title: "Understanding Operating Systems", channel: "LearnFree", focus: "Listen for a job the operating system does for apps. Name a familiar application that relies on it." },
-  4: { id: "NkoS2JXaBuM", title: "Inputs and outputs", channel: "Micro:bit Educational Foundation", focus: "Pick an input on the micro:bit and describe the signal that causes an output." },
-  5: { id: "2hdBB_oow9Y", title: "Windows 11 Desktop Basics", channel: "Bobology", start: 387, end: 454, focus: "Watch the minimize and restore demonstration. Find the same action in the practice desktop." },
-  8: { id: "HB4I2CgkcCo", title: "Basic Computer Parts Explained for Beginners", channel: "LearnFree", start: 24, end: 87, focus: "This excerpt identifies the CPU, RAM and a hard drive. Compare the hard drive with the SSD shown in class." },
-  9: { id: "FxirRVJWUTs", title: "Browser Basics", channel: "LearnFree", focus: "Find the address bar and watch for a saved image. Compare the older browser controls with the ones you use today." },
+  4: { id: "NkoS2JXaBuM", title: "Inputs and outputs", channel: "Micro:bit Educational Foundation", focus: "The micro:bit is a tiny computer. Pick a button or sensor and say what output the program produces." },
+  5: { id: "2hdBB_oow9Y", title: "Windows 11 Desktop Basics", channel: "Bobology", start: 387, end: 454, focus: "Find minimize and restore on Windows 11. In the model, use the taskbar entry marked Minimized." },
+  8: { id: "HB4I2CgkcCo", title: "Basic Computer Parts Explained for Beginners", channel: "LearnFree", start: 24, end: 87, focus: "Identify the CPU, RAM and drive. Use the simulator afterward to test what the drive retains." },
+  9: { id: "FxirRVJWUTs", title: "Browser Basics", channel: "LearnFree", focus: "Find the address bar and tab controls. Use the current practice browser afterward for the separate download task." },
 };
 
 export const unitOneIllustrations: Record<number, string> = {
@@ -31,7 +31,7 @@ export const unitOneTeaching: Partial<Record<number, TeachingSupport>> = {
     misconception: "The screen is the whole computer, or a laptop needs a separate tower.",
     check: "Point to a standalone monitor, then a laptop. Ask where the instruction is processed in each setup and what the screen does in both.",
     ifUnsure: "Use three cards for the input controls, case and screen. Trace a key action through the setup and ask the class to find the equivalent parts on the laptop.",
-    example: { title: "Build a station for the planet exhibition", explanation: "Start with the job you need to do, then choose the physical parts that make the job possible. Some jobs are built into one device and others use equipment that is connected.", trace: ["Enter a label with the keyboard.", "Use a mouse or trackpad to choose an item on screen.", "A computer processes the action and sends a picture to the display."] },
+    example: { title: "Build a station for the planet exhibition", explanation: "Start with the job you need to do, then choose the physical parts that make the job possible. Some jobs are built into one device and others use equipment that is connected.", trace: ["Choose Show an exhibit. Connect a keyboard, mouse, computer and monitor.", "Choose Record a guide. Predict which extra device the station needs.", "Add the microphone and check the recording station. The app uses its sound and the screen shows the result."] },
     selfCheck: { question: "A separate monitor goes dark but your app keeps running. Which part did you lose, and what evidence would help you tell?", answer: "You lost the visible output. If the computer is still running, its case may show power or a connected second screen may still show the app. Ask the teacher to check the display connection." },
     challenge: "Draw two setups with the same jobs. Label which parts are built in on one and connected separately on the other.",
   },
@@ -41,7 +41,7 @@ export const unitOneTeaching: Partial<Record<number, TeachingSupport>> = {
     misconception: "Typing follows wherever the pointer is hovering.",
     check: "Let the pointer hover over the title while the text caret stays in the draft. Ask where the next character will appear.",
     ifUnsure: "Use one hand for the moving pointer and one finger for the insertion point. Click inside the draft and move the caret with arrow keys before typing.",
-    example: { title: "Repair a museum draft", explanation: "A click places focus in the editor. The caret is the insertion point, and selecting a range gives typing permission to replace that range. Dragging and scrolling can look similar but change different things.", trace: ["Click in Orbit Mseum after the M. Insert u to make Museum.", "Place the caret at the end of the title and press Enter.", "Write a second line. Move the pointer away, then type one more letter to check where it appears."] },
+    example: { title: "Repair a museum draft", explanation: "Click in the editor. The caret shows where typing goes. If you select a word, typing usually replaces that selection. Dragging and scrolling can look similar but change different things.", trace: ["Click in Orbit Mseum after the M. Insert u to make Museum.", "Place the caret at the end of the title and press Enter.", "Write a second line. Move the pointer away, then type one more letter to check where it appears."] },
     selfCheck: { question: "You select the word blue in blue planet and type red. Then you scroll down. What changes each time?", answer: "Typing replaces the selected word, giving red planet. Scrolling changes the visible part of the page. The phrase is still red planet." },
     challenge: "Reach the editor using only Tab, correct a character with the arrow keys and Backspace, and explain which action changed the text.",
   },
@@ -51,7 +51,7 @@ export const unitOneTeaching: Partial<Record<number, TeachingSupport>> = {
     misconception: "A drawing is the drawing app, or closing a file removes the app.",
     check: "Close a picture and open a second one with the same app. Ask which part changed and which part stayed available.",
     ifUnsure: "Compare a pencil with the work written using it. Use the app as the tool and the file as the work, then name what the operating system helps with.",
-    example: { title: "Who does what in the recording booth?", explanation: "Hardware is the physical equipment. The operating system helps the app reach the equipment and stored files. The app follows the instructions for the job. The saved recording is data.", trace: ["A microphone captures the sound.", "An app asks the operating system for the microphone input and display.", "The app saves Story.wav. Opening another audio file still uses the same app."] },
+    example: { title: "Who does what in the recording booth?", explanation: "Hardware is the physical equipment. The operating system helps the app reach the equipment and stored files. The app follows the instructions for the job. The saved recording is data.", trace: ["A microphone captures the sound.", "The app asks the operating system to let it use the microphone. The editor shows a waveform when it receives the audio.", "The app exports Story.wav. Play the exported file. A recording project and exported audio serve different jobs."] },
     selfCheck: { question: "You have two drawings and two apps that can open PNG. How many files and apps are there, and what helps those apps find the files?", answer: "There are two drawing files and two applications. The operating system provides ways to locate and open the files in accessible folders." },
     challenge: "Explain why the same key can start a new line in one app and confirm a choice in another.",
   },
@@ -62,7 +62,7 @@ export const unitOneTeaching: Partial<Record<number, TeachingSupport>> = {
     check: "Ask what happens when a student talks into a headset microphone and hears a classmate from its earpieces. Label each direction.",
     ifUnsure: "Draw an arrow pointing in for the voice and out for the sound heard. Name the computer as the reference point before classifying devices.",
     example: { title: "Follow the Enter key to the screen", explanation: "Try the same key in two apps. Follow the key action from the keyboard into the active app, and then watch how each app changes the screen.", trace: ["Input: pressing Enter sends a key action to the computer.", "Processing: Writer starts a new line. Calculator works out 7 + 3.", "Output: Writer shows the caret on a new line. Calculator shows 10."] },
-    selfCheck: { question: "Pressing Enter inserts a new line in Writer and displays 10 in Calculator. What stayed the same, and what caused the output to differ?", answer: "The keyboard action stayed the same. The active app followed different instructions and passed a different result to the screen." },
+    selfCheck: { question: "The calculator shows 4 + 5 and is waiting. Before pressing Enter, predict the result. Would the exact same action add those numbers in Writer?", answer: "The calculator would show 9. In Writer, Enter starts a new line. The same key signal can have different results because the active app follows different instructions." },
     challenge: "Draw an input, processing and output sequence for tapping a colour on a touchscreen and seeing the drawing change.",
   },
   5: {
@@ -101,7 +101,7 @@ export const unitOneTeaching: Partial<Record<number, TeachingSupport>> = {
     misconception: "RAM is where tomorrow's saved work is kept, or an SSD runs program instructions.",
     check: "Show a saved score of 10 and a current score of 11. Ask what survives a restart before and after Save.",
     ifUnsure: "Give one learner the instructions, one a wipe-clean working board, and one a keeper envelope. Trace open, edit, save and restart.",
-    example: { title: "Follow a score through the computer", explanation: "Opening a saved file makes its data available for work. The processor follows the instruction to update the working value. Saving writes a copy to storage. In this model AutoSave is off.", trace: ["Storage holds a saved score of 10. Open it into RAM.", "The CPU carries out add 1. The active score becomes 11.", "Restart before Save and reopen 10. Save 11 before restarting and the file reopens as 11."] },
+    example: { title: "Follow a score through the computer", explanation: "Opening a saved file makes its data available for work. The processor follows the instruction to update the working value. Saving writes a copy to storage. In this model AutoSave is off.", trace: ["Storage holds a saved score of 10. Open it into RAM.", "The CPU carries out add 1. The active score becomes 11.", "In Without Save, restart and reopen 10. Start With Save from 10, add 1, predict, save 11, restart and reopen 11."] },
     selfCheck: { question: "If a computer has more storage, does that automatically give it more working memory for open apps?", answer: "No. Storage capacity measures what can be kept, while RAM capacity measures how much active data and program state can be held in working memory." },
     challenge: "Repeat the simulation with two edits and one save between them. Predict the exact score after restarting and reopening.",
   },
@@ -111,7 +111,7 @@ export const unitOneTeaching: Partial<Record<number, TeachingSupport>> = {
     misconception: "A browser tab is the downloaded file, so closing the tab deletes the file.",
     check: "Download the approved card and close the resource tab. Open the local file from Downloads and ask which copy you are seeing.",
     ifUnsure: "Draw one box for the website and one for the computer. Use an arrow to show the direction of Download and name the destination folder.",
-    example: { title: "Get the Moon Observer Card", explanation: "The browser shows a page from a website. Download saves a separate copy on your computer. A browser's download list can help you find that copy, and the file manager can move it.", trace: ["Keep this lesson open and use a separate resource tab in the model.", "Confirm the teacher-approved filename before downloading.", "Find MoonObserverCard.webp in Downloads. Move it to My Projects and open the local copy."] },
+    example: { title: "Get the Moon Observer Card", explanation: "The browser shows a page from a website. Download saves a separate copy on your computer. A browser's download list can help you find that copy, and the file manager can move it.", trace: ["Keep this lesson open and use a separate resource tab in the model.", "Confirm the teacher-approved filename before downloading.", "Close the resource tab. Find MoonObserverCard.webp in Downloads and open the local copy. Move it to My Projects and verify it there too."] },
     selfCheck: { question: "The expected resource is a WebP card, but a different page offers an installer. What is the right next action?", answer: "Pause and verify the source with the teacher. Use the expected resource and filename from the approved lesson link." },
     challenge: "Close the original tab, reopen the saved file independently, and explain why the local copy still exists.",
   },
@@ -121,7 +121,7 @@ export const unitOneTeaching: Partial<Record<number, TeachingSupport>> = {
     misconception: "An open draft proves the work is already saved in the requested folder.",
     check: "Have a partner verify the saved label by opening it from its path, then ask the author to show a later edit that was not saved.",
     ifUnsure: "Ask for the expected path first. Check one cause at a time: wrong folder, wrong file name, or the edit was never saved.",
-    example: { title: "Hand over an exhibit label someone else can find", explanation: "A completed task has evidence that another person can check. The label's text is your data. The editor processes keyboard actions, the display shows the result, and saving keeps a version that can be opened afterward.", trace: ["Write a title and fact in the label editor.", "Save ExhibitionLabel.txt to Museum Mission, then close the editor.", "Find and reopen the saved label from the folder. Show the full path and compare the actual text with your goal."] },
+    example: { title: "Hand over an exhibit label someone else can find", explanation: "A completed task has evidence that another person can check. The label's text is your data. The editor processes keyboard actions, the display shows the result, and saving keeps a version that can be opened afterward.", trace: ["Launch Writer from My Projects. Write a title and one detail, or load the sample in the demonstration.", "Check Museum Mission as the save location. Save ExhibitionLabel.txt and close the editor.", "Find and reopen the saved label from the folder. Show the full path and compare the actual text with your goal."] },
     selfCheck: { question: "Your title was changed to Mars Gallery, but reopening shows the old title. What should you check first?", answer: "Check that you opened the right path and the last saved version. If the edit was unsaved, write it again, save, close and reopen to verify." },
     challenge: "Save a second copy for a classmate. Write down both paths and explain why your first version is still present.",
   },
@@ -147,11 +147,13 @@ export type RealWorldScene = {
   title: string;
   prompt: string;
   answer: string;
+  focus: string;
 };
 
 export const unitOneRealWorld: Record<number, RealWorldScene> = {
   1: {
     image: "real1-lab",
+    focus: "53% 60%",
     alt: "Rows of desktop computers and monitors in a computer lab",
     title: "Inside a room full of computers",
     prompt: "Point to the part that shows you your work. Is the dark screen the whole computer?",
@@ -159,13 +161,15 @@ export const unitOneRealWorld: Record<number, RealWorldScene> = {
   },
   2: {
     image: "real2-editing",
+    focus: "45% 50%",
     alt: "A hand above the keys of a lighted keyboard",
-    title: "From a key to a letter",
-    prompt: "The hand presses a letter key. Where will the letter appear if a text box has focus?",
+    title: "Find the physical keyboard",
+    prompt: "Which tool is the hand using? In the model, find where the next letter will go.",
     answer: "It goes at the blinking caret inside the focused text box. Moving the mouse pointer away does not move that caret.",
   },
   3: {
     image: "real3-editor",
+    focus: "24% 33%",
     alt: "Audacity recording software with audio waveforms and editing controls",
     title: "A recording app you can use",
     prompt: "Find the picture of a sound wave. Which part is the app, and which part is the sound data?",
@@ -173,6 +177,7 @@ export const unitOneRealWorld: Record<number, RealWorldScene> = {
   },
   4: {
     image: "real4-checkout",
+    focus: "53% 39%",
     alt: "A library self-checkout station with a screen and a reading pad",
     title: "Check out a book at the library",
     prompt: "The station reads a book tag and then shows a confirmation. Which thing goes in, and which thing comes out?",
@@ -180,13 +185,15 @@ export const unitOneRealWorld: Record<number, RealWorldScene> = {
   },
   5: {
     image: "real5-desktop",
+    focus: "55% 6%",
     alt: "An Xubuntu desktop with a top panel, an open menu and a file manager window",
     title: "Find a window on a real desktop",
-    prompt: "Point to the file window and then the bar at the edge of the desktop. Where would you look after minimizing the window?",
+    prompt: "Find the open file window and its entry in the top panel. Where could you look for it after minimizing it?",
     answer: "The panel or taskbar can help you bring the file window back. Minimize hides the window and leaves your work open.",
   },
   6: {
     image: "real6-folders",
+    focus: "63% 46%",
     alt: "Two Thunar file manager windows with folder icons and a location bar",
     title: "Read the location in a file manager",
     prompt: "Look at the folder icons and the top of a window. If two folders contain Map.txt, what helps you find the correct one?",
@@ -194,6 +201,7 @@ export const unitOneRealWorld: Record<number, RealWorldScene> = {
   },
   7: {
     image: "real7-drive",
+    focus: "44% 73%",
     alt: "A small USB flash drive plugged into the side of a laptop",
     title: "Take a copy on a USB drive",
     prompt: "You want the file on the laptop to stay where it is, and you want a version on the USB drive. Choose Copy or Move.",
@@ -201,23 +209,26 @@ export const unitOneRealWorld: Record<number, RealWorldScene> = {
   },
   8: {
     image: "real8-inside",
+    focus: "57% 64%",
     alt: "An open laptop case showing the motherboard, cooling fan and electronic components",
     title: "Inside a real laptop",
-    prompt: "The cover is off and you can see the parts. Which kind of part keeps a saved file after the power is turned off?",
-    answer: "Storage, such as an SSD, keeps the saved file. RAM holds temporary work. A photograph of an assembled computer will not always show every part clearly.",
+    prompt: "Find the fan and circuit board in this open laptop. Then compare the storage devices below.",
+    answer: "The fan is in the lower-left area. Most of the other parts connect through the circuit board. Storage may be hidden under the cover or other components.",
   },
   9: {
     image: "real9-browser",
+    focus: "49% 7%",
     alt: "Firefox showing a Wikipedia page, with the browser controls and address bar above it",
     title: "Find the browser and the website",
-    prompt: "Which part tells you what page you are visiting? If you download a picture, where can you find your saved copy later?",
-    answer: "The address bar shows the web address. A download saves a local copy. Look in the browser’s downloads list or the folder you saved it in.",
+    prompt: "Find the address near the top, then point to what belongs to Wikipedia.",
+    answer: "The address bar is part of the browser. The Wikipedia heading and articles belong to the web page.",
   },
   10: {
     image: "real10-label",
+    focus: "55% 46%",
     alt: "A title and identifying details printed on a museum label at the Louvre",
     title: "Make something a visitor can read",
-    prompt: "What two things would you put on your own museum label before saving the file for someone else to open?",
+    prompt: "This museum label is in French. Find the large title and the smaller detail underneath. What two things will you put on yours?",
     answer: "Give it a clear title and at least one fact about the exhibit. Save the file, close it and reopen it from the folder to check that another person can find it.",
   },
 };

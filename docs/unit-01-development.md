@@ -42,3 +42,22 @@ The redesigned Unit 1 index uses an illustrated workbench to introduce the unit,
 The ten Unit 1 lessons are designed for a 60-minute online class. The teacher guide keeps 25 minutes for theory and gives a lesson-specific prompt for a screen share. Start Explain with a full-width working scene. Ask learners to predict a result in chat, run the scene as a class, then read the matching photo or idea slides. Use the detailed study notes for independent reading. Each photo investigation has two attributed visual references. The Input, Processing & Output scene traces a simulated electrical signal from a keyboard to a computer and screen, and the recording scene shows a waveform when the editor receives audio.
 
 The last four classroom minutes are a homework briefing. The HW slide tells learners what to make, what evidence to hand in, and how to check their work. Screen-based lab activities run on the lesson page. Paper and browser-based alternatives cover learners without desktop access or download permissions where the task allows. Learners share their work through their teacher's existing channel. The older Unit 1 Review link leads to HW, and quiz corrections remain in Quiz results.
+
+## Unit 1 lesson audit fixes
+
+The online lesson follows the same 60-minute plan in the guide and in the slide order. The first five minutes introduce a question. Photos and selected theory take 25 minutes. The clip or live example uses seven minutes. Practice runs for 14 minutes, quiz and feedback for five, and homework briefing for four. The remaining theory, complete demonstrations and self-checks are available for independent study.
+
+The presentation uses simultaneous comparisons and connected steps. Photo questions change with the selected image. The online alternatives give learners a task and open the corresponding demonstration. Classroom examples use separate activity state from independent practice. The quiz distinguishes progress from the final score, offers the authored application hints, and names the skip action.
+
+| Lesson | What learners can do and verify |
+| --- | --- |
+| 1. Computer Hardware | Check a display station and a recording station separately. Follow the labeled signal route and rehearse saving and shutting down. |
+| 2. Mouse, Trackpad & Keyboard | Correct a draft at the caret, select or open a card, scroll it and move a practice file. Check what changes after typing and after moving the view. |
+| 3. Software, Operating Systems & Apps | Compare prepared one-tap and two-tap waveforms. Allow or block the model microphone and export a playable WAV. The prepared audio requires no microphone permission. |
+| 4. Input, Processing & Output | Predict a result and follow the signal until it reaches each stage. Classify real devices in a separate activity with a device picker. |
+| 5. Desktop, Taskbar & Windows | Use an app menu and two independent windows. Identify pinned, open, active and minimized states. Compare saving and discarding before closing. |
+| 6. File System | Follow both routes to Map.txt. Create an index, close the editor and reopen the saved text. Test how renaming an extension affects the label while the contents stay the same. |
+| 7. File Operations | Use both actions from the same starting state. Rename a copy, inspect contents, search by filename and track Trash and Restore. |
+| 8. CPU, RAM & Storage | Run two restart trials from score 10 and compare predictions with reopened values. See a colour change on screen before writing it to storage. |
+| 9. Browser and Downloads | Compare expected and unexpected resources, close the source tab, and reopen the local copy in either practice folder. Demonstrate upload with the provided file inside the model. |
+| 10. Computer Skills Lab | Create an independent exhibit label, choose its destination, and verify the latest version by reopening it. A separate copy and the saved original can both be found. |

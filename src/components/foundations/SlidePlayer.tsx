@@ -36,6 +36,7 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
   unitOne?: { illustration: string; realWorld: RealWorldScene; observations: Observation[]; support?: TeachingSupport; video?: UnitVideo; online: OnlineLesson };
 }) {
   const [index, setIndex] = useState(0);
+  const [resetCount, setResetCount] = useState(0);
   const quiz = useQuiz(lesson.slug, lesson.quiz);
   const [full, setFull] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -45,7 +46,7 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
   const video = unitOne?.video;
   const homework = unitOne?.online.homework;
   const exampleSlide: Slide[] = support ? [{
-    id: "teach-example", chapter: "Explain", title: support.example.title, body: unitOne ? null : <div className="cf-pair">
+    id: "teach-example", chapter: unitOne ? "Demo" : "Explain", title: support.example.title, body: unitOne ? null : <div className="cf-pair">
       <p className="cf-lead">{support.example.explanation}</p>
       <ol className="cf-tasklist">{support.example.trace.map(step => <li key={step}>{step}</li>)}</ol>
     </div>,
@@ -73,17 +74,16 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
     </div> },
     ...(unitOne ? [{ id: "agenda", chapter: "Plan", title: "What we’ll learn", body: null }] : []),
     ...(unitOne ? [{ id: "real-world", chapter: "Photos", title: unitOne.realWorld.title, body: null }] : []),
-    ...(unitOne ? exampleSlide : []),
     ...lesson.topics.map((topic, i) => ({ id: `learn-${i + 1}`, chapter: "Explain", title: topic.title, body: unitOne
       ? <OnlineTheory key={topic.title} title={topic.title} idea={topic.slide} example={topic.example} picture={topic.picture}
-          steps={topic.diagram} showDemo={() => openSlide("teach-example")} />
+          steps={topic.diagram} lessonNumber={lessonNumber} topicIndex={i} showDemo={id => openSlide(id)} />
       : <div className="cf-pair">
       <div><p className="cf-lead">{topic.slide}</p><p className="cf-example">{topic.example}</p></div>
       {topic.picture ? <Photo name={topic.picture} label={topic.title} /> : <Diagram items={topic.diagram ?? []} />}
     </div> })),
     ...(unitOne ? [] : exampleSlide),
     ...(support ? [
-      { id: "teach-check", chapter: "Explain", title: "Predict and explain", body: <div className="cf-study">
+      { id: "teach-check", chapter: "Explain", title: unitOne ? "Think before the example" : "Predict and explain", body: <div className="cf-study">
         <p>{support.selfCheck.question}</p>
         <details><summary>Check your reasoning</summary><p>{support.selfCheck.answer}</p></details>
       </div> },
@@ -103,13 +103,23 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
       </div>
     </div> }] : []),
     { id: "watch", chapter: "Watch", title: lesson.watch.title, body: <div className={unitOne ? "cf-pair cf-screening" : "cf-pair"}>
-      {video ? <LessonVideo video={video} /> : <div className="cf-video" role="img" aria-label="Empty video placeholder"><span>Video placeholder</span></div>}
-      <dl className="cf-watch"><dt>Before watching</dt><dd>{lesson.watch.before}</dd>{video && <><dt>Watch for</dt><dd>{video.focus}</dd></>}<dt>After watching</dt><dd>{lesson.watch.after}</dd><dt>Without a video</dt><dd>{lesson.watch.alternative}</dd></dl>
+      {video ? <LessonVideo video={video} /> : unitOne ? <div className="cf-live-watch">
+        <h2>Watch your teacher try it</h2><p>{lesson.watch.alternative}</p>
+        <button type="button" className="cf-primary" onClick={() => openSlide("teach-example")}>Open the class demonstration →</button>
+      </div> : <div className="cf-video" role="img" aria-label="Empty video placeholder"><span>Video placeholder</span></div>}
+      <dl className="cf-watch"><dt>Before watching</dt><dd>{lesson.watch.before}</dd>{video && <><dt>Watch for</dt><dd>{video.focus}</dd></>}<dt>After watching</dt><dd>{lesson.watch.after}</dd>
+        {(video || !unitOne) && <><dt>{unitOne ? "Class demonstration" : "Without a video"}</dt><dd>{lesson.watch.alternative}</dd></>}</dl>
     </div> },
-    { id: "activity", chapter: "Activity", title: unitOne ? "Try it in your browser" : "Try it in the lab", body: null },
-    { id: "practice", chapter: "Activity", title: "Practise and check your work", body: <div>{toolLinks}<ol className="cf-tasklist">
+    ...(unitOne ? exampleSlide : []),
+    ...(!unitOne ? [{ id: "activity", chapter: "Activity", title: "Try it in the lab", body: null }] : []),
+    { id: "practice", chapter: "Activity", title: unitOne ? "Your practice mission" : "Practise and check your work", body: <div>{toolLinks}<ol className="cf-tasklist">
       {lesson.practice.map(step => <li key={step}>{step}</li>)}
-    </ol></div> },
+    </ol>{unitOne && <button type="button" className="cf-primary" onClick={() => openSlide("activity")}>Start practice →</button>}</div> },
+    ...(unitOne ? [{ id: "activity", chapter: "Activity", title: "Try it in your browser", body: null }] : []),
+    ...(unitOne && lesson.lab === "io" ? [{
+      id: "classify-devices", chapter: "Activity", title: "Classify the devices",
+      body: <div data-lab="io"><DeviceExplorer mode="practice" /></div>,
+    }] : []),
     ...lesson.quiz.map((question, i) => ({
       id: `quiz-${i + 1}`, chapter: "Quiz", title: question[0],
       questionIndex: i, body: null,
@@ -125,9 +135,9 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
           : <Link className="cf-link" href="/curriculum">Back to curriculum →</Link>}
       </nav>
     </div> },
-    { id: "study", chapter: "Study notes", title: "Study notes", body: <div className="cf-study">
+    { id: "study", chapter: "Study notes", title: unitOne ? `${lesson.title} · Study notes` : "Study notes", body: <div className="cf-study">
       {lesson.topics.map(topic => <article key={topic.title}>
-        <h3>{topic.title}</h3><p>{topic.notes}</p><p><strong>Worked example.</strong> {topic.example}</p>
+        <h3>{topic.title}</h3><p>{topic.notes}</p><p><strong>{unitOne ? "Try this." : "Worked example."}</strong> {topic.example}</p>
         {topic.picture ? <Photo name={topic.picture} label={topic.title} /> : <Diagram items={topic.diagram ?? []} />}
       </article>)}
       {course && <article>
@@ -159,6 +169,14 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
   const key = slides.map(slide => slide.id).join("|");
   const max = slides.length - 1;
   const current = slides[index];
+  const labScope = unitOne && current.id === "teach-example" ? `${lesson.slug}:demo` : lesson.slug;
+  const skipQuestion = unitOne && current.questionIndex !== undefined && quiz.attempt.answers[current.questionIndex] === undefined;
+  function restartActivity() {
+    if (!unitOne || window.confirm("Start over? This clears the answers and any text you entered in this activity.")) {
+      resetLab(labScope);
+      if (unitOne) setResetCount(count => count + 1);
+    }
+  }
   const chapters = Array.from(new Set(slides.map(slide => slide.chapter)));
 
   useEffect(() => {
@@ -172,7 +190,12 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
     };
     const frame = requestAnimationFrame(sync);
     window.addEventListener("hashchange", sync);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("hashchange", sync); };
+    window.addEventListener("popstate", sync);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("popstate", sync);
+    };
   }, [key, lessonNumber]);
 
   useEffect(() => {
@@ -224,8 +247,8 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
   const showIntro = Boolean(unitOne && current.id === "start");
 
   return (
-    <LessonState.Provider value={lesson.slug}>
-      <div className="cf-player" data-chapter={current.chapter} ref={player}>
+    <LessonState.Provider value={labScope}>
+      <div className="cf-player" data-unit-one={Boolean(unitOne)} data-chapter={current.chapter} ref={player}>
         <header className="cf-player-bar">
           <div className="cf-player-top">
             <a href={`/curriculum#unit-${unitNumber}`} className="cf-link">← Unit {unitNumber}</a>
@@ -251,7 +274,7 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
                 <p className="cf-lead">{lesson.summary}</p>
                 <div className="cf-actions">
                   <button type="button" className="cf-primary" onClick={() => openSlide("agenda")}>Start lesson</button>
-                  <button type="button" onClick={() => openSlide("activity")}>Try the activity</button>
+                  <button type="button" onClick={() => openSlide("practice")}>Try the activity</button>
                 </div>
               </div>
               <figure className="cf-course-image cf-wide-illustration">
@@ -266,6 +289,7 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
           {current.body}
           {unitOne && current.id === "agenda" && <div className="cf-wide-agenda">
             <p className="cf-lead">{support?.goal ?? lesson.summary}</p>
+            <p className="cf-agenda-timing">Opening 5 min · Photos and Explain 25 min · Watch and Demo 7 min · Practice 14 min · Quiz 5 min · HW 4 min</p>
             <div className="cf-agenda-grid">
               <div className="cf-agenda-theory">
                 <h2>Explore the ideas</h2>
@@ -287,7 +311,7 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
                 <button type="button" data-route="watch" onClick={() => openSlide("watch")}>
                   <strong>{video ? "Watch and discuss" : "Class demonstration"}</strong><span>{video?.title ?? lesson.watch.title}</span>
                 </button>
-                <button type="button" data-route="lab" onClick={() => openSlide("activity")}>
+                <button type="button" data-route="lab" onClick={() => openSlide("practice")}>
                   <strong>Try it in your browser</strong><span>{unitOne.online.cue}</span>
                 </button>
                 <button type="button" data-route="quiz" onClick={() => openSlide("quiz-1")}>
@@ -300,13 +324,13 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
             </div>
           </div>}
           {unitOne && current.id === "real-world" &&
-            <ExhibitExplorer key={lesson.slug} exhibit={unitOne.realWorld} observations={unitOne.observations} />}
-          {unitOne && current.id === "watch" &&
+            <ExhibitExplorer key={lesson.slug} exhibit={unitOne.realWorld} observations={unitOne.observations} lessonNumber={lessonNumber} />}
+          {unitOne && video && current.id === "watch" &&
             <button type="button" className="cf-try-lab" onClick={() => openSlide("teach-example")}>Try the demonstration</button>}
           {unitOne && support && current.id === "teach-example" && <div className="cf-online-demonstration">
             <p className="cf-online-idea">{unitOne.online.cue}</p>
-            <div data-lab={lesson.lab}><FoundationsLab lab={lesson.lab} demonstration />
-              <button type="button" className="cf-reset-lab" onClick={() => resetLab(lesson.slug)}>Reset activity</button>
+            <div data-lab={lesson.lab} key={resetCount}><FoundationsLab lab={lesson.lab} demonstration />
+              <button type="button" className="cf-reset-lab" onClick={restartActivity}>Restart demonstration</button>
             </div>
             <details className="cf-demo-steps">
               <summary>Explain what happened</summary>
@@ -316,14 +340,17 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
           </div>}
           {current.questionIndex !== undefined && <LessonQuiz
             question={lesson.quiz[current.questionIndex]} index={current.questionIndex} total={lesson.quiz.length}
-            quiz={quiz} onReview={() => openSlide("quiz-results")} />}
-          {current.id === "quiz-results" && <QuizReview questions={lesson.quiz} quiz={quiz}
+            quiz={quiz} showHint={Boolean(unitOne)} onReview={() => openSlide("quiz-results")} />}
+          {current.id === "quiz-results" && <QuizReview questions={lesson.quiz} quiz={quiz} distinguishProgress={Boolean(unitOne)}
             goToQuestion={question => openSlide(`quiz-${question + 1}`)} />}
           {current.id === "exit" && <button type="button" className="cf-try-lab" onClick={() => openSlide("quiz-results")}>See quiz results</button>}
           {current.id === "study" && <button type="button" className="cf-try-lab" onClick={() => openSlide("quiz-1")}>Take the lesson quiz</button>}
-          {current.id === "activity" && <div data-lab={lesson.lab}>
+          {current.id === "activity" && <div data-lab={lesson.lab} key={resetCount}>
+            {unitOne && <details className="cf-activity-directions">
+              <summary>Practice instructions</summary><ol className="cf-tasklist">{lesson.practice.map(step => <li key={step}>{step}</li>)}</ol>
+            </details>}
             {course ? <CourseLab course={course} lessonNumber={lessonNumber} /> : <FoundationsLab lab={lesson.lab} />}
-            <button type="button" className="cf-reset-lab" onClick={() => resetLab(lesson.slug)}>Reset activity</button>
+            <button type="button" className="cf-reset-lab" onClick={restartActivity}>Reset activity</button>
           </div>}
         </section>
         <footer className="cf-player-foot">
@@ -333,8 +360,9 @@ export function SlidePlayer({ lesson, lessonNumber, lessonCount, nextHref, previ
             else void player.current?.requestFullscreen?.().catch(() => {});
           }}>{full ? "Exit full screen" : "Full screen"}</button>
           <button type="button" className="cf-primary" disabled={index === max} onClick={() => go(index + 1)}>
-            {current.id === "watch" ? "Skip video →"
-              : current.id === `quiz-${lesson.quiz.length}` ? "Review quiz →" : "Next →"}
+            {current.id === "watch" ? (unitOne ? "Next →" : "Skip video →")
+              : current.id === `quiz-${lesson.quiz.length}` ? (unitOne ? (quiz.firstBlank < 0 ? "Final results →" : "See quiz progress →") : "Review quiz →")
+              : skipQuestion ? "Skip question →" : "Next →"}
           </button>
         </footer>
       </div>
